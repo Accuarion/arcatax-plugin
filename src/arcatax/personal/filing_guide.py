@@ -252,7 +252,9 @@ def build_guide(state: TaxReturnState, result: dict[str, Any], rules: dict[str, 
         if b.vehicle.use_standard_mileage and b.vehicle.total_miles:
             e.append(_e("Line 9 Car and truck expenses - standard mileage", standard_mileage(b, rules),
                         f"{_n(b.vehicle.business_miles_h1)} miles January-June x ${r1}/mile + {_n(b.vehicle.business_miles_h2)} "
-                        f"miles July-December x ${r2}/mile; Part IV vehicle information required"))
+                        f"miles July-December x ${r2}/mile"
+                        + (f" + ${_n(b.vehicle.parking_and_tolls)} parking and tolls" if b.vehicle.parking_and_tolls else "")
+                        + "; Part IV vehicle information required"))
         if b.home_office.method != "none" and row:
             e.append(_e("Line 30 Business use of home" if b.home_office.method == "simplified" else "Form 8829 result -> line 30",
                         row["home_office"], "simplified method worksheet" if b.home_office.method == "simplified" else "Form 8829"))

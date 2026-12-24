@@ -366,6 +366,8 @@ class VehicleUse(_Base):
     business_miles: Decimal = nonneg_money(
         "Older full-year total. Leave it out: 2026 has two mileage rates, so ArcaTax needs the two half-year amounts.")
     use_standard_mileage: bool = True
+    parking_and_tolls: Decimal = nonneg_money("Business parking fees and tolls. Deductible on top of the standard "
+                                              "mileage rate; with actual expenses include them there instead")
 
     @property
     def split_miles(self) -> Decimal:

@@ -64,6 +64,16 @@ def test_mileage_uses_each_half_years_rate():
     assert line9["enter"] == 2245 and "0.725" in json.dumps(line9) and "0.76/" in json.dumps(line9)
 
 
+def test_parking_and_tolls_are_added_to_standard_mileage():
+    s = single()
+    s.schedule_c.append(business(business_miles_h1=1000, business_miles_h2=2000, parking_and_tolls=100))
+    r = compute_return(s)
+    assert r["schedule_c"][0]["net_profit"] == D(17655)            # 2,245 of mileage + 100
+    sc = next(x for x in build_guide(s, r, load_rules(2026))["sections"] if x["form"].startswith("Schedule C"))
+    line9 = next(e for e in sc["entries"] if "Line 9" in e["where"])
+    assert line9["enter"] == 2345 and "parking and tolls" in json.dumps(line9)
+
+
 @pytest.mark.parametrize("vehicle", [{"business_miles": 3000},
                                      {"business_miles": 3000, "business_miles_h1": 1000, "business_miles_h2": 500}])
 def test_full_year_miles_are_refused_not_guessed(home, vehicle):

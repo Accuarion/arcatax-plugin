@@ -201,7 +201,8 @@ def standard_mileage(b: ScheduleCBusiness, rules: dict) -> Decimal:
         raise IncompleteReturnError(mileage_split_message(b))
     ex = rules["business"]
     return (b.vehicle.business_miles_h1 * ex["standard_mileage_rate_h1"]
-            + b.vehicle.business_miles_h2 * ex["standard_mileage_rate_h2"])
+            + b.vehicle.business_miles_h2 * ex["standard_mileage_rate_h2"]
+            + b.vehicle.parking_and_tolls)
 
 
 def mileage_split_message(b: ScheduleCBusiness) -> str:
