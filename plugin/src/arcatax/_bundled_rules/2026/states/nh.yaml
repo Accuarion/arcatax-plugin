@@ -1,0 +1,7 @@
+state: NH
+name: New Hampshire
+tax_year: 2026
+income_tax: false
+sources:
+  official: { title: "NH Department of Revenue Administration, repeal of the Interest and Dividends Tax", url: "https://www.revenue.nh.gov/news-and-media/repeal-nh-interest-and-dividends-tax-now-effect" }
+note: "New Hampshire has no income tax on individuals, so there is no resident return to file. The Interest and Dividends Tax was repealed for periods beginning after 2024."

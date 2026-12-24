@@ -1,0 +1,8 @@
+description: single, deduction and exemption partly phased out
+return:
+  profile: { filing_status: single, taxpayer_birth_year: 1990, dependents_confirmed: true }
+  w2s: [ { box1_wages: 270000, box3_ss_wages: 184500, box5_medicare_wages: 270000 } ]
+  states: { RI: { withholding: 0, answers: {  } } }
+expect:
+  taxable: 260130
+  total_tax: 12449

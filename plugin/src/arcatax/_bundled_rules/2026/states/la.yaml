@@ -1,0 +1,87 @@
+state: LA
+name: Louisiana
+tax_year: 2026
+income_tax: true
+forms:
+- IT-540
+sources:
+  es26:
+    title: IT-540ES (2026)
+    url: https://dam.ldr.la.gov/taxforms/IT540ESi-2026.pdf
+  i25:
+    title: 2025 IT-540 instructions
+    url: https://dam.ldr.la.gov/taxforms/IT540i-WEB-2025-Revised-7-26.pdf
+  ret:
+    title: 'LDR FAQ: annual retirement exemption'
+    url: https://revenue.louisiana.gov/tax-education-and-faqs/faqs/income-tax-reform/did-the-annual-retirement-exemption-change/
+unverified:
+- The age 65 retirement exemption is the 2025 base of $12,000; the 2026 inflation-adjusted amount is higher and
+  not yet sourced.
+- The earned income credit rate is from the 2025 instructions.
+inputs:
+  retirement_income:
+    type: money
+    ask: Retirement income received by filers age 65 or older (not Social Security)?
+    default: 0
+  federal_eitc:
+    type: money
+    ask: Federal earned income credit on your Form 1040?
+    default: 0
+constants:
+  rate:
+    source: es26
+    verified: true
+    value: 0.03
+  std:
+    source: es26
+    verified: true
+    value:
+      single: 12875
+      mfj: 25750
+      mfs: 12875
+      hoh: 25750
+      qss: 25750
+  retirement_max:
+    source: ret
+    verified: false
+    value: 12000
+  eitc_pct:
+    source: i25
+    verified: false
+    value: 0.05
+unsupported: []
+lines:
+- id: agi
+  ref: '7'
+  label: Federal AGI
+  value: pos(fed.line_11)
+- id: retirement
+  ref: Sch E
+  label: Retirement exemption
+  value: min(in_.retirement_income, c.retirement_max * age65)
+- id: deduction
+  ref: '8'
+  label: Standard deduction
+  value: c.std
+- id: taxable
+  ref: '10'
+  label: Taxable income
+  value: pos(agi - retirement - deduction)
+- id: tax
+  ref: '11'
+  label: Tax
+  value: taxable * c.rate
+- id: eitc
+  ref: '16'
+  label: Earned income credit
+  value: in_.federal_eitc * c.eitc_pct
+summary:
+  taxable_income: taxable
+  total_tax: tax
+  refundable_credits: eitc
+warnings:
+- when: fed.line_6b > 0
+  text: Social Security is left in income here because no official source for its treatment has been read yet; the
+    tax shown may be too high.
+- when: 'True'
+  text: Other subtractions and credits are not included.

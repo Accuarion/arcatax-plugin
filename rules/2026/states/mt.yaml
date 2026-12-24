@@ -1,0 +1,29 @@
+state: MT
+name: Montana
+tax_year: 2026
+income_tax: true
+forms: ["Form 2"]
+sources:
+  hb337: { title: "MT DOR: HB 337", url: "https://revenue.mt.gov/news/recent-news/HB-337" }
+  adj: { title: "MCA 15-30-2120", url: "https://mca.legmt.gov/bills/2024/mca/title_0150/chapter_0300/part_0210/section_0200/0150-0300-0210-0200.html" }
+unverified:
+  - "Read from the DOR law-change notice, not the 2026 Form 2 instructions."
+constants: {}
+brackets:
+  main:
+    source: hb337
+    verified: true
+    single: [ { up_to: 47500, rate: 0.047 }, { up_to: null, rate: 0.0565 } ]
+    mfj: [ { up_to: 95000, rate: 0.047 }, { up_to: null, rate: 0.0565 } ]
+    mfs: single
+    hoh: [ { up_to: 71250, rate: 0.047 }, { up_to: null, rate: 0.0565 } ]
+    qss: mfj
+unsupported:
+  - { when: "fed.line_7 > 0", message: "Montana taxes long-term capital gains at separate rates; not built." }
+lines:
+  - { id: taxable, ref: "1", label: "Federal taxable income plus QBI add-back", value: "fed.line_15 + fed.line_13b" }
+  - { id: tax, ref: "2", label: "Tax", value: "bracket_tax('main', taxable)" }
+summary: { taxable_income: taxable, total_tax: tax, refundable_credits: null }
+warnings:
+  - { when: "age65 > 0", text: "The Montana age 65 subtraction is not applied; tax is overstated." }
+  - { when: "True", text: "Montana credits (including the EITC match) and other adjustments are not computed." }

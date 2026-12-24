@@ -1,0 +1,8 @@
+# Taxable 200,000 - 16,050 = 183,950. Schedule: 8,391.20 + 5.90% x 22,400 = 9,712.80.
+# Worksheet 2: + 333 + 807 x (200,000 - 161,550) / 50,000 (0.7690) = 10,666.
+description: joint, New York AGI over 107,650
+return:
+  profile: { filing_status: mfj, taxpayer_birth_year: 1980, spouse_birth_year: 1981, dependents_confirmed: true }
+  w2s: [ { box1_wages: 200000, box3_ss_wages: 184500, box5_medicare_wages: 200000 } ]
+  states: { NY: { answers: { locality: none } } }
+expect: { taxable: 183950, nys_tax: 10666, total_tax: 10666 }

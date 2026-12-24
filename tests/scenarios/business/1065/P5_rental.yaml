@@ -1,0 +1,34 @@
+# Frozen from WORKSHEETS.md, P5 (APPROVED 2026-12-19). Synthetic data.
+profile: {nickname: p five co, entity_type: partnership, accounting_method: cash, total_assets_end_of_year: 1073400}
+partners:
+  - {nickname: partner A, partner_class: general_partner_or_llc_member_manager, is_individual_us_person: true, works_in_business: true,
+     materially_participates: true, cash_distributions: 10000, beginning_capital: 150000,
+     periods: [{start: 2026-01-01, end: 2026-12-31, profit_and_loss_share: "50", capital_share: "50"}]}
+  - {nickname: partner B, partner_class: general_partner_or_llc_member_manager, is_individual_us_person: true, works_in_business: true,
+     materially_participates: true, cash_distributions: 10000, beginning_capital: 150000,
+     periods: [{start: 2026-01-01, end: 2026-12-31, profit_and_loss_share: "50", capital_share: "50"}]}
+inputs:
+  {has_special_allocations: false, property_contributed_or_distributed: false, has_section_754_or_basis_adjustment: false, owns_partnership_interest: false, has_other_unsupported_items: false, paid_partner_benefits: false,
+   sells_products_or_holds_inventory: false, partnership_kind: llc, k1s_on_time: true,
+   rental_dealer_or_services: false, interest_income: 400, ubia_for_199a: 1100000,
+   rental_properties: [{nickname: the building, property_type: 4, fair_rental_days: 365, gross_rents: 120000, insurance: 6000,
+     interest: 30000, real_estate_taxes: 12000, repairs: 5000, utilities: 3000, depreciation: 40000,
+     qbi_trade_or_business: true}],
+   schedule_l_beginning: {lines: {"1": 30000, 9a: 1100000, 9b: 200000, "11": 150000, 19b: 760000, "21": 320000}},
+   schedule_l_end: {lines: {"1": 59400, 9a: 1100000, 9b: 236000, "11": 150000, 19b: 745000, "21": 328400}},
+   books: {net_income_per_books: 28400, book_depreciation: 36000}}
+expected:
+  page1: {"8": 0, "22": 0, "23": 0}
+  schedule_k: {"1": 0, "2": 24000, "5": 400, 14a: 0, 19a: 20000, 20a: 400}
+  k199a: {qbi: 24000, ubia: 1100000}
+  q4: false
+  b1: [partner A, partner B]
+  analysis: 24400
+  schedule_l: {beginning: 1080000, end: 1073400}
+  schedule_m1: {"1": 28400, "5": 28400, 7a: 4000, "8": 4000, "9": 24400}
+  schedule_m2: {"1": 300000, "3": 24400, "5": 324400, 6a: 20000, "8": 20000, "9": 304400}
+  k1:
+    partner A: {"1": 0, "2": 12000, "5": 200, 14A: 0, 19A: 10000, 20A: 200, qbi: 12000, ubia: 550000,
+                item_l: [150000, 0, 12200, 10000, 152200]}
+    partner B: {"1": 0, "2": 12000, "5": 200, 14A: 0, 19A: 10000, 20A: 200, qbi: 12000, ubia: 550000,
+                item_l: [150000, 0, 12200, 10000, 152200]}

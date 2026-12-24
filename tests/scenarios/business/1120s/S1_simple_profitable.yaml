@@ -1,0 +1,29 @@
+# Frozen from S1_simple_profitable.worksheet.md (APPROVED 2026-11-13).
+profile: {nickname: "landscaping co", total_assets_end_of_year: 60000}
+shareholders:
+  - {nickname: me, is_officer: true, works_in_business: true, distributions_received: 50000,
+     ownership_periods: [{start: 2026-01-01, end: 2026-12-31, shares: 100}]}
+inputs:
+  sells_products_or_holds_inventory: false
+  aaa_beginning: 20000
+  gross_receipts: 200000
+  officer_compensation: 60000
+  salaries_and_wages: 20000
+  rents: 18000
+  taxes_and_licenses: 5500
+  other_deductions:
+    - {description: supplies, amount: 5000}
+    - {description: business meals, amount: 3000, category: meals}
+  interest_income: 800
+expected:
+  schedule_m2_a: {"1": 20000, "2": 90000, "3": 800, "4": 0, "5": 1500, "6": 109300, "7": 50000, "8": 59300}
+  page1: {"1a": 200000, "1c": 200000, "3": 200000, "6": 200000, "7": 60000, "8": 20000, "11": 18000, "12": 5500,
+          "20": 6500, "21": 110000, "22": 90000, "23c": 0, "24z": 0, "26": 0, "27": 0}
+  q11_total_receipts: 200800
+  q11_answer_yes: true
+  form_1125e_required: false
+  schedule_k: {"1": 90000, "4": 800, "16c": 1500, "16d": 50000, "17a": 800, "18": 90800}
+  k17d: {qbi: 90000, w2_wages: 80000, ubia: 0}
+  k1:
+    me: {"1": 90000, "4": 800, "16C": 1500, "16D": 50000, "17A": 800, qbi: 90000, w2_wages: 80000,
+         item_g: "100.0000", item_h: [100, 100], item_d: [100, 100]}

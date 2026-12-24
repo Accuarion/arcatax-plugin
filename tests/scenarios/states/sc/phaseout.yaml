@@ -1,0 +1,9 @@
+description: single, half SCIAD phased out
+return:
+  profile: { filing_status: single, taxpayer_birth_year: 1990, dependents_confirmed: true }
+  w2s: [ { box1_wages: 67500, box3_ss_wages: 67500, box5_medicare_wages: 67500 } ]
+  states: { SC: { withholding: 0, answers: {  } } }
+expect:
+  sciad: 7500
+  taxable: 60000
+  total_tax: 2160

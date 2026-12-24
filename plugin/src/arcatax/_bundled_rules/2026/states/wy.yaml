@@ -1,0 +1,7 @@
+state: WY
+name: Wyoming
+tax_year: 2026
+income_tax: false
+sources:
+  official: { title: "Wyoming Legislature, policy brief on tax capacity (2021)", url: "https://wyoleg.gov/InterimCommittee/2021/03-20210510Policy-Brief-Wyoming-Tax-Capacity-LCCC-WCBEA-1.pdf" }
+note: "Wyoming has no income tax on individuals, so there is no resident return to file."

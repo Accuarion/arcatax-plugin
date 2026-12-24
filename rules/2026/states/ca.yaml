@@ -1,0 +1,92 @@
+state: CA
+name: California
+tax_year: 2026
+income_tax: true
+forms: ["540", "Schedule CA (540)"]
+sources:
+  ftb_2026: { title: "FTB Tax News, October 2026: 2026 California tax rates", url: "https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html" }
+  f540_2025: { title: "2025 Instructions for Form 540", url: "https://www.ftb.ca.gov/forms/2025/2025-540-instructions.html" }
+unverified:
+  - "The exemption-credit phaseout thresholds are the 2025 amounts; the FTB had not published 2026 amounts."
+  - "The 2026 rates, standard deduction, exemption credits and renter limits come from the FTB's October 2026 announcement, not the final 2026 Form 540 booklet."
+inputs:
+  full_year_health_coverage: { type: bool, ask: "Did everyone in your tax household have qualifying health coverage all year?" }
+  renter: { type: bool, ask: "Did you pay rent on your main California home for at least half of 2026?", default: false }
+  us_bond_interest: { type: money, ask: "Interest from US Treasury bonds and bills included in your income?", default: 0 }
+  state_tax_refund: { type: money, ask: "State income tax refund included in your federal income?", default: 0 }
+  unemployment_or_ca_lottery: { type: money, ask: "Unemployment pay or California Lottery winnings included in your federal income?", default: 0 }
+  other_state_muni_interest: { type: money, ask: "Tax-exempt interest from bonds of states other than California?", default: 0 }
+constants:
+  std_deduction: { source: ftb_2026, verified: false, value: { single: 5900, mfs: 5900, mfj: 11800, hoh: 11800, qss: 11800 } }
+  personal_credit: { source: ftb_2026, verified: false, value: 158 }
+  dependent_credit: { source: ftb_2026, verified: false, value: 491 }
+  renter_credit: { source: f540_2025, verified: false, value: { single: 60, mfs: 60, mfj: 120, hoh: 120, qss: 120 } }
+  renter_limit: { source: ftb_2026, verified: false, value: { single: 55830, mfs: 55830, mfj: 111660, hoh: 111660, qss: 111660 } }
+  phaseout_start: { source: f540_2025, verified: false, value: { single: 252203, mfs: 252203, mfj: 504411, hoh: 378310, qss: 504411 } }
+  phaseout_step: { source: f540_2025, verified: false, value: { single: 2500, mfs: 1250, mfj: 2500, hoh: 2500, qss: 2500 } }
+  phaseout_per_step: { source: f540_2025, verified: false, value: 6 }
+  mhs_threshold: { source: f540_2025, verified: false, value: 1000000 }
+  mhs_rate: { source: f540_2025, verified: false, value: 0.01 }
+  medical_floor: { source: f540_2025, verified: false, value: 0.075 }
+brackets:
+  main:
+    source: ftb_2026
+    verified: false
+    single:
+      - { up_to: 11456, rate: 0.01 }
+      - { up_to: 27157, rate: 0.02 }
+      - { up_to: 42861, rate: 0.04 }
+      - { up_to: 59498, rate: 0.06 }
+      - { up_to: 75197, rate: 0.08 }
+      - { up_to: 384109, rate: 0.093 }
+      - { up_to: 460927, rate: 0.103 }
+      - { up_to: 768213, rate: 0.113 }
+      - { up_to: null, rate: 0.123 }
+    mfj:
+      - { up_to: 22912, rate: 0.01 }
+      - { up_to: 54314, rate: 0.02 }
+      - { up_to: 85722, rate: 0.04 }
+      - { up_to: 118996, rate: 0.06 }
+      - { up_to: 150394, rate: 0.08 }
+      - { up_to: 768218, rate: 0.093 }
+      - { up_to: 921854, rate: 0.103 }
+      - { up_to: 1536426, rate: 0.113 }
+      - { up_to: null, rate: 0.123 }
+    hoh:
+      - { up_to: 22927, rate: 0.01 }
+      - { up_to: 54316, rate: 0.02 }
+      - { up_to: 70018, rate: 0.04 }
+      - { up_to: 86654, rate: 0.06 }
+      - { up_to: 102356, rate: 0.08 }
+      - { up_to: 522385, rate: 0.093 }
+      - { up_to: 626864, rate: 0.103 }
+      - { up_to: 1044771, rate: 0.113 }
+      - { up_to: null, rate: 0.123 }
+    mfs: single
+    qss: mfj
+unsupported:
+  - { when: "not in_.full_year_health_coverage", message: "The California health coverage penalty (Form 3853) is not modelled." }
+  - { when: "itemized > c.std_deduction and fed.line_11 > c.phaseout_start", message: "The California itemized deduction limit for high incomes is not modelled." }
+lines:
+  - { id: federal_agi, ref: "13", label: "Federal AGI", value: "fed.line_11" }
+  - { id: subtractions, ref: "14", label: "Subtractions (Schedule CA)", value: "fed.line_6b + in_.us_bond_interest + in_.state_tax_refund + in_.unemployment_or_ca_lottery" }
+  - { id: additions, ref: "16", label: "Additions (Schedule CA): HSA and other-state bond interest", value: "hsa_deduction + hsa_employer + in_.other_state_muni_interest" }
+  - { id: ca_agi, ref: "17", label: "California AGI", value: "federal_agi - subtractions + additions" }
+  - { id: itemized, ref: "", label: "California itemized deductions", value: "pos(item.medical_and_dental - ca_agi * c.medical_floor) + item.real_estate_taxes + item.personal_property_taxes + item.home_mortgage_interest + item.investment_interest + item.charity_cash + item.charity_noncash + item.casualty_loss_disaster + item.other_itemized" }
+  - { id: deduction, ref: "18", label: "Deduction (larger of itemized or standard)", value: "max(itemized, c.std_deduction)" }
+  - { id: taxable, ref: "19", label: "Taxable income", value: "pos(ca_agi - deduction)" }
+  - { id: tax, ref: "31", label: "Tax", value: "bracket_tax('main', taxable)" }
+  - { id: steps, ref: "", label: "Exemption phaseout steps", value: "ceil(pos(federal_agi - c.phaseout_start) / c.phaseout_step)", round: false }
+  - { id: exemptions, ref: "32", label: "Exemption credits", value: "pos(c.personal_credit - c.phaseout_per_step * steps) * ((2 if status == 'mfj' or status == 'qss' else 1) + age65 + blind) + pos(c.dependent_credit - c.phaseout_per_step * steps) * dependents" }
+  - { id: after_exemptions, ref: "33", label: "Tax after exemption credits", value: "pos(tax - exemptions)" }
+  - { id: renter_credit, ref: "46", label: "Nonrefundable renter's credit", value: "min(after_exemptions, c.renter_credit) if in_.renter and ca_agi <= c.renter_limit else 0" }
+  - { id: mental_health, ref: "62", label: "Behavioral health services tax", value: "pos(taxable - c.mhs_threshold) * c.mhs_rate" }
+  - { id: total, ref: "64", label: "Total tax", value: "after_exemptions - renter_credit + mental_health" }
+summary:
+  taxable_income: taxable
+  total_tax: total
+  refundable_credits: null
+warnings:
+  - { when: "taxable <= 100000", text: "Form 540 uses a printed tax table at this income; the official figure may differ by a few dollars." }
+  - { when: "itemized > c.std_deduction", text: "California itemized deductions were taken from your federal entries. California allows mortgage debt up to $1,000,000 and has its own charity limits; check them." }
+  - { when: "True", text: "Not computed for California: AMT, CalEITC, Young Child Tax Credit, child and dependent care credit, use tax, depreciation and other conformity differences." }

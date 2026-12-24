@@ -1,0 +1,109 @@
+state: IN
+name: Indiana
+tax_year: 2026
+income_tax: true
+forms:
+- IT-40
+- CT-40
+sources:
+  rates:
+    title: 'DOR rates page: 2026 state rate'
+    url: https://www.in.gov/dor/resources/tax-rates-and-reports/rates-fees-and-penalties/
+  it40:
+    title: 2025 IT-40 booklet
+    url: https://forms.in.gov/Download.aspx?id=16915
+  dn01:
+    title: 'Departmental Notice #1, county rates and exemption amounts'
+    url: https://www.in.gov/dor/files/dn01.pdf
+unverified:
+- Deductions and exemption amounts are from the 2025 booklet and withholding notice.
+inputs:
+  county_rate_pct:
+    type: money
+    ask: '2026 income tax rate (percent) for the county you lived in on January 1, 2026, from the Indiana DOR county
+      rate table? Example: 1.5'
+  rent_paid:
+    type: money
+    ask: Rent paid in 2026 on your Indiana home?
+    default: 0
+  additional_exemption_children:
+    type: int
+    ask: How many dependents qualify for the additional $1,500 child exemption?
+    default: 0
+constants:
+  rate:
+    source: rates
+    verified: true
+    value: 0.0295
+  exemption:
+    source: it40
+    verified: false
+    value: 1000
+  child_extra:
+    source: dn01
+    verified: false
+    value: 1500
+  rent_max:
+    source: it40
+    verified: false
+    value:
+      single: 3000
+      mfj: 3000
+      mfs: 1500
+      hoh: 3000
+      qss: 3000
+  property_max:
+    source: it40
+    verified: false
+    value:
+      single: 2500
+      mfj: 2500
+      mfs: 1250
+      hoh: 2500
+      qss: 2500
+unsupported: []
+lines:
+- id: agi
+  ref: '1'
+  label: Federal AGI
+  value: fed.line_11
+- id: ss
+  ref: Sch 2
+  label: Social Security deduction
+  value: fed.line_6b
+- id: rent
+  ref: Sch 2
+  label: Renter's deduction
+  value: min(in_.rent_paid, c.rent_max)
+- id: property
+  ref: Sch 2
+  label: Homeowner's property tax deduction
+  value: min(item.real_estate_taxes, c.property_max)
+- id: exemptions
+  ref: '6'
+  label: Exemptions
+  value: c.exemption * (people + dependents) + c.child_extra * in_.additional_exemption_children
+- id: taxable
+  ref: '7'
+  label: State taxable income
+  value: pos(agi - ss - rent - property - exemptions)
+- id: state_tax
+  ref: '8'
+  label: State income tax
+  value: taxable * c.rate
+- id: county_tax
+  ref: '9'
+  label: County income tax
+  value: taxable * in_.county_rate_pct / 100
+- id: total
+  ref: '11'
+  label: Total tax
+  value: state_tax + county_tax
+summary:
+  taxable_income: taxable
+  total_tax: total
+  refundable_credits: null
+warnings:
+- when: 'True'
+  text: 'Not included: age 65 / blind exemptions, unemployment deduction, earned income credit, additions and other
+    credits.'

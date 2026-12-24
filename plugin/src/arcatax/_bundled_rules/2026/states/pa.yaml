@@ -1,0 +1,32 @@
+state: PA
+name: Pennsylvania
+tax_year: 2026
+income_tax: true
+forms: ["PA-40"]
+sources:
+  rates: { title: "PA Department of Revenue tax rates", url: "https://www.pa.gov/agencies/revenue/resources/tax-rates" }
+  sp: { title: "PA personal income tax guide, Tax Forgiveness", url: "https://www.pa.gov/agencies/revenue/forms-and-publications/pa-personal-income-tax-guide/tax-forgiveness" }
+  rev631: { title: "REV-631 Tax Forgiveness", url: "https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/rev-631.pdf" }
+unverified:
+  - "Tax forgiveness tables are the current Department of Revenue tables, not a 2026 PA-40 SP."
+inputs:
+  pa_compensation: { type: money, ask: "PA compensation: total of W-2 box 16 for Pennsylvania?" }
+  pa_rents: { type: money, ask: "Net rents and royalties taxable in PA?", default: 0 }
+  pa_exempt_interest: { type: money, ask: "Interest in federal taxable interest that PA does not tax (US obligations)?", default: 0 }
+  pa_other_eligibility_income: { type: money, ask: "Other income counted for tax forgiveness (alimony, gifts, etc.)?", default: 0 }
+constants:
+  rate: { source: rates, verified: true, value: 0.0307 }
+  forgive_base: { source: sp, verified: false, value: { single: 6500, mfj: 13000, mfs: 6500, hoh: 6500, qss: 6500 } }
+  forgive_dependent: { source: sp, verified: false, value: 9500 }
+unsupported:
+  - { when: "status == 'mfs'", message: "Pennsylvania married filing separately is not supported yet (tax forgiveness needs both spouses' income)." }
+lines:
+  - { id: taxable, ref: "9", label: "PA taxable income", value: "in_.pa_compensation + pos(fed.line_2b - in_.pa_exempt_interest) + fed.line_3b + pos(earned_income - wages) + pos(fed.line_7) + pos(in_.pa_rents)" }
+  - { id: tax, ref: "12", label: "PA tax", value: "c.rate * taxable" }
+  - { id: eligibility, ref: "SP", label: "Eligibility income", value: "taxable + in_.pa_other_eligibility_income" }
+  - { id: forgive_pct, ref: "SP", label: "Forgiveness share", value: "pos(1 - 0.1 * ceil(pos(eligibility - c.forgive_base - c.forgive_dependent * dependents) / 250))", round: false }
+  - { id: forgiveness, ref: "21", label: "Tax forgiveness", value: "tax * forgive_pct" }
+  - { id: total, ref: "T", label: "Total tax", value: "tax - forgiveness" }
+summary: { taxable_income: taxable, total_tax: total, refundable_credits: null }
+warnings:
+  - { when: "True", text: "Local earned income tax, unreimbursed employee expenses, loss netting within a class and PA-specific basis differences are not figured. A person claimed as a dependent may not qualify for forgiveness." }

@@ -1,0 +1,39 @@
+state: VT
+name: Vermont
+tax_year: 2026
+income_tax: true
+forms: ["IN-111"]
+sources:
+  in114: { title: "2026 Form IN-114 instructions (rate schedules)", url: "https://tax.vermont.gov/sites/tax/files/documents/IN-114-Instr-2026.pdf" }
+  symposium: { title: "Vermont 2026 Fall Tax Symposium slides", url: "https://tax.vermont.gov/sites/tax/files/documents/2026%20Fall%20Symposium%20-%20All%20Slides%20w%20alt%20text.pdf" }
+  s5822: { title: "32 V.S.A. 5822", url: "https://legislature.vermont.gov/statutes/section/32/151/05822" }
+unverified:
+  - "Rate schedules are from the 2026 estimated tax instructions, not the final IN-111."
+inputs:
+  us_bond_interest: { type: money, ask: "Interest from US government obligations included in federal income?", default: 0 }
+constants:
+  std_deduction: { source: symposium, verified: true, value: { single: 7850, mfj: 15700, mfs: 7850, hoh: 11800, qss: 15700 } }
+  extra_std: { source: symposium, verified: true, value: 1300 }
+  exemption: { source: symposium, verified: true, value: 5400 }
+brackets:
+  main:
+    source: in114
+    verified: false
+    single: [ { up_to: 50750, rate: 0.0335 }, { up_to: 122850, rate: 0.066 }, { up_to: 256300, rate: 0.076 }, { up_to: null, rate: 0.0875 } ]
+    mfj: [ { up_to: 84700, rate: 0.0335 }, { up_to: 204750, rate: 0.066 }, { up_to: 312050, rate: 0.076 }, { up_to: null, rate: 0.0875 } ]
+    mfs: [ { up_to: 42350, rate: 0.0335 }, { up_to: 102375, rate: 0.066 }, { up_to: 156025, rate: 0.076 }, { up_to: null, rate: 0.0875 } ]
+    hoh: [ { up_to: 68000, rate: 0.0335 }, { up_to: 175500, rate: 0.066 }, { up_to: 284150, rate: 0.076 }, { up_to: null, rate: 0.0875 } ]
+    qss: mfj
+unsupported:
+  - { when: "fed.line_6b > 0", message: "Vermont Social Security exemption for 2026 is not sourced yet." }
+lines:
+  - { id: agi, ref: "1", label: "Federal AGI", value: "fed.line_11" }
+  - { id: std, ref: "4", label: "Standard deduction", value: "c.std_deduction + c.extra_std * (age65 + blind)" }
+  - { id: exemptions, ref: "5", label: "Personal exemptions", value: "c.exemption * (people + dependents)" }
+  - { id: taxable, ref: "7", label: "Vermont taxable income", value: "pos(agi - in_.us_bond_interest - std - exemptions)" }
+  - { id: schedule_tax, ref: "8", label: "Tax from schedule", value: "bracket_tax('main', taxable)" }
+  - { id: total, ref: "T", label: "Total tax", value: "max(schedule_tax, 0.03 * agi) if agi > 150000 else schedule_tax" }
+summary: { taxable_income: taxable, total_tax: total, refundable_credits: null }
+warnings:
+  - { when: "fed.line_7 > 0", text: "Vermont's capital gain exclusion is not figured; tax may be overstated." }
+  - { when: "True", text: "Vermont child tax, earned income, child care and charitable credits are not figured." }

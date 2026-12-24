@@ -1,0 +1,30 @@
+state: ND
+name: North Dakota
+tax_year: 2026
+income_tax: true
+forms: ["ND-1"]
+sources:
+  es: { title: "2026 Form ND-1ES", url: "https://www.tax.nd.gov/sites/www/files/documents/forms/individual/2025-iit/28709-form-nd-1es-2026.pdf" }
+  b: { title: "2025 ND individual income tax booklet", url: "https://www.tax.nd.gov/sites/www/files/documents/forms/individual/2025-iit/2025-individual-income-tax-booklet.pdf" }
+unverified:
+  - "Return structure and subtractions are from the 2025 booklet."
+constants: {}
+brackets:
+  main:
+    source: es
+    verified: true
+    single: [ { up_to: 49575, rate: 0.0 }, { up_to: 250400, rate: 0.0195 }, { up_to: null, rate: 0.025 } ]
+    mfj: [ { up_to: 82800, rate: 0.0 }, { up_to: 304850, rate: 0.0195 }, { up_to: null, rate: 0.025 } ]
+    mfs: [ { up_to: 41400, rate: 0.0 }, { up_to: 152425, rate: 0.0195 }, { up_to: null, rate: 0.025 } ]
+    hoh: [ { up_to: 66400, rate: 0.0 }, { up_to: 277600, rate: 0.0195 }, { up_to: null, rate: 0.025 } ]
+    qss: mfj
+unsupported:
+  - { when: "fed.line_7 > 0", message: "North Dakota 40% capital gain exclusion worksheet is not built." }
+lines:
+  - { id: fed_ti, ref: "1b", label: "Federal taxable income", value: "fed.line_15" }
+  - { id: social_security, ref: "15", label: "Social Security exclusion", value: "fed.line_6b" }
+  - { id: taxable, ref: "18", label: "ND taxable income", value: "pos(fed_ti - social_security)" }
+  - { id: tax, ref: "20", label: "Tax", value: "bracket_tax('main', taxable)" }
+summary: { taxable_income: taxable, total_tax: tax, refundable_credits: null }
+warnings:
+  - { when: "True", text: "Qualified dividend exclusion, marriage penalty credit and other adjustments are not computed." }

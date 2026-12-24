@@ -1,0 +1,2586 @@
+{
+ "generated_from": "c6306c0",
+ "tools": [
+  {
+   "description": "Run the deterministic engine. Returns every Form 1040 line, supporting schedules, warnings, open\nquestions and a ready-to-show Markdown audit table. This is the ONLY source of tax numbers.",
+   "inputSchema": {
+    "properties": {
+     "tax_year": {
+      "default": 2026,
+      "title": "Tax Year",
+      "type": "integer"
+     }
+    },
+    "title": "calculate_1040_returnArguments",
+    "type": "object"
+   },
+   "name": "calculate_1040_return"
+  },
+  {
+   "description": "Save a pending extraction into the return. Pass confirmed_by_user=true ONLY after the user has compared\neach amount to their form and said it is correct. `corrections` maps a box key (e.g. 'box1_wages') to the\namount the user says is right. `alias` is a short nickname the user chooses (e.g. 'day job'), not a real name.\n\nExample: {\"doc_id\": \"d1\", \"confirmed_by_user\": true, \"alias\": \"day job\", \"corrections\": {\"box1_wages\": 85000}}",
+   "inputSchema": {
+    "properties": {
+     "alias": {
+      "title": "Alias",
+      "type": "string"
+     },
+     "confirmed_by_user": {
+      "default": false,
+      "title": "Confirmed By User",
+      "type": "boolean"
+     },
+     "corrections": {
+      "additionalProperties": {
+       "type": "number"
+      },
+      "title": "Corrections",
+      "type": "object"
+     },
+     "doc_id": {
+      "title": "Doc Id",
+      "type": "string"
+     },
+     "owner": {
+      "default": "taxpayer",
+      "enum": [
+       "taxpayer",
+       "spouse"
+      ],
+      "title": "Owner",
+      "type": "string"
+     },
+     "tax_year": {
+      "default": 2026,
+      "title": "Tax Year",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "doc_id"
+    ],
+    "title": "confirm_extractionArguments",
+    "type": "object"
+   },
+   "name": "confirm_extraction"
+  },
+  {
+   "description": "Throw away a pending extraction the user rejected. Nothing was ever added to the return.",
+   "inputSchema": {
+    "properties": {
+     "doc_id": {
+      "title": "Doc Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "doc_id"
+    ],
+    "title": "discard_pendingArguments",
+    "type": "object"
+   },
+   "name": "discard_pending"
+  },
+  {
+   "description": "Recalculate, then write returns/2026_Form1040_Draft.pdf (the official IRS form with numbers only; for\nprinting and mailing) and returns/2026_return.txf. Uses the blank form bundled with ArcaTax. If none exists for\nthe year yet, the PDF is skipped with an explanation; only if the user explicitly agrees may you retry with\ndownload_blank_form=true, which downloads the blank form from irs.gov (no tax data is sent).",
+   "inputSchema": {
+    "properties": {
+     "download_blank_form": {
+      "default": false,
+      "title": "Download Blank Form",
+      "type": "boolean"
+     },
+     "tax_year": {
+      "default": 2026,
+      "title": "Tax Year",
+      "type": "integer"
+     }
+    },
+    "title": "export_filing_packetArguments",
+    "type": "object"
+   },
+   "name": "export_filing_packet"
+  },
+  {
+   "description": "Read one W-2, 1099-INT, 1099-DIV or 1099-NEC locally (text layer; local OCR only if installed). Returns ONLY\nbox labels and amounts, held as PENDING (not in the return). If status is 'could_not_read', do not guess:\ntell the user to type the values and use the upsert_* tools. After the user checks the amounts, call\nconfirm_extraction.",
+   "inputSchema": {
+    "properties": {
+     "doc_id": {
+      "title": "Doc Id",
+      "type": "string"
+     },
+     "tax_year": {
+      "default": 2026,
+      "title": "Tax Year",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "doc_id"
+    ],
+    "title": "extract_documentArguments",
+    "type": "object"
+   },
+   "name": "extract_document"
+  },
+  {
+   "description": "Return the computed return as a form-by-form, line-by-line entry guide in the order to add forms in the\nIRS's Free File Fillable Forms (or any tax software), with check figures to compare against that software's\ntotals. ArcaTax does NOT e-file: say so, and present the 'markdown' field to the user as-is.",
+   "inputSchema": {
+    "properties": {
+     "tax_year": {
+      "default": 2026,
+      "title": "Tax Year",
+      "type": "integer"
+     }
+    },
+    "title": "get_filing_guideArguments",
+    "type": "object"
+   },
+   "name": "get_filing_guide"
+  },
+  {
+   "description": "Summarize what is on file for the return and list the open gap-analysis questions.",
+   "inputSchema": {
+    "properties": {
+     "tax_year": {
+      "default": 2026,
+      "title": "Tax Year",
+      "type": "integer"
+     }
+    },
+    "title": "get_return_statusArguments",
+    "type": "object"
+   },
+   "name": "get_return_status"
+  },
+  {
+   "description": "PERMANENTLY delete saved ArcaTax data from this computer. Destructive and irreversible. Call it first WITHOUT\n`confirmation` to get a preview, tell the user exactly what each choice deletes, and pass `confirmation` only if\nthe user themselves types one of these exact phrases in chat:\n'DELETE ARCATAX PERSONAL DATA' deletes the personal return, pending extractions, snapshots and exports;\n'DELETE ALL ARCATAX DATA' deletes that AND any business-return data.\nNever fill in a phrase on the user's behalf. Original documents (tax_docs, business_docs) are never touched.",
+   "inputSchema": {
+    "properties": {
+     "confirmation": {
+      "default": "",
+      "title": "Confirmation",
+      "type": "string"
+     }
+    },
+    "title": "purge_all_dataArguments",
+    "type": "object"
+   },
+   "name": "purge_all_data"
+  },
+  {
+   "description": "Delete a W-2, 1099, Schedule C, Schedule E or K-1 record by id. Confirm with the user first.",
+   "inputSchema": {
+    "properties": {
+     "document_id": {
+      "title": "Document Id",
+      "type": "string"
+     },
+     "tax_year": {
+      "default": 2026,
+      "title": "Tax Year",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "document_id"
+    ],
+    "title": "remove_documentArguments",
+    "type": "object"
+   },
+   "name": "remove_document"
+  },
+  {
+   "description": "List documents in the intake folder as opaque doc_ids with a guessed form type. File names are never shown.",
+   "inputSchema": {
+    "properties": {},
+    "title": "scan_intake_folderArguments",
+    "type": "object"
+   },
+   "name": "scan_intake_folder"
+  },
+  {
+   "description": "Choose the folder (inside the user's home folder) where they keep their tax documents. Default:\n~/ArcaTax/tax_docs. The user puts W-2 / 1099 PDFs or photos there; they must NOT upload documents into the chat.",
+   "inputSchema": {
+    "properties": {
+     "path": {
+      "title": "Path",
+      "type": "string"
+     }
+    },
+    "required": [
+     "path"
+    ],
+    "title": "set_intake_folderArguments",
+    "type": "object"
+   },
+   "name": "set_intake_folder"
+  },
+  {
+   "description": "Set filing status, birth years, blind flags and dependents. Only fields you pass are changed;\npassing `dependents` replaces the whole list (pass [] to record 'no dependents').\n\n`filing_status` is a plain string: one of \"single\", \"mfj\", \"mfs\", \"hoh\", \"qss\".\nExample: {\"filing_status\": \"single\", \"taxpayer_birth_year\": 1985, \"dependents\": []}\nExample: {\"filing_status\": \"mfj\", \"taxpayer_birth_year\": 1980, \"spouse_birth_year\": 1982,\n          \"dependents\": [{\"name\": \"Sam\", \"birth_year\": 2015}]}",
+   "inputSchema": {
+    "properties": {
+     "can_be_claimed_as_dependent": {
+      "title": "Can Be Claimed As Dependent",
+      "type": "boolean"
+     },
+     "dependents": {
+      "items": {
+       "additionalProperties": false,
+       "properties": {
+        "birth_year": {
+         "maximum": 2100,
+         "minimum": 1900,
+         "title": "Birth Year",
+         "type": "integer"
+        },
+        "has_valid_ssn": {
+         "default": true,
+         "description": "Child Tax Credit requires an SSN valid for employment.",
+         "title": "Has Valid Ssn",
+         "type": "boolean"
+        },
+        "months_lived_with_you": {
+         "default": 12,
+         "maximum": 12,
+         "minimum": 0,
+         "title": "Months Lived With You",
+         "type": "integer"
+        },
+        "name": {
+         "description": "First name or nickname is enough; never an SSN.",
+         "title": "Name",
+         "type": "string"
+        },
+        "relationship": {
+         "default": "child",
+         "title": "Relationship",
+         "type": "string"
+        }
+       },
+       "required": [
+        "name",
+        "birth_year"
+       ],
+       "title": "Dependent",
+       "type": "object"
+      },
+      "title": "Dependents",
+      "type": "array"
+     },
+     "filing_status": {
+      "enum": [
+       "single",
+       "mfj",
+       "mfs",
+       "hoh",
+       "qss"
+      ],
+      "title": "FilingStatus",
+      "type": "string"
+     },
+     "lived_apart_from_spouse_all_year": {
+      "title": "Lived Apart From Spouse All Year",
+      "type": "boolean"
+     },
+     "spouse_birth_year": {
+      "title": "Spouse Birth Year",
+      "type": "integer"
+     },
+     "spouse_blind": {
+      "title": "Spouse Blind",
+      "type": "boolean"
+     },
+     "tax_year": {
+      "default": 2026,
+      "title": "Tax Year",
+      "type": "integer"
+     },
+     "taxpayer_birth_year": {
+      "title": "Taxpayer Birth Year",
+      "type": "integer"
+     },
+     "taxpayer_blind": {
+      "title": "Taxpayer Blind",
+      "type": "boolean"
+     }
+    },
+    "title": "update_filing_profileArguments",
+    "type": "object"
+   },
+   "name": "update_filing_profile"
+  },
+  {
+   "description": "Set itemized deductions, Schedule 1 adjustments, estimated payments, other income, or capital-loss\ncarryovers. Each section you pass REPLACES that section; sections you omit are untouched.\n\nExample: {\"payments\": {\"estimated_tax_payments\": 4000}}",
+   "inputSchema": {
+    "properties": {
+     "adjustments": {
+      "additionalProperties": false,
+      "description": "Schedule 1 Part II adjustments the user supplies (SE tax deduction is computed).",
+      "properties": {
+       "hsa_deduction": {
+        "anyOf": [
+         {
+          "minimum": 0.0,
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "",
+        "title": "Hsa Deduction"
+       },
+       "ira_deduction": {
+        "anyOf": [
+         {
+          "minimum": 0.0,
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "",
+        "title": "Ira Deduction"
+       },
+       "other_adjustments": {
+        "anyOf": [
+         {
+          "minimum": 0.0,
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "Pre-computed pass-through, e.g. student loan interest",
+        "title": "Other Adjustments"
+       },
+       "self_employed_health_insurance": {
+        "anyOf": [
+         {
+          "minimum": 0.0,
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "",
+        "title": "Self Employed Health Insurance"
+       },
+       "sep_ira_contribution": {
+        "anyOf": [
+         {
+          "minimum": 0.0,
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "",
+        "title": "Sep Ira Contribution"
+       },
+       "solo_401k_employee_deferral": {
+        "anyOf": [
+         {
+          "minimum": 0.0,
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "",
+        "title": "Solo 401K Employee Deferral"
+       },
+       "solo_401k_employer_contribution": {
+        "anyOf": [
+         {
+          "minimum": 0.0,
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "",
+        "title": "Solo 401K Employer Contribution"
+       }
+      },
+      "title": "Adjustments",
+      "type": "object"
+     },
+     "carryovers": {
+      "additionalProperties": false,
+      "properties": {
+       "long_term": {
+        "anyOf": [
+         {
+          "minimum": 0.0,
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "",
+        "title": "Long Term"
+       },
+       "short_term": {
+        "anyOf": [
+         {
+          "minimum": 0.0,
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "Positive number from last year's Schedule D worksheet",
+        "title": "Short Term"
+       }
+      },
+      "title": "CapitalLossCarryovers",
+      "type": "object"
+     },
+     "itemized": {
+      "additionalProperties": false,
+      "properties": {
+       "casualty_loss_disaster": {
+        "anyOf": [
+         {
+          "minimum": 0.0,
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "",
+        "title": "Casualty Loss Disaster"
+       },
+       "charity_cash": {
+        "anyOf": [
+         {
+          "minimum": 0.0,
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "",
+        "title": "Charity Cash"
+       },
+       "charity_noncash": {
+        "anyOf": [
+         {
+          "minimum": 0.0,
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "",
+        "title": "Charity Noncash"
+       },
+       "home_mortgage_interest": {
+        "anyOf": [
+         {
+          "minimum": 0.0,
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "Deductible amount (after the $750k debt limit)",
+        "title": "Home Mortgage Interest"
+       },
+       "investment_interest": {
+        "anyOf": [
+         {
+          "minimum": 0.0,
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "",
+        "title": "Investment Interest"
+       },
+       "medical_and_dental": {
+        "anyOf": [
+         {
+          "minimum": 0.0,
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "Total unreimbursed; the 7.5% AGI floor is applied for you",
+        "title": "Medical And Dental"
+       },
+       "other_itemized": {
+        "anyOf": [
+         {
+          "minimum": 0.0,
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "",
+        "title": "Other Itemized"
+       },
+       "personal_property_taxes": {
+        "anyOf": [
+         {
+          "minimum": 0.0,
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "",
+        "title": "Personal Property Taxes"
+       },
+       "real_estate_taxes": {
+        "anyOf": [
+         {
+          "minimum": 0.0,
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "",
+        "title": "Real Estate Taxes"
+       },
+       "state_local_income_or_sales_tax": {
+        "anyOf": [
+         {
+          "minimum": 0.0,
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "",
+        "title": "State Local Income Or Sales Tax"
+       }
+      },
+      "title": "ItemizedDeductions",
+      "type": "object"
+     },
+     "other_income": {
+      "additionalProperties": false,
+      "properties": {
+       "ira_pension_taxable": {
+        "anyOf": [
+         {
+          "minimum": 0.0,
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "Legacy: a pre-computed taxable 1099-R total. Prefer one upsert_1099 1099-R record per form; ArcaTax refuses to calculate when both are used.",
+        "title": "Ira Pension Taxable"
+       },
+       "other_income": {
+        "anyOf": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "Unemployment, state refund, gambling, etc. (Schedule 1 line 9)",
+        "title": "Other Income"
+       },
+       "social_security_taxable": {
+        "anyOf": [
+         {
+          "minimum": 0.0,
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "Taxable portion (1040 line 6b), pre-computed",
+        "title": "Social Security Taxable"
+       }
+      },
+      "title": "OtherIncome",
+      "type": "object"
+     },
+     "payments": {
+      "additionalProperties": false,
+      "properties": {
+       "estimated_tax_payments": {
+        "anyOf": [
+         {
+          "minimum": 0.0,
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "Total of 1040-ES payments made for 2026",
+        "title": "Estimated Tax Payments"
+       },
+       "other_federal_withholding": {
+        "anyOf": [
+         {
+          "minimum": 0.0,
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "e.g. SSA-1099, 1099-R, 1099-G box 4",
+        "title": "Other Federal Withholding"
+       },
+       "prior_year_overpayment_applied": {
+        "anyOf": [
+         {
+          "minimum": 0.0,
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "",
+        "title": "Prior Year Overpayment Applied"
+       }
+      },
+      "title": "Payments",
+      "type": "object"
+     },
+     "tax_year": {
+      "default": 2026,
+      "title": "Tax Year",
+      "type": "integer"
+     }
+    },
+    "title": "update_other_inputsArguments",
+    "type": "object"
+   },
+   "name": "update_other_inputs"
+  },
+  {
+   "description": "Add or replace one or more 1099-INT / 1099-DIV / 1099-B / 1099-NEC / 1099-R records (matched by `id`).\nFor 1099-B, send one record per sale or per broker summary line. `form_type` picks the record shape.\nExample: {\"documents\": [{\"form_type\": \"1099-INT\", \"id\": \"int-bank\", \"payer\": \"bank\", \"box1_interest\": 412},\n          {\"form_type\": \"1099-DIV\", \"id\": \"div-broker\", \"box1a_ordinary_dividends\": 900,\n           \"box1b_qualified_dividends\": 700}]}\n1099-R example (one record per form; `payer` is a nickname, never the payer's name or EIN):\n{\"documents\": [{\"form_type\": \"1099-R\", \"id\": \"r-old-401k\", \"payer\": \"old 401k\", \"box1_gross_distribution\": 12000,\n           \"box2a_taxable_amount\": 12000, \"box4_federal_withheld\": 2400, \"box7_codes\": \"1\",\n           \"box7_ira_sep_simple\": false, \"early_exception_claimed\": \"no\"}]}\n`early_exception_claimed` and `qcd_any` are \"yes\", \"no\" or \"unknown\" (the user's answer).",
+   "inputSchema": {
+    "properties": {
+     "documents": {
+      "items": {
+       "oneOf": [
+        {
+         "additionalProperties": false,
+         "properties": {
+          "box1_interest": {
+           "anyOf": [
+            {
+             "minimum": 0.0,
+             "type": "number"
+            },
+            {
+             "type": "string"
+            }
+           ],
+           "default": "0",
+           "description": "",
+           "title": "Box1 Interest"
+          },
+          "box3_us_obligations_interest": {
+           "anyOf": [
+            {
+             "minimum": 0.0,
+             "type": "number"
+            },
+            {
+             "type": "string"
+            }
+           ],
+           "default": "0",
+           "description": "",
+           "title": "Box3 Us Obligations Interest"
+          },
+          "box4_federal_withheld": {
+           "anyOf": [
+            {
+             "minimum": 0.0,
+             "type": "number"
+            },
+            {
+             "type": "string"
+            }
+           ],
+           "default": "0",
+           "description": "",
+           "title": "Box4 Federal Withheld"
+          },
+          "box8_tax_exempt_interest": {
+           "anyOf": [
+            {
+             "minimum": 0.0,
+             "type": "number"
+            },
+            {
+             "type": "string"
+            }
+           ],
+           "default": "0",
+           "description": "",
+           "title": "Box8 Tax Exempt Interest"
+          },
+          "form_type": {
+           "const": "1099-INT",
+           "default": "1099-INT",
+           "title": "Form Type",
+           "type": "string"
+          },
+          "id": {
+           "title": "Id",
+           "type": "string"
+          },
+          "owner": {
+           "default": "taxpayer",
+           "enum": [
+            "taxpayer",
+            "spouse"
+           ],
+           "title": "Owner",
+           "type": "string"
+          },
+          "payer": {
+           "default": "1099-INT",
+           "title": "Payer",
+           "type": "string"
+          }
+         },
+         "title": "Form1099INT",
+         "type": "object"
+        },
+        {
+         "additionalProperties": false,
+         "properties": {
+          "box12_exempt_interest_dividends": {
+           "anyOf": [
+            {
+             "minimum": 0.0,
+             "type": "number"
+            },
+            {
+             "type": "string"
+            }
+           ],
+           "default": "0",
+           "description": "",
+           "title": "Box12 Exempt Interest Dividends"
+          },
+          "box1a_ordinary_dividends": {
+           "anyOf": [
+            {
+             "minimum": 0.0,
+             "type": "number"
+            },
+            {
+             "type": "string"
+            }
+           ],
+           "default": "0",
+           "description": "",
+           "title": "Box1A Ordinary Dividends"
+          },
+          "box1b_qualified_dividends": {
+           "anyOf": [
+            {
+             "minimum": 0.0,
+             "type": "number"
+            },
+            {
+             "type": "string"
+            }
+           ],
+           "default": "0",
+           "description": "",
+           "title": "Box1B Qualified Dividends"
+          },
+          "box2a_capital_gain_distributions": {
+           "anyOf": [
+            {
+             "minimum": 0.0,
+             "type": "number"
+            },
+            {
+             "type": "string"
+            }
+           ],
+           "default": "0",
+           "description": "",
+           "title": "Box2A Capital Gain Distributions"
+          },
+          "box4_federal_withheld": {
+           "anyOf": [
+            {
+             "minimum": 0.0,
+             "type": "number"
+            },
+            {
+             "type": "string"
+            }
+           ],
+           "default": "0",
+           "description": "",
+           "title": "Box4 Federal Withheld"
+          },
+          "box5_section_199a_dividends": {
+           "anyOf": [
+            {
+             "minimum": 0.0,
+             "type": "number"
+            },
+            {
+             "type": "string"
+            }
+           ],
+           "default": "0",
+           "description": "",
+           "title": "Box5 Section 199A Dividends"
+          },
+          "form_type": {
+           "const": "1099-DIV",
+           "default": "1099-DIV",
+           "title": "Form Type",
+           "type": "string"
+          },
+          "id": {
+           "title": "Id",
+           "type": "string"
+          },
+          "owner": {
+           "default": "taxpayer",
+           "enum": [
+            "taxpayer",
+            "spouse"
+           ],
+           "title": "Owner",
+           "type": "string"
+          },
+          "payer": {
+           "default": "1099-DIV",
+           "title": "Payer",
+           "type": "string"
+          }
+         },
+         "title": "Form1099DIV",
+         "type": "object"
+        },
+        {
+         "additionalProperties": false,
+         "description": "One sale (or one summarized broker line).",
+         "properties": {
+          "acquired_various": {
+           "default": false,
+           "title": "Acquired Various",
+           "type": "boolean"
+          },
+          "box4_federal_withheld": {
+           "anyOf": [
+            {
+             "minimum": 0.0,
+             "type": "number"
+            },
+            {
+             "type": "string"
+            }
+           ],
+           "default": "0",
+           "description": "",
+           "title": "Box4 Federal Withheld"
+          },
+          "cost_basis": {
+           "anyOf": [
+            {
+             "minimum": 0.0,
+             "type": "number"
+            },
+            {
+             "type": "string"
+            }
+           ],
+           "default": "0",
+           "description": "",
+           "title": "Cost Basis"
+          },
+          "date_acquired": {
+           "format": "date",
+           "title": "Date Acquired",
+           "type": "string"
+          },
+          "date_sold": {
+           "format": "date",
+           "title": "Date Sold",
+           "type": "string"
+          },
+          "description": {
+           "title": "Description",
+           "type": "string"
+          },
+          "form_type": {
+           "const": "1099-B",
+           "default": "1099-B",
+           "title": "Form Type",
+           "type": "string"
+          },
+          "id": {
+           "title": "Id",
+           "type": "string"
+          },
+          "owner": {
+           "default": "taxpayer",
+           "enum": [
+            "taxpayer",
+            "spouse"
+           ],
+           "title": "Owner",
+           "type": "string"
+          },
+          "proceeds": {
+           "anyOf": [
+            {
+             "minimum": 0.0,
+             "type": "number"
+            },
+            {
+             "type": "string"
+            }
+           ],
+           "default": "0",
+           "description": "",
+           "title": "Proceeds"
+          },
+          "term": {
+           "enum": [
+            "short",
+            "long"
+           ],
+           "title": "Term",
+           "type": "string"
+          },
+          "wash_sale_loss_disallowed": {
+           "anyOf": [
+            {
+             "minimum": 0.0,
+             "type": "number"
+            },
+            {
+             "type": "string"
+            }
+           ],
+           "default": "0",
+           "description": "Box 1g",
+           "title": "Wash Sale Loss Disallowed"
+          }
+         },
+         "required": [
+          "description",
+          "term"
+         ],
+         "title": "Form1099B",
+         "type": "object"
+        },
+        {
+         "additionalProperties": false,
+         "properties": {
+          "box1_nonemployee_compensation": {
+           "anyOf": [
+            {
+             "minimum": 0.0,
+             "type": "number"
+            },
+            {
+             "type": "string"
+            }
+           ],
+           "default": "0",
+           "description": "",
+           "title": "Box1 Nonemployee Compensation"
+          },
+          "box4_federal_withheld": {
+           "anyOf": [
+            {
+             "minimum": 0.0,
+             "type": "number"
+            },
+            {
+             "type": "string"
+            }
+           ],
+           "default": "0",
+           "description": "",
+           "title": "Box4 Federal Withheld"
+          },
+          "business_id": {
+           "description": "Id of the ScheduleCBusiness this income belongs to.",
+           "title": "Business Id",
+           "type": "string"
+          },
+          "form_type": {
+           "const": "1099-NEC",
+           "default": "1099-NEC",
+           "title": "Form Type",
+           "type": "string"
+          },
+          "id": {
+           "title": "Id",
+           "type": "string"
+          },
+          "owner": {
+           "default": "taxpayer",
+           "enum": [
+            "taxpayer",
+            "spouse"
+           ],
+           "title": "Owner",
+           "type": "string"
+          },
+          "payer": {
+           "default": "1099-NEC",
+           "title": "Payer",
+           "type": "string"
+          }
+         },
+         "title": "Form1099NEC",
+         "type": "object"
+        },
+        {
+         "additionalProperties": false,
+         "description": "Distributions from pensions, annuities, retirement plans and IRAs. Typed by the user (not read from PDFs).",
+         "properties": {
+          "box1_gross_distribution": {
+           "anyOf": [
+            {
+             "minimum": 0.0,
+             "type": "number"
+            },
+            {
+             "type": "string"
+            }
+           ],
+           "default": "0",
+           "description": "Box 1",
+           "title": "Box1 Gross Distribution"
+          },
+          "box2a_taxable_amount": {
+           "anyOf": [
+            {
+             "minimum": 0.0,
+             "type": "number"
+            },
+            {
+             "type": "string"
+            }
+           ],
+           "default": "0",
+           "description": "Box 2a",
+           "title": "Box2A Taxable Amount"
+          },
+          "box2b_taxable_not_determined": {
+           "default": false,
+           "description": "Box 2b first checkbox",
+           "title": "Box2B Taxable Not Determined",
+           "type": "boolean"
+          },
+          "box2b_total_distribution": {
+           "default": false,
+           "description": "Box 2b second checkbox",
+           "title": "Box2B Total Distribution",
+           "type": "boolean"
+          },
+          "box4_federal_withheld": {
+           "anyOf": [
+            {
+             "minimum": 0.0,
+             "type": "number"
+            },
+            {
+             "type": "string"
+            }
+           ],
+           "default": "0",
+           "description": "Box 4",
+           "title": "Box4 Federal Withheld"
+          },
+          "box7_codes": {
+           "description": "Box 7a distribution code(s), one or two characters, e.g. '7' or '1B'",
+           "title": "Box7 Codes",
+           "type": "string"
+          },
+          "box7_ira_sep_simple": {
+           "default": false,
+           "description": "Box 7b IRA/SEP/SIMPLE checkbox",
+           "title": "Box7 Ira Sep Simple",
+           "type": "boolean"
+          },
+          "early_exception_claimed": {
+           "default": "unknown",
+           "description": "Codes 1 and S: does an exception to the additional tax apply? yes / no / unknown",
+           "enum": [
+            "yes",
+            "no",
+            "unknown"
+           ],
+           "title": "Answer",
+           "type": "string"
+          },
+          "form_type": {
+           "const": "1099-R",
+           "default": "1099-R",
+           "title": "Form Type",
+           "type": "string"
+          },
+          "id": {
+           "title": "Id",
+           "type": "string"
+          },
+          "owner": {
+           "default": "taxpayer",
+           "enum": [
+            "taxpayer",
+            "spouse"
+           ],
+           "title": "Owner",
+           "type": "string"
+          },
+          "payer": {
+           "default": "1099-R",
+           "description": "Short nickname, e.g. 'old 401k'. Never the payer's name or EIN.",
+           "title": "Payer",
+           "type": "string"
+          },
+          "qcd_any": {
+           "default": "unknown",
+           "description": "IRA distributions: did any part go directly to a charity (qualified charitable distribution)?",
+           "enum": [
+            "yes",
+            "no",
+            "unknown"
+           ],
+           "title": "Answer",
+           "type": "string"
+          },
+          "rolled_over_amount": {
+           "anyOf": [
+            {
+             "minimum": 0.0,
+             "type": "number"
+            },
+            {
+             "type": "string"
+            }
+           ],
+           "default": "0",
+           "description": "User's answer: amount rolled over within 60 days (not on the form)",
+           "title": "Rolled Over Amount"
+          },
+          "taxable_amount_user": {
+           "anyOf": [
+            {
+             "minimum": 0.0,
+             "type": "number"
+            },
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "default": null,
+           "description": "User's taxable amount when box 2b 'taxable amount not determined' is checked, or for a code ArcaTax does not model. ArcaTax does not run the IRS worksheet.",
+           "title": "Taxable Amount User"
+          }
+         },
+         "required": [
+          "box7_codes"
+         ],
+         "title": "Form1099R",
+         "type": "object"
+        }
+       ]
+      },
+      "title": "Documents",
+      "type": "array"
+     },
+     "tax_year": {
+      "default": 2026,
+      "title": "Tax Year",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "documents"
+    ],
+    "title": "upsert_1099Arguments",
+    "type": "object"
+   },
+   "name": "upsert_1099"
+  },
+  {
+   "description": "Add or replace an S-corporation Schedule K-1 (Form 1120-S): ordinary income, QBI, W-2 wages, UBIA, distributions.\n\n`entity_nickname` is a nickname, never the corporation's legal name.\nExample: {\"k1\": {\"id\": \"k1-my-scorp\", \"entity_nickname\": \"my S corp\", \"ownership_pct\": 100,\n          \"box1_ordinary_business_income\": 40000, \"w2_wages\": 60000, \"box16d_distributions\": 20000}}",
+   "inputSchema": {
+    "properties": {
+     "k1": {
+      "additionalProperties": false,
+      "properties": {
+       "box16d_distributions": {
+        "anyOf": [
+         {
+          "minimum": 0.0,
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "",
+        "title": "Box16D Distributions"
+       },
+       "box1_ordinary_business_income": {
+        "anyOf": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "Negative = loss",
+        "title": "Box1 Ordinary Business Income"
+       },
+       "box2_net_rental_real_estate": {
+        "anyOf": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "",
+        "title": "Box2 Net Rental Real Estate"
+       },
+       "box3_other_net_rental": {
+        "anyOf": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "",
+        "title": "Box3 Other Net Rental"
+       },
+       "box4_interest": {
+        "anyOf": [
+         {
+          "minimum": 0.0,
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "",
+        "title": "Box4 Interest"
+       },
+       "box5a_ordinary_dividends": {
+        "anyOf": [
+         {
+          "minimum": 0.0,
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "",
+        "title": "Box5A Ordinary Dividends"
+       },
+       "box5b_qualified_dividends": {
+        "anyOf": [
+         {
+          "minimum": 0.0,
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "",
+        "title": "Box5B Qualified Dividends"
+       },
+       "box7_net_short_term_gain": {
+        "anyOf": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "",
+        "title": "Box7 Net Short Term Gain"
+       },
+       "box8a_net_long_term_gain": {
+        "anyOf": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "",
+        "title": "Box8A Net Long Term Gain"
+       },
+       "entity_nickname": {
+        "default": "",
+        "description": "A short nickname such as 'my S corp'. Not the legal name: ArcaTax does not store entity names or EINs; you type those onto the final form yourself.",
+        "title": "Entity Nickname",
+        "type": "string"
+       },
+       "id": {
+        "title": "Id",
+        "type": "string"
+       },
+       "is_sstb": {
+        "default": false,
+        "title": "Is Sstb",
+        "type": "boolean"
+       },
+       "material_participation": {
+        "default": true,
+        "title": "Material Participation",
+        "type": "boolean"
+       },
+       "owner": {
+        "default": "taxpayer",
+        "enum": [
+         "taxpayer",
+         "spouse"
+        ],
+        "title": "Owner",
+        "type": "string"
+       },
+       "ownership_pct": {
+        "anyOf": [
+         {
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "title": "Ownership Pct"
+       },
+       "qbi_override": {
+        "anyOf": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "Box 17 code V QBI if different from box 1.",
+        "title": "Qbi Override"
+       },
+       "stock_basis_start_of_year": {
+        "anyOf": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "Stock basis before this year's activity; enables loss/distribution limits.",
+        "title": "Stock Basis Start Of Year"
+       },
+       "ubia": {
+        "anyOf": [
+         {
+          "minimum": 0.0,
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "This shareholder's share of UBIA (box 17 code V stmt)",
+        "title": "Ubia"
+       },
+       "w2_wages": {
+        "anyOf": [
+         {
+          "minimum": 0.0,
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "This shareholder's share of W-2 wages (box 17 code V statement)",
+        "title": "W2 Wages"
+       }
+      },
+      "title": "ScheduleK1_1120S",
+      "type": "object"
+     },
+     "tax_year": {
+      "default": 2026,
+      "title": "Tax Year",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "k1"
+    ],
+    "title": "upsert_k1_1120sArguments",
+    "type": "object"
+   },
+   "name": "upsert_k1_1120s"
+  },
+  {
+   "description": "Add or replace a Schedule C business (matched by `id`): receipts, categorized expenses, home office, mileage.\n\nExample: {\"business\": {\"id\": \"sc-design\", \"name\": \"design work\", \"gross_receipts\": 12000,\n          \"expenses\": {\"supplies\": 300, \"meals\": 200}}}",
+   "inputSchema": {
+    "properties": {
+     "business": {
+      "additionalProperties": false,
+      "properties": {
+       "cost_of_goods_sold": {
+        "anyOf": [
+         {
+          "minimum": 0.0,
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "",
+        "title": "Cost Of Goods Sold"
+       },
+       "expenses": {
+        "additionalProperties": false,
+        "properties": {
+         "advertising": {
+          "anyOf": [
+           {
+            "minimum": 0.0,
+            "type": "number"
+           },
+           {
+            "type": "string"
+           }
+          ],
+          "default": "0",
+          "description": "",
+          "title": "Advertising"
+         },
+         "car_and_truck_actual": {
+          "anyOf": [
+           {
+            "minimum": 0.0,
+            "type": "number"
+           },
+           {
+            "type": "string"
+           }
+          ],
+          "default": "0",
+          "description": "Only if NOT using the standard mileage rate",
+          "title": "Car And Truck Actual"
+         },
+         "commissions_and_fees": {
+          "anyOf": [
+           {
+            "minimum": 0.0,
+            "type": "number"
+           },
+           {
+            "type": "string"
+           }
+          ],
+          "default": "0",
+          "description": "",
+          "title": "Commissions And Fees"
+         },
+         "contract_labor": {
+          "anyOf": [
+           {
+            "minimum": 0.0,
+            "type": "number"
+           },
+           {
+            "type": "string"
+           }
+          ],
+          "default": "0",
+          "description": "",
+          "title": "Contract Labor"
+         },
+         "depletion": {
+          "anyOf": [
+           {
+            "minimum": 0.0,
+            "type": "number"
+           },
+           {
+            "type": "string"
+           }
+          ],
+          "default": "0",
+          "description": "",
+          "title": "Depletion"
+         },
+         "depreciation_and_179": {
+          "anyOf": [
+           {
+            "minimum": 0.0,
+            "type": "number"
+           },
+           {
+            "type": "string"
+           }
+          ],
+          "default": "0",
+          "description": "",
+          "title": "Depreciation And 179"
+         },
+         "employee_benefit_programs": {
+          "anyOf": [
+           {
+            "minimum": 0.0,
+            "type": "number"
+           },
+           {
+            "type": "string"
+           }
+          ],
+          "default": "0",
+          "description": "",
+          "title": "Employee Benefit Programs"
+         },
+         "insurance_other_than_health": {
+          "anyOf": [
+           {
+            "minimum": 0.0,
+            "type": "number"
+           },
+           {
+            "type": "string"
+           }
+          ],
+          "default": "0",
+          "description": "",
+          "title": "Insurance Other Than Health"
+         },
+         "interest_mortgage": {
+          "anyOf": [
+           {
+            "minimum": 0.0,
+            "type": "number"
+           },
+           {
+            "type": "string"
+           }
+          ],
+          "default": "0",
+          "description": "",
+          "title": "Interest Mortgage"
+         },
+         "interest_other": {
+          "anyOf": [
+           {
+            "minimum": 0.0,
+            "type": "number"
+           },
+           {
+            "type": "string"
+           }
+          ],
+          "default": "0",
+          "description": "",
+          "title": "Interest Other"
+         },
+         "legal_and_professional": {
+          "anyOf": [
+           {
+            "minimum": 0.0,
+            "type": "number"
+           },
+           {
+            "type": "string"
+           }
+          ],
+          "default": "0",
+          "description": "",
+          "title": "Legal And Professional"
+         },
+         "meals": {
+          "anyOf": [
+           {
+            "minimum": 0.0,
+            "type": "number"
+           },
+           {
+            "type": "string"
+           }
+          ],
+          "default": "0",
+          "description": "Enter the full amount; the engine applies the 50% limit",
+          "title": "Meals"
+         },
+         "office_expense": {
+          "anyOf": [
+           {
+            "minimum": 0.0,
+            "type": "number"
+           },
+           {
+            "type": "string"
+           }
+          ],
+          "default": "0",
+          "description": "",
+          "title": "Office Expense"
+         },
+         "other": {
+          "anyOf": [
+           {
+            "minimum": 0.0,
+            "type": "number"
+           },
+           {
+            "type": "string"
+           }
+          ],
+          "default": "0",
+          "description": "",
+          "title": "Other"
+         },
+         "pension_profit_sharing_employees": {
+          "anyOf": [
+           {
+            "minimum": 0.0,
+            "type": "number"
+           },
+           {
+            "type": "string"
+           }
+          ],
+          "default": "0",
+          "description": "",
+          "title": "Pension Profit Sharing Employees"
+         },
+         "rent_other_property": {
+          "anyOf": [
+           {
+            "minimum": 0.0,
+            "type": "number"
+           },
+           {
+            "type": "string"
+           }
+          ],
+          "default": "0",
+          "description": "",
+          "title": "Rent Other Property"
+         },
+         "rent_vehicles_equipment": {
+          "anyOf": [
+           {
+            "minimum": 0.0,
+            "type": "number"
+           },
+           {
+            "type": "string"
+           }
+          ],
+          "default": "0",
+          "description": "",
+          "title": "Rent Vehicles Equipment"
+         },
+         "repairs_and_maintenance": {
+          "anyOf": [
+           {
+            "minimum": 0.0,
+            "type": "number"
+           },
+           {
+            "type": "string"
+           }
+          ],
+          "default": "0",
+          "description": "",
+          "title": "Repairs And Maintenance"
+         },
+         "supplies": {
+          "anyOf": [
+           {
+            "minimum": 0.0,
+            "type": "number"
+           },
+           {
+            "type": "string"
+           }
+          ],
+          "default": "0",
+          "description": "",
+          "title": "Supplies"
+         },
+         "taxes_and_licenses": {
+          "anyOf": [
+           {
+            "minimum": 0.0,
+            "type": "number"
+           },
+           {
+            "type": "string"
+           }
+          ],
+          "default": "0",
+          "description": "",
+          "title": "Taxes And Licenses"
+         },
+         "travel": {
+          "anyOf": [
+           {
+            "minimum": 0.0,
+            "type": "number"
+           },
+           {
+            "type": "string"
+           }
+          ],
+          "default": "0",
+          "description": "",
+          "title": "Travel"
+         },
+         "utilities": {
+          "anyOf": [
+           {
+            "minimum": 0.0,
+            "type": "number"
+           },
+           {
+            "type": "string"
+           }
+          ],
+          "default": "0",
+          "description": "",
+          "title": "Utilities"
+         },
+         "wages": {
+          "anyOf": [
+           {
+            "minimum": 0.0,
+            "type": "number"
+           },
+           {
+            "type": "string"
+           }
+          ],
+          "default": "0",
+          "description": "",
+          "title": "Wages"
+         }
+        },
+        "title": "ScheduleCExpenses",
+        "type": "object"
+       },
+       "gross_receipts": {
+        "anyOf": [
+         {
+          "minimum": 0.0,
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "Receipts NOT already reported on a 1099-NEC entry",
+        "title": "Gross Receipts"
+       },
+       "home_office": {
+        "additionalProperties": false,
+        "properties": {
+         "actual_expenses": {
+          "anyOf": [
+           {
+            "minimum": 0.0,
+            "type": "number"
+           },
+           {
+            "type": "string"
+           }
+          ],
+          "default": "0",
+          "description": "Business-use portion already computed (Form 8829)",
+          "title": "Actual Expenses"
+         },
+         "method": {
+          "default": "none",
+          "enum": [
+           "none",
+           "simplified",
+           "actual"
+          ],
+          "title": "Method",
+          "type": "string"
+         },
+         "square_feet": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Square Feet",
+          "type": "integer"
+         }
+        },
+        "title": "HomeOffice",
+        "type": "object"
+       },
+       "id": {
+        "title": "Id",
+        "type": "string"
+       },
+       "is_sstb": {
+        "default": false,
+        "description": "Specified service trade or business (199A)",
+        "title": "Is Sstb",
+        "type": "boolean"
+       },
+       "material_participation": {
+        "default": true,
+        "title": "Material Participation",
+        "type": "boolean"
+       },
+       "name": {
+        "title": "Name",
+        "type": "string"
+       },
+       "other_income": {
+        "anyOf": [
+         {
+          "minimum": 0.0,
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "",
+        "title": "Other Income"
+       },
+       "owner": {
+        "default": "taxpayer",
+        "enum": [
+         "taxpayer",
+         "spouse"
+        ],
+        "title": "Owner",
+        "type": "string"
+       },
+       "principal_activity": {
+        "default": "",
+        "title": "Principal Activity",
+        "type": "string"
+       },
+       "qbi_ubia": {
+        "anyOf": [
+         {
+          "minimum": 0.0,
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "Unadjusted basis immediately after acquisition of qualified property",
+        "title": "Qbi Ubia"
+       },
+       "qbi_w2_wages": {
+        "anyOf": [
+         {
+          "minimum": 0.0,
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "W-2 wages paid by the business (199A)",
+        "title": "Qbi W2 Wages"
+       },
+       "returns_and_allowances": {
+        "anyOf": [
+         {
+          "minimum": 0.0,
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "",
+        "title": "Returns And Allowances"
+       },
+       "vehicle": {
+        "additionalProperties": false,
+        "properties": {
+         "business_miles": {
+          "anyOf": [
+           {
+            "minimum": 0.0,
+            "type": "number"
+           },
+           {
+            "type": "string"
+           }
+          ],
+          "default": "0",
+          "description": "",
+          "title": "Business Miles"
+         },
+         "use_standard_mileage": {
+          "default": true,
+          "title": "Use Standard Mileage",
+          "type": "boolean"
+         }
+        },
+        "title": "VehicleUse",
+        "type": "object"
+       }
+      },
+      "required": [
+       "name"
+      ],
+      "title": "ScheduleCBusiness",
+      "type": "object"
+     },
+     "tax_year": {
+      "default": 2026,
+      "title": "Tax Year",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "business"
+    ],
+    "title": "upsert_schedule_cArguments",
+    "type": "object"
+   },
+   "name": "upsert_schedule_c"
+  },
+  {
+   "description": "Add or replace a Schedule E rental property (matched by `id`).\n\nExample: {\"rental\": {\"id\": \"rent-condo\", \"property_description\": \"condo\", \"rents_received\": 18000}}",
+   "inputSchema": {
+    "properties": {
+     "rental": {
+      "additionalProperties": false,
+      "properties": {
+       "active_participation": {
+        "default": true,
+        "title": "Active Participation",
+        "type": "boolean"
+       },
+       "expenses": {
+        "additionalProperties": false,
+        "properties": {
+         "advertising": {
+          "anyOf": [
+           {
+            "minimum": 0.0,
+            "type": "number"
+           },
+           {
+            "type": "string"
+           }
+          ],
+          "default": "0",
+          "description": "",
+          "title": "Advertising"
+         },
+         "auto_and_travel": {
+          "anyOf": [
+           {
+            "minimum": 0.0,
+            "type": "number"
+           },
+           {
+            "type": "string"
+           }
+          ],
+          "default": "0",
+          "description": "",
+          "title": "Auto And Travel"
+         },
+         "cleaning_and_maintenance": {
+          "anyOf": [
+           {
+            "minimum": 0.0,
+            "type": "number"
+           },
+           {
+            "type": "string"
+           }
+          ],
+          "default": "0",
+          "description": "",
+          "title": "Cleaning And Maintenance"
+         },
+         "commissions": {
+          "anyOf": [
+           {
+            "minimum": 0.0,
+            "type": "number"
+           },
+           {
+            "type": "string"
+           }
+          ],
+          "default": "0",
+          "description": "",
+          "title": "Commissions"
+         },
+         "depreciation": {
+          "anyOf": [
+           {
+            "minimum": 0.0,
+            "type": "number"
+           },
+           {
+            "type": "string"
+           }
+          ],
+          "default": "0",
+          "description": "",
+          "title": "Depreciation"
+         },
+         "insurance": {
+          "anyOf": [
+           {
+            "minimum": 0.0,
+            "type": "number"
+           },
+           {
+            "type": "string"
+           }
+          ],
+          "default": "0",
+          "description": "",
+          "title": "Insurance"
+         },
+         "legal_and_professional": {
+          "anyOf": [
+           {
+            "minimum": 0.0,
+            "type": "number"
+           },
+           {
+            "type": "string"
+           }
+          ],
+          "default": "0",
+          "description": "",
+          "title": "Legal And Professional"
+         },
+         "management_fees": {
+          "anyOf": [
+           {
+            "minimum": 0.0,
+            "type": "number"
+           },
+           {
+            "type": "string"
+           }
+          ],
+          "default": "0",
+          "description": "",
+          "title": "Management Fees"
+         },
+         "mortgage_interest": {
+          "anyOf": [
+           {
+            "minimum": 0.0,
+            "type": "number"
+           },
+           {
+            "type": "string"
+           }
+          ],
+          "default": "0",
+          "description": "",
+          "title": "Mortgage Interest"
+         },
+         "other": {
+          "anyOf": [
+           {
+            "minimum": 0.0,
+            "type": "number"
+           },
+           {
+            "type": "string"
+           }
+          ],
+          "default": "0",
+          "description": "",
+          "title": "Other"
+         },
+         "other_interest": {
+          "anyOf": [
+           {
+            "minimum": 0.0,
+            "type": "number"
+           },
+           {
+            "type": "string"
+           }
+          ],
+          "default": "0",
+          "description": "",
+          "title": "Other Interest"
+         },
+         "repairs": {
+          "anyOf": [
+           {
+            "minimum": 0.0,
+            "type": "number"
+           },
+           {
+            "type": "string"
+           }
+          ],
+          "default": "0",
+          "description": "",
+          "title": "Repairs"
+         },
+         "supplies": {
+          "anyOf": [
+           {
+            "minimum": 0.0,
+            "type": "number"
+           },
+           {
+            "type": "string"
+           }
+          ],
+          "default": "0",
+          "description": "",
+          "title": "Supplies"
+         },
+         "taxes": {
+          "anyOf": [
+           {
+            "minimum": 0.0,
+            "type": "number"
+           },
+           {
+            "type": "string"
+           }
+          ],
+          "default": "0",
+          "description": "",
+          "title": "Taxes"
+         },
+         "utilities": {
+          "anyOf": [
+           {
+            "minimum": 0.0,
+            "type": "number"
+           },
+           {
+            "type": "string"
+           }
+          ],
+          "default": "0",
+          "description": "",
+          "title": "Utilities"
+         }
+        },
+        "title": "RentalExpenses",
+        "type": "object"
+       },
+       "id": {
+        "title": "Id",
+        "type": "string"
+       },
+       "owner": {
+        "default": "taxpayer",
+        "enum": [
+         "taxpayer",
+         "spouse"
+        ],
+        "title": "Owner",
+        "type": "string"
+       },
+       "property_description": {
+        "title": "Property Description",
+        "type": "string"
+       },
+       "qbi_trade_or_business": {
+        "default": false,
+        "description": "Rental rises to a 199A trade or business",
+        "title": "Qbi Trade Or Business",
+        "type": "boolean"
+       },
+       "qbi_ubia": {
+        "anyOf": [
+         {
+          "minimum": 0.0,
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "",
+        "title": "Qbi Ubia"
+       },
+       "qbi_w2_wages": {
+        "anyOf": [
+         {
+          "minimum": 0.0,
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "",
+        "title": "Qbi W2 Wages"
+       },
+       "real_estate_professional": {
+        "default": false,
+        "description": "Treated as non-passive (and not NIIT) when true.",
+        "title": "Real Estate Professional",
+        "type": "boolean"
+       },
+       "rents_received": {
+        "anyOf": [
+         {
+          "minimum": 0.0,
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "",
+        "title": "Rents Received"
+       }
+      },
+      "required": [
+       "property_description"
+      ],
+      "title": "ScheduleERental",
+      "type": "object"
+     },
+     "tax_year": {
+      "default": 2026,
+      "title": "Tax Year",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "rental"
+    ],
+    "title": "upsert_schedule_eArguments",
+    "type": "object"
+   },
+   "name": "upsert_schedule_e"
+  },
+  {
+   "description": "Add or replace a W-2 (matched by `id`). Enter boxes exactly as printed; box 12 codes go in `box12`.\n\nAmounts may be numbers or numeric strings. `employer_name` is a nickname, never the real employer name.\nExample: {\"w2\": {\"id\": \"w2-day-job\", \"employer_name\": \"day job\", \"box1_wages\": 85000,\n          \"box2_federal_withheld\": 9500, \"box3_ss_wages\": 85000, \"box4_ss_withheld\": 5270,\n          \"box5_medicare_wages\": 85000, \"box6_medicare_withheld\": 1232.5,\n          \"box12\": [{\"code\": \"D\", \"amount\": 6000}]}}",
+   "inputSchema": {
+    "properties": {
+     "tax_year": {
+      "default": 2026,
+      "title": "Tax Year",
+      "type": "integer"
+     },
+     "w2": {
+      "additionalProperties": false,
+      "properties": {
+       "box12": {
+        "items": {
+         "additionalProperties": false,
+         "properties": {
+          "amount": {
+           "anyOf": [
+            {
+             "type": "number"
+            },
+            {
+             "type": "string"
+            }
+           ],
+           "default": "0",
+           "description": "",
+           "title": "Amount"
+          },
+          "code": {
+           "maxLength": 2,
+           "minLength": 1,
+           "title": "Code",
+           "type": "string"
+          }
+         },
+         "required": [
+          "code"
+         ],
+         "title": "Box12Entry",
+         "type": "object"
+        },
+        "title": "Box12",
+        "type": "array"
+       },
+       "box13_retirement_plan": {
+        "default": false,
+        "title": "Box13 Retirement Plan",
+        "type": "boolean"
+       },
+       "box13_statutory_employee": {
+        "default": false,
+        "title": "Box13 Statutory Employee",
+        "type": "boolean"
+       },
+       "box14": {
+        "additionalProperties": {
+         "anyOf": [
+          {
+           "type": "number"
+          },
+          {
+           "type": "string"
+          }
+         ]
+        },
+        "description": "Other, free-form label -> amount",
+        "title": "Box14",
+        "type": "object"
+       },
+       "box1_wages": {
+        "anyOf": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "Wages, tips, other compensation",
+        "title": "Box1 Wages"
+       },
+       "box2_federal_withheld": {
+        "anyOf": [
+         {
+          "minimum": 0.0,
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "",
+        "title": "Box2 Federal Withheld"
+       },
+       "box3_ss_wages": {
+        "anyOf": [
+         {
+          "minimum": 0.0,
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "",
+        "title": "Box3 Ss Wages"
+       },
+       "box4_ss_withheld": {
+        "anyOf": [
+         {
+          "minimum": 0.0,
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "",
+        "title": "Box4 Ss Withheld"
+       },
+       "box5_medicare_wages": {
+        "anyOf": [
+         {
+          "minimum": 0.0,
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "",
+        "title": "Box5 Medicare Wages"
+       },
+       "box6_medicare_withheld": {
+        "anyOf": [
+         {
+          "minimum": 0.0,
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "",
+        "title": "Box6 Medicare Withheld"
+       },
+       "box7_ss_tips": {
+        "anyOf": [
+         {
+          "minimum": 0.0,
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "default": "0",
+        "description": "",
+        "title": "Box7 Ss Tips"
+       },
+       "employer_name": {
+        "default": "W-2",
+        "description": "Short alias you choose, e.g. 'day job'. Intake never reads real names.",
+        "title": "Employer Name",
+        "type": "string"
+       },
+       "id": {
+        "description": "Stable id; reuse it to update this W-2.",
+        "title": "Id",
+        "type": "string"
+       },
+       "is_s_corp_owner_wage": {
+        "default": false,
+        "description": "True when this W-2 is from an S corp the taxpayer owns.",
+        "title": "Is S Corp Owner Wage",
+        "type": "boolean"
+       },
+       "owner": {
+        "default": "taxpayer",
+        "enum": [
+         "taxpayer",
+         "spouse"
+        ],
+        "title": "Owner",
+        "type": "string"
+       }
+      },
+      "title": "W2Document",
+      "type": "object"
+     }
+    },
+    "required": [
+     "w2"
+    ],
+    "title": "upsert_w2Arguments",
+    "type": "object"
+   },
+   "name": "upsert_w2"
+  }
+ ]
+}

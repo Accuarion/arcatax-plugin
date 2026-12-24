@@ -1,0 +1,34 @@
+# Frozen from S6_capital_gain.worksheet.md (APPROVED 2026-11-13).
+profile: {nickname: "investing co", total_assets_end_of_year: 150000}
+shareholders:
+  - {nickname: me, is_officer: true, works_in_business: true,
+     ownership_periods: [{start: 2026-01-01, end: 2026-12-31, shares: 100}]}
+inputs:
+  sells_products_or_holds_inventory: false
+  aaa_beginning: 5000
+  gross_receipts: 60000
+  officer_compensation: 20000
+  rents: 6000
+  other_deductions: [{description: supplies, amount: 4000}]
+  ordinary_dividends: 2000
+  qualified_dividends: 1500
+  capital_sales:
+    - {description: stock X, date_acquired: 2026-01-15, date_sold: 2026-07-15, proceeds: 15000, cost: 12000,
+       form_1099b: true, basis_reported_to_irs: true, used_in_business: false}
+    - {description: stock Y, date_acquired: 2023-03-01, date_sold: 2026-03-02, proceeds: 40000, cost: 25000,
+       form_1099b: true, basis_reported_to_irs: true, used_in_business: false}
+    - {description: stock Z, date_acquired: 2024-05-01, date_sold: 2026-05-02, proceeds: 8000, cost: 14000,
+       form_1099b: true, basis_reported_to_irs: true, used_in_business: false}
+expected:
+  schedule_m2_a: {"1": 5000, "2": 30000, "3": 14000, "4": 0, "5": 0, "6": 49000, "7": 0, "8": 49000}
+  page1: {"1a": 60000, "7": 20000, "11": 6000, "20": 4000, "21": 30000, "22": 30000, "23b": 0}
+  schedule_d: {"1a_d": 15000, "1a_e": 12000, "1a_h": 3000, "7": 3000, "8a_d": 48000, "8a_e": 39000, "8a_h": 9000,
+               "13": 0, "15": 9000}
+  q11_total_receipts: 74000
+  q11_answer_yes: true
+  form_1125e_required: false
+  schedule_k: {"1": 30000, "5a": 2000, "5b": 1500, "7": 3000, "8a": 9000, "17a": 2000, "18": 44000}
+  k17d: {qbi: 30000, w2_wages: 20000, ubia: 0}
+  k1:
+    me: {"1": 30000, "5a": 2000, "5b": 1500, "7": 3000, "8a": 9000, "17A": 2000, qbi: 30000, w2_wages: 20000,
+         item_g: "100.0000"}

@@ -1,0 +1,274 @@
+state: MD
+name: Maryland
+tax_year: 2026
+income_tax: true
+forms:
+- '502'
+sources:
+  pv26:
+    title: 2026 estimated tax and extension payment worksheet
+    url: https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/worksheets/2026-pv-worksheet.pdf
+unverified:
+- Social Security subtraction is confirmed in the 2025 resident booklet.
+inputs:
+  county:
+    type: choice
+    ask: Which county (or Baltimore City) did you live in on December 31, 2026?
+    choices:
+    - allegany
+    - baltimore_city
+    - baltimore_county
+    - calvert
+    - caroline
+    - carroll
+    - cecil
+    - charles
+    - dorchester
+    - garrett
+    - harford
+    - howard
+    - kent
+    - montgomery
+    - prince_georges
+    - queen_annes
+    - st_marys
+    - somerset
+    - talbot
+    - washington
+    - wicomico
+    - worcester
+    - anne_arundel
+    - frederick
+constants:
+  std:
+    source: pv26
+    verified: true
+    value:
+      single: 3350
+      mfj: 6700
+      mfs: 3350
+      hoh: 6700
+      qss: 6700
+  exemption:
+    source: pv26
+    verified: true
+    value: 3200
+  aged_blind:
+    source: pv26
+    verified: true
+    value: 1000
+  gain_agi:
+    source: pv26
+    verified: true
+    value: 350000
+  gain_rate:
+    source: pv26
+    verified: true
+    value: 0.02
+  rate_allegany:
+    source: pv26
+    verified: true
+    value: 0.032
+  rate_baltimore_city:
+    source: pv26
+    verified: true
+    value: 0.032
+  rate_baltimore_county:
+    source: pv26
+    verified: true
+    value: 0.032
+  rate_calvert:
+    source: pv26
+    verified: true
+    value: 0.032
+  rate_caroline:
+    source: pv26
+    verified: true
+    value: 0.032
+  rate_carroll:
+    source: pv26
+    verified: true
+    value: 0.0303
+  rate_cecil:
+    source: pv26
+    verified: true
+    value: 0.0274
+  rate_charles:
+    source: pv26
+    verified: true
+    value: 0.0303
+  rate_dorchester:
+    source: pv26
+    verified: true
+    value: 0.033
+  rate_garrett:
+    source: pv26
+    verified: true
+    value: 0.0265
+  rate_harford:
+    source: pv26
+    verified: true
+    value: 0.0306
+  rate_howard:
+    source: pv26
+    verified: true
+    value: 0.032
+  rate_kent:
+    source: pv26
+    verified: true
+    value: 0.033
+  rate_montgomery:
+    source: pv26
+    verified: true
+    value: 0.032
+  rate_prince_georges:
+    source: pv26
+    verified: true
+    value: 0.032
+  rate_queen_annes:
+    source: pv26
+    verified: true
+    value: 0.032
+  rate_st_marys:
+    source: pv26
+    verified: true
+    value: 0.032
+  rate_somerset:
+    source: pv26
+    verified: true
+    value: 0.032
+  rate_talbot:
+    source: pv26
+    verified: true
+    value: 0.024
+  rate_washington:
+    source: pv26
+    verified: true
+    value: 0.0295
+  rate_wicomico:
+    source: pv26
+    verified: true
+    value: 0.032
+  rate_worcester:
+    source: pv26
+    verified: true
+    value: 0.0225
+brackets:
+  main:
+    source: pv26
+    verified: true
+    single:
+    - up_to: 1000
+      rate: 0.02
+    - up_to: 2000
+      rate: 0.03
+    - up_to: 3000
+      rate: 0.04
+    - up_to: 100000
+      rate: 0.0475
+    - up_to: 125000
+      rate: 0.05
+    - up_to: 150000
+      rate: 0.0525
+    - up_to: 250000
+      rate: 0.055
+    - up_to: 500000
+      rate: 0.0575
+    - up_to: 1000000
+      rate: 0.0625
+    - up_to: null
+      rate: 0.065
+    mfj:
+    - up_to: 1000
+      rate: 0.02
+    - up_to: 2000
+      rate: 0.03
+    - up_to: 3000
+      rate: 0.04
+    - up_to: 150000
+      rate: 0.0475
+    - up_to: 175000
+      rate: 0.05
+    - up_to: 225000
+      rate: 0.0525
+    - up_to: 300000
+      rate: 0.055
+    - up_to: 600000
+      rate: 0.0575
+    - up_to: 1200000
+      rate: 0.0625
+    - up_to: null
+      rate: 0.065
+    mfs: single
+    hoh: mfj
+    qss: mfj
+unsupported:
+- when: in_.county == 'anne_arundel' or in_.county == 'frederick'
+  message: Anne Arundel and Frederick use tiered county rates whose method is not confirmed from the worksheet yet.
+lines:
+- id: agi
+  ref: '1'
+  label: Federal AGI
+  value: fed.line_11
+- id: ss
+  ref: '11'
+  label: Social Security subtraction
+  value: fed.line_6b
+- id: md_agi
+  ref: '16'
+  label: Maryland AGI
+  value: agi - ss
+- id: deduction
+  ref: '17'
+  label: Standard deduction
+  value: c.std
+- id: exemptions
+  ref: '19'
+  label: Exemptions
+  value: ((3200 if agi <= 100000 else 1600 if agi <= 125000 else 800 if agi <= 150000 else 0) if status == 'single'
+    or status == 'mfs' else (3200 if agi <= 150000 else 1600 if agi <= 175000 else 800 if agi <= 200000 else 0))
+    * (people + dependents) + c.aged_blind * (age65 + blind)
+- id: taxable
+  ref: '20'
+  label: Taxable net income
+  value: pos(md_agi - deduction - exemptions)
+- id: state_tax
+  ref: '21'
+  label: State tax
+  value: bracket_tax('main', taxable)
+- id: gain_tax
+  ref: 21a
+  label: Capital gain surtax
+  value: pos(fed.line_7) * c.gain_rate if agi > c.gain_agi else 0
+- id: local_rate
+  ref: ''
+  label: County rate
+  value: c.rate_allegany if in_.county == 'allegany' else (c.rate_baltimore_city if in_.county == 'baltimore_city'
+    else (c.rate_baltimore_county if in_.county == 'baltimore_county' else (c.rate_calvert if in_.county == 'calvert'
+    else (c.rate_caroline if in_.county == 'caroline' else (c.rate_carroll if in_.county == 'carroll' else (c.rate_cecil
+    if in_.county == 'cecil' else (c.rate_charles if in_.county == 'charles' else (c.rate_dorchester if in_.county
+    == 'dorchester' else (c.rate_garrett if in_.county == 'garrett' else (c.rate_harford if in_.county == 'harford'
+    else (c.rate_howard if in_.county == 'howard' else (c.rate_kent if in_.county == 'kent' else (c.rate_montgomery
+    if in_.county == 'montgomery' else (c.rate_prince_georges if in_.county == 'prince_georges' else (c.rate_queen_annes
+    if in_.county == 'queen_annes' else (c.rate_st_marys if in_.county == 'st_marys' else (c.rate_somerset if in_.county
+    == 'somerset' else (c.rate_talbot if in_.county == 'talbot' else (c.rate_washington if in_.county == 'washington'
+    else (c.rate_wicomico if in_.county == 'wicomico' else (c.rate_worcester if in_.county == 'worcester' else (0))))))))))))))))))))))
+  round: false
+- id: local_tax
+  ref: '28'
+  label: County income tax
+  value: taxable * local_rate
+- id: total
+  ref: '34'
+  label: Total tax
+  value: state_tax + gain_tax + local_tax
+summary:
+  taxable_income: taxable
+  total_tax: total
+  refundable_credits: null
+warnings:
+- when: 'True'
+  text: Itemized deductions, pension exclusion, earned income and child credits, poverty credit and other subtractions
+    are not included.
+- when: fed.line_7 > 0 and fed.line_11 > 350000
+  text: Some gains are excluded from the capital gain surtax; see Technical Bulletin 58.

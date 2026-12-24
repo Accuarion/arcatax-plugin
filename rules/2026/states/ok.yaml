@@ -1,0 +1,42 @@
+state: OK
+name: Oklahoma
+tax_year: 2026
+income_tax: true
+forms: ["511"]
+sources:
+  pkt_511: { title: "2026 Form 511-NR packet", url: "https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/current/511-NR-Pkt.pdf" }
+  pkt_511r: { title: "2026 Form 511 resident packet (software developer copy)", url: "https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/software-developers/Dev511-Pkt-26.pdf" }
+  wh_2026: { title: "2026 Packet OW-2 withholding tables", url: "https://oklahoma.gov/content/dam/ok/en/tax/documents/resources/publications/businesses/withholding-tables/WHTables-2026.pdf" }
+unverified:
+  - "The child credit and exemption rules come from a 2026 packet that may still be revised."
+inputs:
+  us_bond_interest: { type: money, ask: "Interest from US government obligations included in federal income?", default: 0 }
+  child_care_credit_fed: { type: money, ask: "Federal child and dependent care credit for 2026?", default: 0 }
+  itemized_federal: { type: bool, ask: "Did you itemize deductions on your federal return?", default: false }
+constants:
+  std_deduction: { source: pkt_511, verified: true, value: { single: 6350, mfj: 12700, mfs: 6350, hoh: 9350, qss: 12700 } }
+  exemption: { source: pkt_511, verified: true, value: 1000 }
+  age65_agi_limit: { source: pkt_511, verified: true, value: { single: 15000, mfj: 25000, mfs: 12500, hoh: 19000, qss: 25000 } }
+brackets:
+  main:
+    source: pkt_511
+    verified: true
+    single: [ { up_to: 3750, rate: 0 }, { up_to: 4900, rate: 0.025 }, { up_to: 7200, rate: 0.035 }, { up_to: null, rate: 0.045 } ]
+    mfj: [ { up_to: 7500, rate: 0 }, { up_to: 9800, rate: 0.025 }, { up_to: 14400, rate: 0.035 }, { up_to: null, rate: 0.045 } ]
+    mfs: single
+    hoh: mfj
+    qss: mfj
+unsupported:
+  - { when: "in_.itemized_federal", message: "Oklahoma itemized deductions are not supported yet." }
+lines:
+  - { id: agi, ref: "1", label: "Federal AGI", value: "fed.line_11" }
+  - { id: subs, ref: "2", label: "Social Security and US interest", value: "fed.line_6b + in_.us_bond_interest" }
+  - { id: ok_agi, ref: "3", label: "Oklahoma AGI", value: "agi - subs" }
+  - { id: exemptions, ref: "4", label: "Exemptions", value: "c.exemption * (people + dependents + (age65 if agi <= c.age65_agi_limit else 0))" }
+  - { id: taxable, ref: "5", label: "Taxable income", value: "pos(ok_agi - c.std_deduction - exemptions)" }
+  - { id: tax, ref: "6", label: "Tax", value: "bracket_tax('main', taxable)" }
+  - { id: child_credit, ref: "7", label: "Child credit", value: "max(0.20 * in_.child_care_credit_fed, 0.05 * (fed.line_19 + fed.line_28)) if agi <= 100000 else 0" }
+  - { id: total, ref: "8", label: "Total tax", value: "pos(tax - child_credit)" }
+summary: { taxable_income: taxable, total_tax: total, refundable_credits: null }
+warnings:
+  - { when: "True", text: "Oklahoma earned income credit, sales tax relief credit, blind exemption and retirement subtractions are not figured." }

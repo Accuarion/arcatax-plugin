@@ -1,0 +1,39 @@
+state: HI
+name: Hawaii
+tax_year: 2026
+income_tax: true
+forms: ["N-11"]
+sources:
+  act46: { title: "Act 46, SLH 2024", url: "https://data.capitol.hawaii.gov/sessions/sessionlaws/Years/SLH2024/SLH2024_Act46.pdf" }
+  bklt: { title: "Booklet A, Employer's Tax Guide", url: "https://files.hawaii.gov/tax/news/pubs/25BkltA.pdf" }
+unverified:
+  - "The $1,144 exemption is taken from the withholding allowance in Booklet A."
+inputs:
+  itemize: { type: bool, ask: "Will you itemize deductions on your Hawaii return?", default: false }
+  retirement: { type: bool, ask: "Did you receive a pension or retirement distribution in 2026?" }
+constants:
+  std_deduction: { source: act46, verified: true, value: { single: 8000, mfj: 16000, mfs: 8000, hoh: 12000, qss: 16000 } }
+  exemption: { source: bklt, verified: false, value: 1144 }
+brackets:
+  main:
+    source: act46
+    verified: true
+    single: [ { up_to: 9600, rate: 0.014 }, { up_to: 14400, rate: 0.032 }, { up_to: 19200, rate: 0.055 }, { up_to: 24000, rate: 0.064 }, { up_to: 36000, rate: 0.068 }, { up_to: 48000, rate: 0.072 }, { up_to: 125000, rate: 0.076 }, { up_to: 175000, rate: 0.079 }, { up_to: 225000, rate: 0.0825 }, { up_to: 275000, rate: 0.09 }, { up_to: 325000, rate: 0.10 }, { up_to: null, rate: 0.11 } ]
+    mfj: [ { up_to: 19200, rate: 0.014 }, { up_to: 28800, rate: 0.032 }, { up_to: 38400, rate: 0.055 }, { up_to: 48000, rate: 0.064 }, { up_to: 72000, rate: 0.068 }, { up_to: 96000, rate: 0.072 }, { up_to: 250000, rate: 0.076 }, { up_to: 350000, rate: 0.079 }, { up_to: 450000, rate: 0.0825 }, { up_to: 550000, rate: 0.09 }, { up_to: 650000, rate: 0.10 }, { up_to: null, rate: 0.11 } ]
+    mfs: single
+    hoh: [ { up_to: 14400, rate: 0.014 }, { up_to: 21600, rate: 0.032 }, { up_to: 28800, rate: 0.055 }, { up_to: 36000, rate: 0.064 }, { up_to: 54000, rate: 0.068 }, { up_to: 72000, rate: 0.072 }, { up_to: 187500, rate: 0.076 }, { up_to: 262500, rate: 0.079 }, { up_to: 337500, rate: 0.0825 }, { up_to: 412500, rate: 0.09 }, { up_to: 487500, rate: 0.10 }, { up_to: null, rate: 0.11 } ]
+    qss: mfj
+unsupported:
+  - { when: "in_.itemize", message: "Hawaii itemized deductions are not supported yet." }
+  - { when: "in_.retirement", message: "Hawaii pension exclusions are not supported yet." }
+  - { when: "fed.line_6b > 0", message: "Hawaii treatment of Social Security is not supported yet." }
+  - { when: "fed.line_7 > 0", message: "The Hawaii alternative capital gains tax is not supported yet." }
+  - { when: "age65 > 0 or blind > 0", message: "Hawaii age 65 and blind exemptions are not supported yet." }
+lines:
+  - { id: agi, ref: "AGI", label: "Hawaii AGI", value: "fed.line_11" }
+  - { id: ded, ref: "Ded", label: "Standard deduction and exemptions", value: "c.std_deduction + c.exemption * (people + dependents)" }
+  - { id: taxable, ref: "TI", label: "Taxable income", value: "pos(agi - ded)" }
+  - { id: total, ref: "Tax", label: "Tax", value: "bracket_tax('main', taxable)" }
+summary: { taxable_income: taxable, total_tax: total, refundable_credits: null }
+warnings:
+  - { when: "True", text: "Hawaii credits (food/excise, renters, EITC) and other adjustments are not computed." }

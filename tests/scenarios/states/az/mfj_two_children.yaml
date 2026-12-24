@@ -1,0 +1,24 @@
+description: joint, two children under 17
+return:
+  profile:
+    filing_status: mfj
+    taxpayer_birth_year: 1990
+    dependents_confirmed: true
+    spouse_birth_year: 1991
+    dependents:
+    - name: Child 1
+      birth_year: 2016
+    - name: Child 2
+      birth_year: 2017
+  w2s:
+  - box1_wages: 90020
+    box3_ss_wages: 90020
+    box5_medicare_wages: 90020
+  states:
+    AZ:
+      withholding: 0
+      answers:
+        other_gov_pension: false
+expect:
+  taxable: 58520
+  total_tax: 1213

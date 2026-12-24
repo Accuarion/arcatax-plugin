@@ -1,0 +1,32 @@
+state: WA
+name: Washington
+tax_year: 2026
+income_tax: true
+forms: ["Washington capital gains return"]
+note: "Washington has no wage income tax; this figures only the capital gains excise tax."
+sources:
+  owe: { title: "DOR, Do you owe capital gains tax? (Updated Amounts table)", url: "https://dor.wa.gov/taxes-rates/other-taxes/capital-gains-tax/do-you-owe-capital-gains-tax" }
+  dor: { title: "DOR capital gains tax page", url: "https://dor.wa.gov/taxes-rates/other-taxes/capital-gains-tax" }
+  tiers: { title: "New tiered rates for Washington's capital gains tax", url: "https://dor.wa.gov/forms-publications/publications-subject/special-notices/new-tiered-rates-washingtons-capital-gains-tax" }
+  rcw: { title: "Chapter 82.87 RCW", url: "https://app.leg.wa.gov/RCW/default.aspx?cite=82.87&full=true&pdf=true" }
+unverified: []
+inputs:
+  wa_ltcg: { type: money, ask: "Long-term capital gain allocated to Washington, after exempt sales (real estate, retirement accounts, etc.)?" }
+  wa_charity: { type: money, ask: "Donations to Washington-directed charities in 2026?", default: 0 }
+constants:
+  std_deduction: { source: owe, verified: true, value: 290000 }
+  charity_floor: { source: owe, verified: true, value: 290000 }
+  charity_cap: { source: owe, verified: true, value: 116000 }
+  rate: { source: rcw, verified: true, value: 0.07 }
+  extra_rate: { source: tiers, verified: true, value: 0.029 }
+  extra_threshold: { source: tiers, verified: true, value: 1000000 }
+unsupported:
+  - { when: "status == 'mfs' and in_.wa_ltcg > 0", message: "Spouses share one Washington deduction; separate returns are not supported." }
+lines:
+  - { id: gain, ref: "1", label: "Washington long-term capital gain", value: "in_.wa_ltcg" }
+  - { id: charity, ref: "2", label: "Charitable deduction", value: "min(pos(in_.wa_charity - c.charity_floor), c.charity_cap)" }
+  - { id: taxable, ref: "3", label: "Taxable Washington gain", value: "pos(gain - c.std_deduction - charity)" }
+  - { id: total, ref: "4", label: "Capital gains tax", value: "c.rate * taxable + c.extra_rate * pos(taxable - c.extra_threshold)" }
+summary: { taxable_income: taxable, total_tax: total, refundable_credits: null }
+warnings:
+  - { when: "in_.wa_ltcg > 0", text: "Other Washington deductions (such as qualified family-owned business sales) and credits are not figured." }

@@ -1,0 +1,18 @@
+description: deduction addback over 300k
+return:
+  profile:
+    filing_status: single
+    taxpayer_birth_year: 1990
+    dependents_confirmed: true
+  w2s:
+  - box1_wages: 400000
+    box3_ss_wages: 176100
+    box5_medicare_wages: 400000
+  states:
+    CO:
+      withholding: 0
+      answers:
+        retirement: false
+expect:
+  taxable: 399000
+  total_tax: 17556

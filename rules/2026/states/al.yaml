@@ -1,0 +1,45 @@
+state: AL
+name: Alabama
+tax_year: 2026
+income_tax: true
+forms: ["40"]
+sources:
+  es: { title: "2026 Form 40ES", url: "https://www.revenue.alabama.gov/wp-content/uploads/2026/01/26f40esblk.pdf" }
+  wh: { title: "Withholding Tax Tables and Instructions, revised January 2026", url: "https://www.revenue.alabama.gov/wp-content/uploads/2026/01/whbooklet_0126.pdf" }
+  f40: { title: "2025 Form 40 booklet", url: "https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25f40bk.pdf" }
+  ot: { title: "Overtime Premium Deduction (Act 2026-604)", url: "https://www.revenue.alabama.gov/individual-corporate/overtime-premium-deduction-act-2026-604/" }
+unverified:
+  - "Standard deduction, personal and dependent exemptions come from 2026 withholding guidance and the 2025 return booklet, not a 2026 return booklet."
+inputs:
+  itemize: { type: bool, ask: "Will you itemize deductions on your Alabama return?", default: false }
+  federal_tax: { type: money, ask: "Federal income tax liability for the Alabama federal tax deduction (Form 40 worksheet)?" }
+  exempt_pension: { type: money, ask: "Alabama-exempt pension included in federal AGI (government, military, defined benefit)?", default: 0 }
+  ot_taxpayer: { type: money, ask: "Your 2026 overtime premium (W-2 box 12 code TT)?", default: 0 }
+  ot_spouse: { type: money, ask: "Spouse's 2026 overtime premium (W-2 box 12 code TT)?", default: 0 }
+constants:
+  personal_exemption: { source: f40, verified: false, value: { single: 1500, mfj: 3000, mfs: 1500, hoh: 3000, qss: 3000 } }
+  ot_cap: { source: ot, verified: true, value: 1000 }
+brackets:
+  main:
+    source: es
+    verified: true
+    single: [ { up_to: 500, rate: 0.02 }, { up_to: 3000, rate: 0.04 }, { up_to: null, rate: 0.05 } ]
+    mfj: [ { up_to: 1000, rate: 0.02 }, { up_to: 6000, rate: 0.04 }, { up_to: null, rate: 0.05 } ]
+    mfs: single
+    hoh: single
+    qss: mfj
+unsupported:
+  - { when: "status == 'qss'", message: "Alabama has no qualifying surviving spouse status; choose the Alabama status by hand." }
+  - { when: "in_.itemize", message: "Alabama itemized deductions are not supported yet." }
+lines:
+  - { id: agi, ref: "10", label: "Alabama AGI", value: "pos(fed.line_11 - fed.line_6b - in_.exempt_pension)" }
+  # Withholding guide: standard deduction phases down with AGI.
+  - { id: std, ref: "11", label: "Standard deduction", value: "max(2500, 4250 - 88*ceil(pos(agi-12999)/250)) if status == 'mfs' else (max(5000, 8500 - 175*ceil(pos(agi-25999)/500)) if status == 'mfj' else (max(2500, 5200 - 135*ceil(pos(agi-25999)/500)) if status == 'hoh' else max(2500, 3000 - 25*ceil(pos(agi-25999)/500))))" }
+  - { id: fedded, ref: "12", label: "Federal tax deduction", value: "in_.federal_tax" }
+  - { id: exempt, ref: "13-14", label: "Personal and dependent exemptions", value: "c.personal_exemption + dependents * (1000 if agi <= 50000 else (500 if agi <= 100000 else 300))" }
+  - { id: overtime, ref: "OT", label: "Overtime premium deduction", value: "min(in_.ot_taxpayer, c.ot_cap) + (min(in_.ot_spouse, c.ot_cap) if status == 'mfj' else 0)" }
+  - { id: taxable, ref: "16", label: "Taxable income", value: "pos(agi - std - fedded - exempt - overtime)" }
+  - { id: total, ref: "17", label: "Tax", value: "bracket_tax('main', taxable)" }
+summary: { taxable_income: taxable, total_tax: total, refundable_credits: null }
+warnings:
+  - { when: "True", text: "Other Alabama additions, subtractions, credits and city or county occupational taxes are not computed." }

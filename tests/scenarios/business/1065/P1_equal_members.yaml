@@ -1,0 +1,27 @@
+# Frozen from WORKSHEETS.md, P1 (APPROVED 2026-12-19). Synthetic data.
+profile: {nickname: p one co, entity_type: partnership, accounting_method: cash, total_assets_end_of_year: 60000}
+partners:
+  - {nickname: partner A, partner_class: general_partner_or_llc_member_manager, is_individual_us_person: true, works_in_business: true,
+     materially_participates: true, cash_distributions: 50000,
+     periods: [{start: 2026-01-01, end: 2026-12-31, profit_and_loss_share: "50", capital_share: "50"}]}
+  - {nickname: partner B, partner_class: general_partner_or_llc_member_manager, is_individual_us_person: true, works_in_business: true,
+     materially_participates: true, cash_distributions: 40000,
+     periods: [{start: 2026-01-01, end: 2026-12-31, profit_and_loss_share: "50", capital_share: "50"}]}
+inputs:
+  {has_special_allocations: false, property_contributed_or_distributed: false, has_section_754_or_basis_adjustment: false, owns_partnership_interest: false, has_other_unsupported_items: false, paid_partner_benefits: false,
+   sells_products_or_holds_inventory: false, partnership_kind: llc, k1s_on_time: true,
+   gross_receipts: 200000, salaries_and_wages: 40000, repairs_and_maintenance: 1000, rent: 24000, taxes_and_licenses: 4060,
+   other_deductions: [{description: supplies, amount: 6000}, {description: meals, amount: 3000, category: meals}],
+   interest_income: 801, cash_contributions_to_charity: 1000}
+expected:
+  page1: {"1a": 200000, "1c": 200000, "3": 200000, "8": 200000, "9": 40000, "11": 1000, "13": 24000, "14": 4060, "21": 7500,
+          "22": 76560, "23": 123440}
+  schedule_k: {"1": 123440, "5": 801, 13a: 1000, 14a: 123440, 18c: 1500, 19a: 90000, 20a: 801}
+  k199a: {qbi: 123440, w2_wages: 40000}
+  q4_receipts: 200801
+  q4: true
+  b1: [partner A, partner B]
+  analysis: 123241
+  k1:
+    partner A: {"1": 61720, "5": 401, 13A: 500, 14A: 61720, 18C: 750, 19A: 50000, 20A: 401, qbi: 61720, w2_wages: 20000}
+    partner B: {"1": 61720, "5": 400, 13A: 500, 14A: 61720, 18C: 750, 19A: 40000, 20A: 400, qbi: 61720, w2_wages: 20000}

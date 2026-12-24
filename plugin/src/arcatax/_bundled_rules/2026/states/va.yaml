@@ -1,0 +1,44 @@
+state: VA
+name: Virginia
+tax_year: 2026
+income_tax: true
+forms: ["760"]
+sources:
+  laws: { title: "New Virginia tax laws (2026)", url: "https://www.tax.virginia.gov/news/new-virginia-tax-laws" }
+  code: { title: "Code of Virginia 58.1-320 to 58.1-322.03", url: "https://law.lis.virginia.gov/vacodefull/title58.1/chapter3/article2/" }
+unverified: []
+inputs:
+  us_bond_interest: { type: money, ask: "Interest from US government obligations included in federal income?", default: 0 }
+  unemployment: { type: money, ask: "Unemployment compensation included in federal income?", default: 0 }
+  itemized_federal: { type: bool, ask: "Did you itemize deductions on your federal return?", default: false }
+constants:
+  std_deduction: { source: laws, verified: true, value: { single: 8750, mfj: 17500, mfs: 8750, hoh: 8750, qss: 8750 } }
+  exemption: { source: code, verified: true, value: 930 }
+  extra_exemption: { source: code, verified: true, value: 800 }
+  age_deduction: { source: code, verified: true, value: 12000 }
+  age_threshold: { source: code, verified: true, value: { single: 50000, mfj: 75000, mfs: 75000, hoh: 50000, qss: 50000 } }
+  filing_threshold: { source: code, verified: true, value: { single: 11950, mfj: 23900, mfs: 11950, hoh: 11950, qss: 11950 } }
+brackets:
+  main:
+    source: code
+    verified: true
+    single: [ { up_to: 3000, rate: 0.02 }, { up_to: 5000, rate: 0.03 }, { up_to: 17000, rate: 0.05 }, { up_to: null, rate: 0.0575 } ]
+    mfj: single
+    mfs: single
+    hoh: single
+    qss: single
+unsupported:
+  - { when: "in_.itemized_federal", message: "Virginia itemized deductions are not supported yet." }
+  - { when: "status == 'mfs' and age65 > 0", message: "Virginia age deduction for separate filers needs both spouses' income." }
+lines:
+  - { id: agi, ref: "1", label: "Federal AGI", value: "fed.line_11" }
+  - { id: age_ded, ref: "4", label: "Age deduction", value: "pos(c.age_deduction * age65 - pos(agi - fed.line_6b - c.age_threshold)) if age65 > 0 else 0" }
+  - { id: subs, ref: "5", label: "Subtractions", value: "fed.line_6b + in_.us_bond_interest + in_.unemployment" }
+  - { id: vagi, ref: "9", label: "Virginia AGI", value: "agi - age_ded - subs" }
+  - { id: exemptions, ref: "12", label: "Exemptions", value: "c.exemption * (people + dependents) + c.extra_exemption * (age65 + blind)" }
+  - { id: taxable, ref: "15", label: "Virginia taxable income", value: "pos(vagi - c.std_deduction - exemptions)" }
+  - { id: total, ref: "16", label: "Tax", value: "bracket_tax('main', taxable) if vagi >= c.filing_threshold else 0" }
+summary: { taxable_income: taxable, total_tax: total, refundable_credits: null }
+warnings:
+  - { when: "status == 'mfj'", text: "Virginia's spouse tax adjustment is not figured; tax may be overstated if both spouses have income." }
+  - { when: "True", text: "Virginia low income and earned income credits are not figured." }

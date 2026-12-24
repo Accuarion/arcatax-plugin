@@ -1,0 +1,31 @@
+# Frozen from S2_loss_year.worksheet.md (APPROVED 2026-11-13).
+profile: {nickname: "two partners co", total_assets_end_of_year: 40000}
+shareholders:
+  - {nickname: partner A, is_officer: true, works_in_business: true,
+     ownership_periods: [{start: 2026-01-01, end: 2026-12-31, shares: 60}]}
+  - {nickname: partner B, ownership_periods: [{start: 2026-01-01, end: 2026-12-31, shares: 40}]}
+inputs:
+  sells_products_or_holds_inventory: false
+  aaa_beginning: 15000
+  gross_receipts: 90000
+  officer_compensation: 40000
+  salaries_and_wages: 30000
+  rents: 24000
+  taxes_and_licenses: 5355
+  advertising: 4000
+  other_deductions: [{description: supplies, amount: 8002}]
+  interest_income: 500
+expected:
+  schedule_m2_a: {"1": 15000, "2": 0, "3": 500, "4": 21357, "5": 0, "6": -5857, "7": 0, "8": -5857}
+  page1: {"1a": 90000, "6": 90000, "7": 40000, "8": 30000, "11": 24000, "12": 5355, "16": 4000, "20": 8002,
+          "21": 111357, "22": -21357}
+  q11_total_receipts: 90500
+  q11_answer_yes: true
+  form_1125e_required: false
+  schedule_k: {"1": -21357, "4": 500, "16d": 0, "17a": 500, "18": -20857}
+  k17d: {qbi: -21357, w2_wages: 70000, ubia: 0}
+  k1:
+    partner A: {"1": -12814, "4": 300, "17A": 300, "16D": 0, qbi: -12814, w2_wages: 42000, item_g: "60.0000",
+                item_h: [60, 60]}
+    partner B: {"1": -8543, "4": 200, "17A": 200, "16D": 0, qbi: -8543, w2_wages: 28000, item_g: "40.0000",
+                item_h: [40, 40]}

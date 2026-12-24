@@ -1,0 +1,8 @@
+description: joint, wages only
+return:
+  profile: { filing_status: mfj, taxpayer_birth_year: 1990, dependents_confirmed: true, spouse_birth_year: 1990 }
+  w2s: [ { box1_wages: 80000, box3_ss_wages: 80000, box5_medicare_wages: 80000 } ]
+  states: { OK: { withholding: 0, answers: {  } } }
+expect:
+  taxable: 65300
+  total_tax: 2509

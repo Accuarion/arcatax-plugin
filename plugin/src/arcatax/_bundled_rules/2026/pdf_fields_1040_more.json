@@ -1,0 +1,1373 @@
+{
+"tax_year": 2026,
+"forms": {
+"schedule_f": {
+"A": {
+"field": "topmostSubform[0].Page1[0].f1_3[0]",
+"description": "A. Principal crop or activity."
+},
+"1a": {
+"field": "topmostSubform[0].Page1[0].f1_6[0]",
+"description": "Part I. Farm Income\u2014Cash Method. Complete Parts I and I I (Accrual method. Complete Parts I I and I I I, and Part I, line 9.). 1a. Sales of purchased livestock and other resale items (see instructions)."
+},
+"1b": {
+"field": "topmostSubform[0].Page1[0].f1_7[0]",
+"description": "1b. Cost or other basis of purchased livestock or other items reported on line 1a."
+},
+"1c": {
+"field": "topmostSubform[0].Page1[0].f1_8[0]",
+"description": "1c. Subtract line 1b from line 1a."
+},
+"2": {
+"field": "topmostSubform[0].Page1[0].f1_9[0]",
+"description": "2. Sales of livestock, produce, grains, and other products you raised."
+},
+"3b": {
+"field": "topmostSubform[0].Page1[0].f1_11[0]",
+"description": "3b. Taxable amount."
+},
+"4b": {
+"field": "topmostSubform[0].Page1[0].f1_13[0]",
+"description": "4b. Taxable amount."
+},
+"5a": {
+"field": "topmostSubform[0].Page1[0].f1_14[0]",
+"description": "5a. Commodity Credit Corporation (C C C) loans reported under election."
+},
+"6b": {
+"field": "topmostSubform[0].Page1[0].f1_18[0]",
+"description": "6b. Taxable amount."
+},
+"7": {
+"field": "topmostSubform[0].Page1[0].f1_20[0]",
+"description": "7. Custom hire (machine work) income."
+},
+"8": {
+"field": "topmostSubform[0].Page1[0].f1_21[0]",
+"description": "8. Other income, including federal and state gasoline or fuel tax credit or refund (see instructions)."
+},
+"9": {
+"field": "topmostSubform[0].Page1[0].f1_22[0]",
+"description": "9. Gross income. Add amounts in the right column (lines 1c, 2, 3b, 4b, 5a, 5c, 6b, 6d, 7, and 8). If you use the accrual method, enter the amount from Part I I I, line 50. See instructions."
+},
+"10": {
+"field": "topmostSubform[0].Page1[0].Lines10-22[0].f1_23[0]",
+"description": "Part I I. Farm Expenses\u2014Cash and Accrual Method. Do not include personal or living expenses. See instructions. 10. Car and truck expenses (see instructions). Also attach Form 4562."
+},
+"11": {
+"field": "topmostSubform[0].Page1[0].Lines10-22[0].f1_24[0]",
+"description": "11. Chemicals."
+},
+"12": {
+"field": "topmostSubform[0].Page1[0].Lines10-22[0].f1_25[0]",
+"description": "12. Conservation expenses (see instructions)."
+},
+"13": {
+"field": "topmostSubform[0].Page1[0].Lines10-22[0].f1_26[0]",
+"description": "13. Custom hire (machine work)."
+},
+"14": {
+"field": "topmostSubform[0].Page1[0].Lines10-22[0].f1_27[0]",
+"description": "14. Depreciation and section 179 expense (see instructions)."
+},
+"15": {
+"field": "topmostSubform[0].Page1[0].Lines10-22[0].f1_28[0]",
+"description": "15. Employee benefit programs other than on line 23."
+},
+"16": {
+"field": "topmostSubform[0].Page1[0].Lines10-22[0].f1_29[0]",
+"description": "16. Feed."
+},
+"17": {
+"field": "topmostSubform[0].Page1[0].Lines10-22[0].f1_30[0]",
+"description": "17. Fertilizers and lime."
+},
+"18": {
+"field": "topmostSubform[0].Page1[0].Lines10-22[0].f1_31[0]",
+"description": "18. Freight and trucking."
+},
+"19": {
+"field": "topmostSubform[0].Page1[0].Lines10-22[0].f1_32[0]",
+"description": "19. Gasoline, fuel, and oil."
+},
+"20": {
+"field": "topmostSubform[0].Page1[0].Lines10-22[0].f1_33[0]",
+"description": "20. Insurance (other than health)."
+},
+"21a": {
+"field": "topmostSubform[0].Page1[0].Lines10-22[0].f1_34[0]",
+"description": "21. Interest (see instructions): a. Mortgage (paid to banks, etc.)."
+},
+"21b": {
+"field": "topmostSubform[0].Page1[0].Lines10-22[0].f1_35[0]",
+"description": "21b. Vehicle loan."
+},
+"21c": {
+"field": "topmostSubform[0].Page1[0].Lines10-22[0].f1_36[0]",
+"description": "21c. Other."
+},
+"22": {
+"field": "topmostSubform[0].Page1[0].f1_37[0]",
+"description": "22. Labor hired (less employment credits)."
+},
+"23": {
+"field": "topmostSubform[0].Page1[0].f1_38[0]",
+"description": "23. Pension and profit-sharing plans."
+},
+"24a": {
+"field": "topmostSubform[0].Page1[0].f1_39[0]",
+"description": "24. Rent or lease (see instructions): a. Vehicles, machinery, equipment."
+},
+"24b": {
+"field": "topmostSubform[0].Page1[0].f1_40[0]",
+"description": "24b. Other (land, animals, etc.)."
+},
+"25": {
+"field": "topmostSubform[0].Page1[0].f1_41[0]",
+"description": "25. Repairs and maintenance."
+},
+"26": {
+"field": "topmostSubform[0].Page1[0].f1_42[0]",
+"description": "26. Seeds and plants."
+},
+"27": {
+"field": "topmostSubform[0].Page1[0].f1_43[0]",
+"description": "27. Storage and warehousing."
+},
+"28": {
+"field": "topmostSubform[0].Page1[0].f1_44[0]",
+"description": "28. Supplies."
+},
+"29": {
+"field": "topmostSubform[0].Page1[0].f1_45[0]",
+"description": "29. Taxes."
+},
+"30": {
+"field": "topmostSubform[0].Page1[0].f1_46[0]",
+"description": "30. Utilities."
+},
+"31": {
+"field": "topmostSubform[0].Page1[0].f1_47[0]",
+"description": "31. Veterinary, breeding, and medicine."
+},
+"32a_type": {
+"field": "topmostSubform[0].Page1[0].f1_48[0]",
+"description": "32. Other expenses (specify): a. Specify expense."
+},
+"32a": {
+"field": "topmostSubform[0].Page1[0].f1_49[0]",
+"description": "32a. Amount."
+},
+"33": {
+"field": "topmostSubform[0].Page1[0].f1_60[0]",
+"description": "33. Total expenses. Add lines 10 through 32f. If line 32f is negative, see instructions."
+},
+"34": {
+"field": "topmostSubform[0].Page1[0].f1_61[0]",
+"description": "34. Net farm profit or (loss). Subtract line 33 from line 9. If a profit, stop here and see instructions for where to report. If a loss, complete line 36."
+}
+},
+"form_4797": {
+"2a_1": {
+"field": "topmostSubform[0].Page1[0].TableLine2[0].Row1[0].f1_6[0]",
+"description": "Part I. Sales or Exchanges of Property Used in a Trade or Business and Involuntary Conversions From Other Than Casualty or Theft - Most Property Held More Than 1 Year (see instructions). 2. Row: 1. Column: (a) Description of property. "
+},
+"2b_1": {
+"field": "topmostSubform[0].Page1[0].TableLine2[0].Row1[0].f1_7[0]",
+"description": "Row: 1. Column: (b) Date acquired (mo., day, yr.) "
+},
+"2c_1": {
+"field": "topmostSubform[0].Page1[0].TableLine2[0].Row1[0].f1_8[0]",
+"description": "Row: 1. Column: (c) Date sold (mo., day, yr.) "
+},
+"2d_1": {
+"field": "topmostSubform[0].Page1[0].TableLine2[0].Row1[0].f1_9[0]",
+"description": "Row: 1. Column: (d) Gross sales price. "
+},
+"2e_1": {
+"field": "topmostSubform[0].Page1[0].TableLine2[0].Row1[0].f1_10[0]",
+"description": "Row: 1. Column: (e) Depreciation allowed or allowable since acquisition. "
+},
+"2f_1": {
+"field": "topmostSubform[0].Page1[0].TableLine2[0].Row1[0].f1_11[0]",
+"description": "Row: 1. Column: (f) Cost or other basis, plus improvements and expense of sale. "
+},
+"2g_1": {
+"field": "topmostSubform[0].Page1[0].TableLine2[0].Row1[0].f1_12[0]",
+"description": "Row: 1. Column: (g) Gain or (loss). Subtract (f) from the sum of (d) and (e). "
+},
+"2a_2": {
+"field": "topmostSubform[0].Page1[0].TableLine2[0].Row2[0].f1_13[0]",
+"description": "Row: 2. Column: (a) Description of property. "
+},
+"2b_2": {
+"field": "topmostSubform[0].Page1[0].TableLine2[0].Row2[0].f1_14[0]",
+"description": "Row: 2. Column: (b) Date acquired (mo., day, yr.) "
+},
+"2c_2": {
+"field": "topmostSubform[0].Page1[0].TableLine2[0].Row2[0].f1_15[0]",
+"description": "Row: 2. Column: (c) Date sold (mo., day, yr.) "
+},
+"2d_2": {
+"field": "topmostSubform[0].Page1[0].TableLine2[0].Row2[0].f1_16[0]",
+"description": "Row: 2. Column: (d) Gross sales price. "
+},
+"2e_2": {
+"field": "topmostSubform[0].Page1[0].TableLine2[0].Row2[0].f1_17[0]",
+"description": "Row: 2. Column: (e) Depreciation allowed or allowable since acquisition. "
+},
+"2f_2": {
+"field": "topmostSubform[0].Page1[0].TableLine2[0].Row2[0].f1_18[0]",
+"description": "Row: 2. Column: (f) Cost or other basis, plus improvements and expense of sale. "
+},
+"2g_2": {
+"field": "topmostSubform[0].Page1[0].TableLine2[0].Row2[0].f1_19[0]",
+"description": "Row: 2. Column: (g) Gain or (loss). Subtract (f) from the sum of (d) and (e). "
+},
+"2a_3": {
+"field": "topmostSubform[0].Page1[0].TableLine2[0].Row3[0].f1_20[0]",
+"description": "Row: 3. Column: (a) Description of property. "
+},
+"2b_3": {
+"field": "topmostSubform[0].Page1[0].TableLine2[0].Row3[0].f1_21[0]",
+"description": "Row: 3. Column: (b) Date acquired (mo., day, yr.) "
+},
+"2c_3": {
+"field": "topmostSubform[0].Page1[0].TableLine2[0].Row3[0].f1_22[0]",
+"description": "Row: 3. Column: (c) Date sold (mo., day, yr.) "
+},
+"2d_3": {
+"field": "topmostSubform[0].Page1[0].TableLine2[0].Row3[0].f1_23[0]",
+"description": "Row: 3. Column: (d) Gross sales price. "
+},
+"2e_3": {
+"field": "topmostSubform[0].Page1[0].TableLine2[0].Row3[0].f1_24[0]",
+"description": "Row: 3. Column: (e) Depreciation allowed or allowable since acquisition. "
+},
+"2f_3": {
+"field": "topmostSubform[0].Page1[0].TableLine2[0].Row3[0].f1_25[0]",
+"description": "Row: 3. Column: (f) Cost or other basis, plus improvements and expense of sale. "
+},
+"2g_3": {
+"field": "topmostSubform[0].Page1[0].TableLine2[0].Row3[0].f1_26[0]",
+"description": "Row: 3. Column: (g) Gain or (loss). Subtract (f) from the sum of (d) and (e). "
+},
+"2a_4": {
+"field": "topmostSubform[0].Page1[0].TableLine2[0].Row4[0].f1_27[0]",
+"description": "Row: 4. Column: (a) Description of property. "
+},
+"2b_4": {
+"field": "topmostSubform[0].Page1[0].TableLine2[0].Row4[0].f1_28[0]",
+"description": "Row: 4. Column: (b) Date acquired (mo., day, yr.) "
+},
+"2c_4": {
+"field": "topmostSubform[0].Page1[0].TableLine2[0].Row4[0].f1_29[0]",
+"description": "Row: 4. Column: (c) Date sold (mo., day, yr.) "
+},
+"2d_4": {
+"field": "topmostSubform[0].Page1[0].TableLine2[0].Row4[0].f1_30[0]",
+"description": "Row: 4. Column: (d) Gross sales price. "
+},
+"2e_4": {
+"field": "topmostSubform[0].Page1[0].TableLine2[0].Row4[0].f1_31[0]",
+"description": "Row: 4. Column: (e) Depreciation allowed or allowable since acquisition. "
+},
+"2f_4": {
+"field": "topmostSubform[0].Page1[0].TableLine2[0].Row4[0].f1_32[0]",
+"description": "Row: 4. Column: (f) Cost or other basis, plus improvements and expense of sale. "
+},
+"2g_4": {
+"field": "topmostSubform[0].Page1[0].TableLine2[0].Row4[0].f1_33[0]",
+"description": "Row: 4. Column: (g) Gain or (loss). Subtract (f) from the sum of (d) and (e). "
+},
+"11a_1": {
+"field": "topmostSubform[0].Page1[0].TableLine11[0].Row1[0].f1_42[0]",
+"description": "Part I I. Ordinary Gains and Losses (see instructions). 11. Ordinary gains and losses not included on lines 12 through 17 (include property held 1 year or less): Row: 1. Column: (a) Description of property. "
+},
+"11b_1": {
+"field": "topmostSubform[0].Page1[0].TableLine11[0].Row1[0].f1_43[0]",
+"description": "Row: 1. Column: (b) Date acquired (month, day, year)."
+},
+"11c_1": {
+"field": "topmostSubform[0].Page1[0].TableLine11[0].Row1[0].f1_44[0]",
+"description": "Row: 1. Column: (c) Date sold (month, day, year)."
+},
+"11d_1": {
+"field": "topmostSubform[0].Page1[0].TableLine11[0].Row1[0].f1_45[0]",
+"description": "Row: 1. Column: (d) Gross sales price. "
+},
+"11e_1": {
+"field": "topmostSubform[0].Page1[0].TableLine11[0].Row1[0].f1_46[0]",
+"description": "Row: 1. Column: (e) Depreciation allowed or allowable since acquisition. "
+},
+"11f_1": {
+"field": "topmostSubform[0].Page1[0].TableLine11[0].Row1[0].f1_47[0]",
+"description": "Row: 1. Column: (f) Cost or other basis, plus improvements and expense of sale. "
+},
+"11g_1": {
+"field": "topmostSubform[0].Page1[0].TableLine11[0].Row1[0].f1_48[0]",
+"description": "Row: 1. Column: (g) Gain or (loss). Subtract (f) from the sum of (d) and (e). "
+},
+"11a_2": {
+"field": "topmostSubform[0].Page1[0].TableLine11[0].Row2[0].f1_49[0]",
+"description": "Row: 2. Column: (a) Description of property. "
+},
+"11b_2": {
+"field": "topmostSubform[0].Page1[0].TableLine11[0].Row2[0].f1_50[0]",
+"description": "Row: 2. Column: (b) Date acquired (month, day, year)."
+},
+"11c_2": {
+"field": "topmostSubform[0].Page1[0].TableLine11[0].Row2[0].f1_51[0]",
+"description": "Row: 2. Column: (c) Date sold (month, day, year)."
+},
+"11d_2": {
+"field": "topmostSubform[0].Page1[0].TableLine11[0].Row2[0].f1_52[0]",
+"description": "Row: 2. Column: (d) Gross sales price. "
+},
+"11e_2": {
+"field": "topmostSubform[0].Page1[0].TableLine11[0].Row2[0].f1_53[0]",
+"description": "Row: 2. Column: (e) Depreciation allowed or allowable since acquisition. "
+},
+"11f_2": {
+"field": "topmostSubform[0].Page1[0].TableLine11[0].Row2[0].f1_54[0]",
+"description": "Row: 2. Column: (f) Cost or other basis, plus improvements and expense of sale. "
+},
+"11g_2": {
+"field": "topmostSubform[0].Page1[0].TableLine11[0].Row2[0].f1_55[0]",
+"description": "Row: 2. Column: (g) Gain or (loss). Subtract (f) from the sum of (d) and (e). "
+},
+"11a_3": {
+"field": "topmostSubform[0].Page1[0].TableLine11[0].Row3[0].f1_56[0]",
+"description": "Row: 3. Column: (a) Description of property. "
+},
+"11b_3": {
+"field": "topmostSubform[0].Page1[0].TableLine11[0].Row3[0].f1_57[0]",
+"description": "Row: 3. Column: (b) Date acquired (month, day, year)."
+},
+"11c_3": {
+"field": "topmostSubform[0].Page1[0].TableLine11[0].Row3[0].f1_58[0]",
+"description": "Row: 3. Column: (c) Date sold (month, day, year)."
+},
+"11d_3": {
+"field": "topmostSubform[0].Page1[0].TableLine11[0].Row3[0].f1_59[0]",
+"description": "Row: 3. Column: (d) Gross sales price. "
+},
+"11e_3": {
+"field": "topmostSubform[0].Page1[0].TableLine11[0].Row3[0].f1_60[0]",
+"description": "Row: 3. Column: (e) Depreciation allowed or allowable since acquisition. "
+},
+"11f_3": {
+"field": "topmostSubform[0].Page1[0].TableLine11[0].Row3[0].f1_61[0]",
+"description": "Row: 3. Column: (f) Cost or other basis, plus improvements and expense of sale. "
+},
+"11g_3": {
+"field": "topmostSubform[0].Page1[0].TableLine11[0].Row3[0].f1_62[0]",
+"description": "Row: 3. Column: (g) Gain or (loss). Subtract (f) from the sum of (d) and (e). "
+},
+"11a_4": {
+"field": "topmostSubform[0].Page1[0].TableLine11[0].Row4[0].f1_63[0]",
+"description": "Row: 4. Column: (a) Description of property. "
+},
+"11b_4": {
+"field": "topmostSubform[0].Page1[0].TableLine11[0].Row4[0].f1_64[0]",
+"description": "Row: 4. Column: (b) Date acquired (month, day, year)."
+},
+"11c_4": {
+"field": "topmostSubform[0].Page1[0].TableLine11[0].Row4[0].f1_65[0]",
+"description": "Row: 4. Column: (c) Date sold (month, day, year)."
+},
+"11d_4": {
+"field": "topmostSubform[0].Page1[0].TableLine11[0].Row4[0].f1_66[0]",
+"description": "Row: 4. Column: (d) Gross sales price. "
+},
+"11e_4": {
+"field": "topmostSubform[0].Page1[0].TableLine11[0].Row4[0].f1_67[0]",
+"description": "Row: 4. Column: (e) Depreciation allowed or allowable since acquisition. "
+},
+"11f_4": {
+"field": "topmostSubform[0].Page1[0].TableLine11[0].Row4[0].f1_68[0]",
+"description": "Row: 4. Column: (f) Cost or other basis, plus improvements and expense of sale. "
+},
+"11g_4": {
+"field": "topmostSubform[0].Page1[0].TableLine11[0].Row4[0].f1_69[0]",
+"description": "Row: 4. Column: (g) Gain or (loss). Subtract (f) from the sum of (d) and (e). "
+},
+"6": {
+"field": "topmostSubform[0].Page1[0].f1_37[0]",
+"description": "6. Gain, if any, from line 34, from other than casualty or theft. "
+},
+"8": {
+"field": "topmostSubform[0].Page1[0].f1_39[0]",
+"description": "8. Combine lines 2 through 7. Enter the gain or (loss) here and on the appropriate line as follows. Partnerships and S corporations. Report the gain or (loss) following the instructions for Form 1065, Schedule K, line 10; or Form 1120-S, Schedule K, line 9. Skip lines 9, 10, 11, and 13 below. Individuals, partners, S corporation shareholders, and all others. If line 8 is zero or a loss, enter the amount from line 8 on line 12 below and skip lines 9 and 10. If line 8 is a gain and you didn\u2019t have any prior-year section 1231 losses, or they were recaptured in an earlier year, enter the gain from line 8 as a long-term capital gain on the Schedule D filed with your return and skip lines 9, 10, 12, and 13 below."
+},
+"9": {
+"field": "topmostSubform[0].Page1[0].f1_40[0]",
+"description": "9. Nonrecaptured net section 1231 losses from prior years (see instructions)."
+},
+"10": {
+"field": "topmostSubform[0].Page1[0].f1_41[0]",
+"description": "10. Subtract line 9 from line 8. If zero or less, enter 0. If line 10 is zero, enter the gain from line 8 on line 13 below. If line 10 is more than zero, enter the amount from line 9 on line 13 below and enter the gain from line 10 as a long-term capital gain on the Schedule D filed with your return. See instructions."
+},
+"12": {
+"field": "topmostSubform[0].Page1[0].f1_70[0]",
+"description": "12. Open parenthesis. Loss, if any, from line 8. Close parenthesis. "
+},
+"13": {
+"field": "topmostSubform[0].Page1[0].f1_71[0]",
+"description": "13. Gain, if any, from line 8 or amount from line 9, if applicable. "
+},
+"14": {
+"field": "topmostSubform[0].Page1[0].f1_72[0]",
+"description": "14. Gain, if any, from line 33. "
+},
+"19": {
+"field": "topmostSubform[0].Page1[0].f1_77[0]",
+"description": "19. Combine lines 11 through 18. "
+},
+"20b": {
+"field": "topmostSubform[0].Page1[0].f1_79[0]",
+"description": "20b. Redetermine the gain or (loss) on line 19 excluding the loss, if any, on line 20a. Enter here and on Schedule 1 (Form 1040), Part I, line 4. "
+},
+"21a_A": {
+"field": "topmostSubform[0].Page2[0].PartIIITable1[0].Row1[0].f2_1[0]",
+"description": "Page 2. Part I I I. Gain From Disposition of Property Under Sections 1245, 1250, 1252, 1254, and 1255 (see instructions). Row: 21A. Column: (a) Description of section 1245, 1250, 1252, 1254, or 1255 property: "
+},
+"21b_A": {
+"field": "topmostSubform[0].Page2[0].PartIIITable1[0].Row1[0].f2_2[0]",
+"description": "Row: 21A. Column: (b) Date acquired (mo., day, yr.) "
+},
+"21c_A": {
+"field": "topmostSubform[0].Page2[0].PartIIITable1[0].Row1[0].f2_3[0]",
+"description": "Row: 21A. Column: (c) Date sold (mo., day, yr.) "
+},
+"22_A": {
+"field": "topmostSubform[0].Page2[0].PartIIITable2[0].Row22[0].f2_13[0]",
+"description": "These columns relate to the properties on lines 21A through 21D. Row: 22. Gross sales price (Note: See line 1a before completing.) Column: Property A. "
+},
+"23_A": {
+"field": "topmostSubform[0].Page2[0].PartIIITable2[0].Row23[0].f2_17[0]",
+"description": "Row: 23. Cost or other basis plus expense of sale. Column: Property A. "
+},
+"24_A": {
+"field": "topmostSubform[0].Page2[0].PartIIITable2[0].Row24[0].f2_21[0]",
+"description": "Row: 24. Depreciation (or depletion) allowed or allowable. Column: Property A. "
+},
+"25_A": {
+"field": "topmostSubform[0].Page2[0].PartIIITable2[0].Row25[0].f2_25[0]",
+"description": "Row: 25. Adjusted basis. Subtract line 24 from line 23. Column: Property A. "
+},
+"26_A": {
+"field": "topmostSubform[0].Page2[0].PartIIITable2[0].Row26[0].f2_29[0]",
+"description": "Row: 26. Total gain. Subtract line 25 from line 22. Column: Property A. "
+},
+"27a_A": {
+"field": "topmostSubform[0].Page2[0].PartIIITable2[0].Row27a[0].f2_33[0]",
+"description": "Row: 27a. Depreciation allowed or allowable from line 24. Column: Property A. "
+},
+"27b_A": {
+"field": "topmostSubform[0].Page2[0].PartIIITable2[0].Row27b[0].f2_37[0]",
+"description": "Row: 27b. Enter the smaller of line 26 or 27a. Column: Property A. "
+},
+"28a_A": {
+"field": "topmostSubform[0].Page2[0].PartIIITable2[0].Row28a[0].f2_41[0]",
+"description": "28. If section 1250 property:  If straight line depreciation was used, enter 0 on line 28g, except for a corporation subject to section 291. Row: 28a. Additional depreciation after 1975 (see instructions). Column: Property A. "
+},
+"28b_A": {
+"field": "topmostSubform[0].Page2[0].PartIIITable2[0].Row28b[0].f2_45[0]",
+"description": "Row: 28b. Applicable percentage multiplied by the smaller of line 26 or line 28a (see instructions). Column: Property A. "
+},
+"28g_A": {
+"field": "topmostSubform[0].Page2[0].PartIIITable2[0].Row28g[0].f2_65[0]",
+"description": "Row: 28g. Add lines 28b, 28e, and 28f. Column: Property A. "
+},
+"21a_B": {
+"field": "topmostSubform[0].Page2[0].PartIIITable1[0].Row2[0].f2_4[0]",
+"description": "Row: 21B. Column: (a) Description of section 1245, 1250, 1252, 1254, or 1255 property: "
+},
+"21b_B": {
+"field": "topmostSubform[0].Page2[0].PartIIITable1[0].Row2[0].f2_5[0]",
+"description": "Row: 21B. Column: (b) Date acquired (mo., day, yr.) "
+},
+"21c_B": {
+"field": "topmostSubform[0].Page2[0].PartIIITable1[0].Row2[0].f2_6[0]",
+"description": "Row: 21B. Column: (c) Date sold (mo., day, yr.) "
+},
+"22_B": {
+"field": "topmostSubform[0].Page2[0].PartIIITable2[0].Row22[0].f2_14[0]",
+"description": "Row: 22. Gross sales price (Note: See line 1a before completing.) Column: Property B. "
+},
+"23_B": {
+"field": "topmostSubform[0].Page2[0].PartIIITable2[0].Row23[0].f2_18[0]",
+"description": "Row: 23. Cost or other basis plus expense of sale. Column: Property B. "
+},
+"24_B": {
+"field": "topmostSubform[0].Page2[0].PartIIITable2[0].Row24[0].f2_22[0]",
+"description": "Row: 24. Depreciation (or depletion) allowed or allowable. Column: Property B. "
+},
+"25_B": {
+"field": "topmostSubform[0].Page2[0].PartIIITable2[0].Row25[0].f2_26[0]",
+"description": "Row: 25. Adjusted basis. Subtract line 24 from line 23. Column: Property B. "
+},
+"26_B": {
+"field": "topmostSubform[0].Page2[0].PartIIITable2[0].Row26[0].f2_30[0]",
+"description": "Row: 26. Total gain. Subtract line 25 from line 22. Column: Property B. "
+},
+"27a_B": {
+"field": "topmostSubform[0].Page2[0].PartIIITable2[0].Row27a[0].f2_34[0]",
+"description": "Row: 27a. Depreciation allowed or allowable from line 24. Column: Property B. "
+},
+"27b_B": {
+"field": "topmostSubform[0].Page2[0].PartIIITable2[0].Row27b[0].f2_38[0]",
+"description": "Row: 27b. Enter the smaller of line 26 or 27a. Column: Property B. "
+},
+"28a_B": {
+"field": "topmostSubform[0].Page2[0].PartIIITable2[0].Row28a[0].f2_42[0]",
+"description": "Row: 28a. Additional depreciation after 1975 (see instructions). Column: Property B. "
+},
+"28b_B": {
+"field": "topmostSubform[0].Page2[0].PartIIITable2[0].Row28b[0].f2_46[0]",
+"description": "Row: 28b. Applicable percentage multiplied by the smaller of line 26 or line 28a (see instructions). Column: Property B. "
+},
+"28g_B": {
+"field": "topmostSubform[0].Page2[0].PartIIITable2[0].Row28g[0].f2_66[0]",
+"description": "Row: 28g. Add lines 28b, 28e, and 28f.  Column: Property B. "
+},
+"21a_C": {
+"field": "topmostSubform[0].Page2[0].PartIIITable1[0].Row3[0].f2_7[0]",
+"description": "Row: 21C. Column: (a) Description of section 1245, 1250, 1252, 1254, or 1255 property: "
+},
+"21b_C": {
+"field": "topmostSubform[0].Page2[0].PartIIITable1[0].Row3[0].f2_8[0]",
+"description": "Row: 21C. Column: (b) Date acquired (mo., day, yr.) "
+},
+"21c_C": {
+"field": "topmostSubform[0].Page2[0].PartIIITable1[0].Row3[0].f2_9[0]",
+"description": "Row: 21C. Column: (c) Date sold (mo., day, yr.) "
+},
+"22_C": {
+"field": "topmostSubform[0].Page2[0].PartIIITable2[0].Row22[0].f2_15[0]",
+"description": "Row: 22. Gross sales price (Note: See line 1a before completing.) Column: Property C. "
+},
+"23_C": {
+"field": "topmostSubform[0].Page2[0].PartIIITable2[0].Row23[0].f2_19[0]",
+"description": "Row: 23. Cost or other basis plus expense of sale. Column: Property C. "
+},
+"24_C": {
+"field": "topmostSubform[0].Page2[0].PartIIITable2[0].Row24[0].f2_23[0]",
+"description": "Row: 24. Depreciation (or depletion) allowed or allowable. Column: Property C. "
+},
+"25_C": {
+"field": "topmostSubform[0].Page2[0].PartIIITable2[0].Row25[0].f2_27[0]",
+"description": "Row: 25. Adjusted basis. Subtract line 24 from line 23. Column: Property C. "
+},
+"26_C": {
+"field": "topmostSubform[0].Page2[0].PartIIITable2[0].Row26[0].f2_31[0]",
+"description": "Row: 26. Total gain. Subtract line 25 from line 22. Column: Property C. "
+},
+"27a_C": {
+"field": "topmostSubform[0].Page2[0].PartIIITable2[0].Row27a[0].f2_35[0]",
+"description": "Row: 27a. Depreciation allowed or allowable from line 24. Column: Property C. "
+},
+"27b_C": {
+"field": "topmostSubform[0].Page2[0].PartIIITable2[0].Row27b[0].f2_39[0]",
+"description": "Row: 27b. Enter the smaller of line 26 or 27a. Column: Property C. "
+},
+"28a_C": {
+"field": "topmostSubform[0].Page2[0].PartIIITable2[0].Row28a[0].f2_43[0]",
+"description": "Row: 28a. Additional depreciation after 1975 (see instructions). Column: Property C. "
+},
+"28b_C": {
+"field": "topmostSubform[0].Page2[0].PartIIITable2[0].Row28b[0].f2_47[0]",
+"description": "Row: 28b. Applicable percentage multiplied by the smaller of line 26 or line 28a (see instructions). Column: Property C. "
+},
+"28g_C": {
+"field": "topmostSubform[0].Page2[0].PartIIITable2[0].Row28g[0].f2_67[0]",
+"description": "Row: 28g. Add lines 28b, 28e, and 28f. Column: Property C. "
+},
+"21a_D": {
+"field": "topmostSubform[0].Page2[0].PartIIITable1[0].Row4[0].f2_10[0]",
+"description": "Row: 21D. Column: (a) Description of section 1245, 1250, 1252, 1254, or 1255 property: "
+},
+"21b_D": {
+"field": "topmostSubform[0].Page2[0].PartIIITable1[0].Row4[0].f2_11[0]",
+"description": "Row: 21D. Column: (b) Date acquired (mo., day, yr.) "
+},
+"21c_D": {
+"field": "topmostSubform[0].Page2[0].PartIIITable1[0].Row4[0].f2_12[0]",
+"description": "Row: 21D. Column: (c) Date sold (mo., day, yr.) "
+},
+"22_D": {
+"field": "topmostSubform[0].Page2[0].PartIIITable2[0].Row22[0].f2_16[0]",
+"description": "Row: 22. Gross sales price (Note: See line 1a before completing.) Column: Property D. "
+},
+"23_D": {
+"field": "topmostSubform[0].Page2[0].PartIIITable2[0].Row23[0].f2_20[0]",
+"description": "Row: 23. Cost or other basis plus expense of sale. Column: Property D. "
+},
+"24_D": {
+"field": "topmostSubform[0].Page2[0].PartIIITable2[0].Row24[0].f2_24[0]",
+"description": "Row: 24. Depreciation (or depletion) allowed or allowable. Column: Property D. "
+},
+"25_D": {
+"field": "topmostSubform[0].Page2[0].PartIIITable2[0].Row25[0].f2_28[0]",
+"description": "Row: 25. Adjusted basis. Subtract line 24 from line 23. Column: Property D. "
+},
+"26_D": {
+"field": "topmostSubform[0].Page2[0].PartIIITable2[0].Row26[0].f2_32[0]",
+"description": "Row: 26. Total gain. Subtract line 25 from line 22. Column: Property D. "
+},
+"27a_D": {
+"field": "topmostSubform[0].Page2[0].PartIIITable2[0].Row27a[0].f2_36[0]",
+"description": "Row: 27a. Depreciation allowed or allowable from line 24. Column: Property D. "
+},
+"27b_D": {
+"field": "topmostSubform[0].Page2[0].PartIIITable2[0].Row27b[0].f2_40[0]",
+"description": "Row: 27b. Enter the smaller of line 26 or 27a. Column: Property D. "
+},
+"28a_D": {
+"field": "topmostSubform[0].Page2[0].PartIIITable2[0].Row28a[0].f2_44[0]",
+"description": "Row: 28a. Additional depreciation after 1975 (see instructions). Column: Property D. "
+},
+"28b_D": {
+"field": "topmostSubform[0].Page2[0].PartIIITable2[0].Row28b[0].f2_48[0]",
+"description": "Row: 28b. Applicable percentage multiplied by the smaller of line 26 or line 28a (see instructions). Column: Property D. "
+},
+"28g_D": {
+"field": "topmostSubform[0].Page2[0].PartIIITable2[0].Row28g[0].f2_68[0]",
+"description": "Row: 28g. Add lines 28b, 28e, and 28f. Column: Property D. "
+},
+"32": {
+"field": "topmostSubform[0].Page2[0].f2_97[0]",
+"description": "Summary of Part I I I Gains. Complete property columns A through D through line 31b before going to line 32. 32. Total gains for all properties. Add property columns A through D, line 26. "
+},
+"33": {
+"field": "topmostSubform[0].Page2[0].f2_98[0]",
+"description": "33. Add property columns A through D, lines 27b, 28g, 29c, 30b, and 31b. Enter here and on line 14. "
+},
+"34": {
+"field": "topmostSubform[0].Page2[0].f2_99[0]",
+"description": "34. Subtract line 33 from line 32. Enter the portion from casualty or theft on Form 4684, line 33. Enter the portion from other than casualty or theft on Form 4797, line 6. "
+}
+},
+"form_1125a": {
+"1": {
+"field": "topmostSubform[0].Page1[0].f1_3[0]",
+"description": "1. Inventory at beginning of year."
+},
+"2": {
+"field": "topmostSubform[0].Page1[0].f1_5[0]",
+"description": "2. Purchases."
+},
+"3": {
+"field": "topmostSubform[0].Page1[0].f1_7[0]",
+"description": "3. Cost of labor."
+},
+"4": {
+"field": "topmostSubform[0].Page1[0].f1_9[0]",
+"description": "4. Additional section 263A costs (attach schedule)."
+},
+"5": {
+"field": "topmostSubform[0].Page1[0].f1_11[0]",
+"description": "5. Other costs (attach schedule)."
+},
+"6": {
+"field": "topmostSubform[0].Page1[0].f1_13[0]",
+"description": "6. Total. Add lines 1 through 5."
+},
+"7": {
+"field": "topmostSubform[0].Page1[0].f1_15[0]",
+"description": "7. Inventory at end of year."
+},
+"8": {
+"field": "topmostSubform[0].Page1[0].f1_17[0]",
+"description": "8. Cost of goods sold. Subtract line 7 from line 6. Enter here and on Form 1120, page 1, line 2, or the appropriate line of your tax return. See instructions."
+},
+"9a_cost": {
+"field": "topmostSubform[0].Page1[0].c1_1[0]",
+"description": ""
+},
+"9a_lcm": {
+"field": "topmostSubform[0].Page1[0].c1_2[0]",
+"description": ""
+}
+},
+"form_8825": {
+"1b_A": {
+"field": "topmostSubform[0].Page1[0].Table_Line1[0].RowA[0].Col_b[0].f1_4[0]",
+"description": "Row: A. Column: (b) Type (Enter code 1\u20138; see page 2 for list.)."
+},
+"1d_A": {
+"field": "topmostSubform[0].Page1[0].Table_Line1[0].RowA[0].Col_d[0].f1_6[0]",
+"description": "Row: A. Column: (d) Fair rental days."
+},
+"1e_A": {
+"field": "topmostSubform[0].Page1[0].Table_Line1[0].RowA[0].Col_e[0].f1_7[0]",
+"description": "Row: A. Column: (e) Personal-use days."
+},
+"2a_A": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line2a[0].f1_23[0]",
+"description": "Rental Real Estate Income. Row: 2a. Gross rents. Column: Properties. A."
+},
+"2b_A": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line2b[0].f1_27[0]",
+"description": "Rental Real Estate Income. Row: 2b. Other income related to rental estate activity. Column: Properties. A."
+},
+"2c_A": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line2c[0].f1_31[0]",
+"description": "Rental Real Estate Income. Row: 2c. Total rental real estate income for each property. Add lines 2a and 2b. Column: Properties. A."
+},
+"3_A": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line3[0].f1_35[0]",
+"description": "Rental Real Estate Expenses. Row: 3. Advertising. Column: Properties. A."
+},
+"4_A": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line4[0].f1_39[0]",
+"description": "Row: 4. Auto and travel. Column: Properties. A."
+},
+"5_A": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line5[0].f1_43[0]",
+"description": "Row: 5. Cleaning and maintenance. Column: Properties. A."
+},
+"6_A": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line6[0].f1_47[0]",
+"description": "Row: 6. Commissions. Column: Properties. A."
+},
+"7_A": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line7[0].f1_51[0]",
+"description": "Row: 7. Insurance. Column: Properties. A."
+},
+"8_A": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line8[0].f1_55[0]",
+"description": "Row: 8. Interest (see instructions). Column: Properties. A."
+},
+"9_A": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line9[0].f1_59[0]",
+"description": "Row: 9. Legal and other professional fees. Column: Properties. A."
+},
+"10_A": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line10[0].f1_63[0]",
+"description": "Row: 10. Real estate taxes. Column: Properties. A."
+},
+"11_A": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line11[0].f1_67[0]",
+"description": "Row: 11. Repairs. Column: Properties. A."
+},
+"12_A": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line12[0].f1_71[0]",
+"description": "Row: 12. Utilities. Column: Properties. A."
+},
+"13_A": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line13[0].f1_75[0]",
+"description": "Row: 13. Wages and salaries. Column: Properties. A."
+},
+"14_A": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line14[0].f1_99[0]",
+"description": "Row: 19. Income or (loss) from each rental real estate property. Subtract line 18 from line 2c. Column: Properties. A."
+},
+"15_A": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line15[0].f1_83[0]",
+"description": "Row: 15. Reserved for future use. Column: Properties. A."
+},
+"16_A": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line16[0].f1_87[0]",
+"description": "Row: 16. Reserved for future use. Column: Properties. A."
+},
+"17_A": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line17[0].f1_91[0]",
+"description": "Row: 17. Other deductions (attach Schedule A (Form 8825)). Column: Properties. A."
+},
+"18_A": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line18[0].f1_95[0]",
+"description": "Row: 18. Total rental real estate expenses for each property. Add lines 3 through 17. Column: Properties. A."
+},
+"19_A": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line19[0].f1_99[0]",
+"description": "Row: 19. Income or (loss) from each rental real estate property. Subtract line 18 from line 2c. Column: Properties. A."
+},
+"1b_B": {
+"field": "topmostSubform[0].Page1[0].Table_Line1[0].RowB[0].Col_b[0].f1_9[0]",
+"description": "Row: B. Column: (b) Type (Enter code 1\u20138; see page 2 for list.)."
+},
+"1d_B": {
+"field": "topmostSubform[0].Page1[0].Table_Line1[0].RowB[0].Col_d[0].f1_11[0]",
+"description": "Row: B. Column: (d) Fair rental days."
+},
+"1e_B": {
+"field": "topmostSubform[0].Page1[0].Table_Line1[0].RowB[0].Col_e[0].f1_12[0]",
+"description": "Row: B. Column: (e) Personal-use days."
+},
+"2a_B": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line2a[0].f1_24[0]",
+"description": "Row: 2a. Gross rents. Column: Properties. B."
+},
+"2b_B": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line2b[0].f1_28[0]",
+"description": "Row: 2b. Other income related to rental real estate activity. Column: Properties. B."
+},
+"2c_B": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line2c[0].f1_32[0]",
+"description": "Row: 2c. Total rental real estate income for each property. Add lines 2a and 2b. Column: Properties. B."
+},
+"3_B": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line3[0].f1_36[0]",
+"description": "Row: 3. Advertising. Column: Properties. B."
+},
+"4_B": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line4[0].f1_40[0]",
+"description": "Row: 4. Auto and travel. Column: Properties. B."
+},
+"5_B": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line5[0].f1_44[0]",
+"description": "Row: 5. Cleaning and maintenance. Column: Properties. B."
+},
+"6_B": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line6[0].f1_48[0]",
+"description": "Row: 6. Commissions. Column: Properties. B."
+},
+"7_B": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line7[0].f1_52[0]",
+"description": "Row: 7. Insurance. Column: Properties. B."
+},
+"8_B": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line8[0].f1_56[0]",
+"description": "Row: 8. Interest (see instructions). Column: Properties. B."
+},
+"9_B": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line9[0].f1_60[0]",
+"description": "Row: 9. Legal and other professional fees. Column: Properties. B."
+},
+"10_B": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line10[0].f1_64[0]",
+"description": "Row: 10. Real estate taxes. Column: Properties. B."
+},
+"11_B": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line11[0].f1_68[0]",
+"description": "Row: 11. Repairs. Column: Properties. B."
+},
+"12_B": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line12[0].f1_72[0]",
+"description": "Row: 12. Utilities. Column: Properties. B."
+},
+"13_B": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line13[0].f1_76[0]",
+"description": "Row: 13. Wages and salaries. Column: Properties. B."
+},
+"14_B": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line14[0].f1_80[0]",
+"description": "Row: 14. Depreciation (see instructions). Column: Properties. B."
+},
+"15_B": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line15[0].f1_84[0]",
+"description": "Row: 15. Reserved for future use. Column: Properties. B."
+},
+"16_B": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line16[0].f1_88[0]",
+"description": "Row: 16. Reserved for future use. Column: Properties. B."
+},
+"17_B": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line17[0].f1_92[0]",
+"description": "Row: 17. Other deductions (attach Schedule A (Form 8825)). Column: Properties. B."
+},
+"18_B": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line18[0].f1_96[0]",
+"description": "Row: 18. Total rental real estate expenses for each property. Add lines 3 through 17. Column: Properties. B."
+},
+"19_B": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line19[0].f1_100[0]",
+"description": "Row: 19. Income or (loss) from each rental real estate property. Subtract line 18 from line 2c. Column: Properties. B."
+},
+"1b_C": {
+"field": "topmostSubform[0].Page1[0].Table_Line1[0].RowC[0].Col_b[0].f1_14[0]",
+"description": "Row: C. Column: (b) Type (Enter code 1\u20138; see page 2 for list.)."
+},
+"1d_C": {
+"field": "topmostSubform[0].Page1[0].Table_Line1[0].RowC[0].Col_d[0].f1_16[0]",
+"description": "Row: C. Column: (d) Fair rental days."
+},
+"1e_C": {
+"field": "topmostSubform[0].Page1[0].Table_Line1[0].RowC[0].Col_e[0].f1_17[0]",
+"description": "Row: C. Column: (e) Personal-use days."
+},
+"2a_C": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line2a[0].f1_25[0]",
+"description": "Row: 2a. Gross rents. Column: Properties. C."
+},
+"2b_C": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line2b[0].f1_29[0]",
+"description": "Row: 2b. Other income related to rental real estate activity. Column: Properties. C."
+},
+"2c_C": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line2c[0].f1_33[0]",
+"description": "Row: 2c. Total rental real estate income for each property. Add lines 2a and 2b. Column: Properties. C."
+},
+"3_C": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line3[0].f1_37[0]",
+"description": "Row: 3. Advertising. Column: Properties. C."
+},
+"4_C": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line4[0].f1_41[0]",
+"description": "Row: 4. Auto and travel. Column: Properties. C."
+},
+"5_C": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line5[0].f1_45[0]",
+"description": "Row: 5. Cleaning and maintenance. Column: Properties. C."
+},
+"6_C": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line6[0].f1_49[0]",
+"description": "Row: 6. Commissions. Column: Properties. C."
+},
+"7_C": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line7[0].f1_53[0]",
+"description": "Row: 7. Insurance. Column: Properties. C."
+},
+"8_C": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line8[0].f1_57[0]",
+"description": "Row: 8. Interest (see instructions). Column: Properties. C."
+},
+"9_C": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line9[0].f1_61[0]",
+"description": "Row: 9. Legal and other professional fees. Column: Properties. C."
+},
+"10_C": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line10[0].f1_65[0]",
+"description": "Row: 10. Real estate taxes. Column: Properties. C."
+},
+"11_C": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line11[0].f1_69[0]",
+"description": "Row: 11. Repairs. Column: Properties. C."
+},
+"12_C": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line12[0].f1_73[0]",
+"description": "Row: 12. Utilities. Column: Properties. C."
+},
+"13_C": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line13[0].f1_77[0]",
+"description": "Row: 13. Wages and salaries. Column: Properties. C."
+},
+"14_C": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line14[0].f1_81[0]",
+"description": "Row: 14. Depreciation (see instructions). Column: Properties. C."
+},
+"15_C": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line15[0].f1_85[0]",
+"description": "Row: 15. Reserved for future use. Column: Properties. C."
+},
+"16_C": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line16[0].f1_89[0]",
+"description": "Row: 16. Reserved for future use. Column: Properties. C."
+},
+"17_C": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line17[0].f1_93[0]",
+"description": "Row: 17. Other deductions (attach Schedule A (Form 8825)). Column: Properties. C."
+},
+"18_C": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line18[0].f1_97[0]",
+"description": "Row: 18. Total rental real estate expenses for each property. Add lines 3 through 17. Column: Properties. C."
+},
+"19_C": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line19[0].f1_101[0]",
+"description": "Row: 19. Income or (loss) from each rental real estate property. Subtract line 18 from line 2c. Column: Properties. C."
+},
+"1b_D": {
+"field": "topmostSubform[0].Page1[0].Table_Line1[0].RowD[0].Col_b[0].f1_19[0]",
+"description": "Row: D. Column: (b) Type (Enter code 1\u20138; see page 2 for list.)."
+},
+"1d_D": {
+"field": "topmostSubform[0].Page1[0].Table_Line1[0].RowD[0].Col_d[0].f1_21[0]",
+"description": "Row: D. Column: (d) Fair rental days."
+},
+"1e_D": {
+"field": "topmostSubform[0].Page1[0].Table_Line1[0].RowD[0].Col_e[0].f1_22[0]",
+"description": "Row: D. Column: (e) Personal-use days."
+},
+"2a_D": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line2a[0].f1_26[0]",
+"description": "Row: 2a. Gross rents. Column: Properties. D."
+},
+"2b_D": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line2b[0].f1_30[0]",
+"description": "Row: 2b. Other income related to rental real estate activity. Column: Properties. D."
+},
+"2c_D": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line2c[0].f1_34[0]",
+"description": "Row: 2c. Total rental real estate income for each property. Add lines 2a and 2b. Column: Properties. D."
+},
+"3_D": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line3[0].f1_38[0]",
+"description": "Row: 3. Advertising. Column: Properties. D."
+},
+"4_D": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line4[0].f1_42[0]",
+"description": "Row: 4. Auto and travel. Column: Properties. D."
+},
+"5_D": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line5[0].f1_46[0]",
+"description": "Row: 5. Cleaning and maintenance. Column: Properties. D."
+},
+"6_D": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line6[0].f1_50[0]",
+"description": "Row: 6. Commissions. Column: Properties. D."
+},
+"7_D": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line7[0].f1_54[0]",
+"description": "Row: 7. Insurance. Column: Properties. D."
+},
+"8_D": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line8[0].f1_58[0]",
+"description": "Row: 8. Interest (see instructions). Column: Properties. D."
+},
+"9_D": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line9[0].f1_62[0]",
+"description": "Row: 9. Legal and other professional fees. Column: Properties. D."
+},
+"10_D": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line10[0].f1_66[0]",
+"description": "Row: 10. Real estate taxes. Column: Properties. D."
+},
+"11_D": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line11[0].f1_70[0]",
+"description": "Row: 11. Repairs. Column: Properties. D."
+},
+"12_D": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line12[0].f1_74[0]",
+"description": "Row: 12. Utilities. Column: Properties. D."
+},
+"13_D": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line13[0].f1_78[0]",
+"description": "Row: 13. Wages and salaries. Column: Properties. D."
+},
+"14_D": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line14[0].f1_82[0]",
+"description": "Row: 14. Depreciation (see instructions). Column: Properties. D."
+},
+"15_D": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line15[0].f1_86[0]",
+"description": "Row: 15. Reserved for future use. Column: Properties. D."
+},
+"16_D": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line16[0].f1_90[0]",
+"description": "Row: 16. Reserved for future use. Column: Properties. D."
+},
+"17_D": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line17[0].f1_94[0]",
+"description": "Row: 17. Other deductions (attach Schedule A (Form 8825)). Column: Properties. D."
+},
+"18_D": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line18[0].f1_98[0]",
+"description": "Row: 18. Total rental real estate expenses for each property. Add lines 3 through 17. Column: Properties. D."
+},
+"19_D": {
+"field": "topmostSubform[0].Page1[0].Table_Lines2-17[0].Line19[0].f1_102[0]",
+"description": "Row: 19. Income or (loss) from each rental real estate property. Subtract line 18 from line 2c. Column: Properties. D."
+},
+"20a": {
+"field": "topmostSubform[0].Page1[0].f1_103[0]",
+"description": "20a. Total rental real estate income. Add total rental real estate income from line 2c. See instructions."
+},
+"20b": {
+"field": "topmostSubform[0].Page1[0].f1_104[0]",
+"description": "20b. Total rental real estate expenses. Add total rental real estate expenses from line 18. See instructions. Open parenthesis. Total. Closed parenthesis."
+},
+"21": {
+"field": "topmostSubform[0].Page1[0].f1_105[0]",
+"description": "21. Net gain (loss) from Form 4797, Part I I, line 17, from the disposition of property from rental real estate activities."
+},
+"22a": {
+"field": "topmostSubform[0].Page1[0].f1_106[0]",
+"description": "22a. Net income (loss) from rental real estate activities from partnerships, estates, and trusts in which this partnership or S corporation is a partner or beneficiary (from Schedule K-1)."
+},
+"23": {
+"field": "topmostSubform[0].Page1[0].f1_113[0]",
+"description": "23. Net rental real estate income (loss). Combine lines 20a through 22a. Enter the result here and on Schedule K, line 2, of Form 1065 or 1120-S."
+}
+},
+"schedule_d_1120s": {
+"1a_d": {
+"field": "topmostSubform[0].Page1[0].Table_PartI[0].Row1a[0].f1_3[0]",
+"description": "Part I. Short-Term Capital Gains and Losses\u2014Generally Assets Held One Year or Less (see instructions). See instructions for how to figure the amounts to enter on the lines below. This form may be easier to complete if you round off the cents to whole dollars. Row: 1a. Totals for all short-term transactions reported on Form 1099-B or Form 1099-D A for which basis was reported to the I R S and for which you have no adjustments (see instructions). However, if you choose to report all these transactions on Form 8949, leave this line blank and go to line 1b. Column: (d) Proceeds (sales price)."
+},
+"1a_e": {
+"field": "topmostSubform[0].Page1[0].Table_PartI[0].Row1a[0].f1_4[0]",
+"description": "Row: 1a. Totals for all short-term transactions reported on Form 1099-B or Form 1099-D A for which basis was reported to the I R S and for which you have no adjustments (see instructions). However, if you choose to report all these transactions on Form 8949, leave this line blank and go to line 1b. Column: (e) Cost (or other basis)."
+},
+"1a_g": {
+"field": "topmostSubform[0].Page1[0].Table_PartI[0].Row1a[0].f1_5[0]",
+"description": "Row: 1a. Totals for all short-term transactions reported on Form 1099-B or Form 1099-D A for which basis was reported to the I R S and for which you have no adjustments (see instructions). However, if you choose to report all these transactions on Form 8949, leave this line blank and go to line 1b. Column: (g) Adjustments to gain or loss from Form(s) 8949, Part I, line 2, column (g)."
+},
+"1a_h": {
+"field": "topmostSubform[0].Page1[0].Table_PartI[0].Row1a[0].f1_6[0]",
+"description": "Row: 1a. Totals for all short-term transactions reported on Form 1099-B or Form 1099-D A for which basis was reported to the I R S and for which you have no adjustments (see instructions). However, if you choose to report all these transactions on Form 8949, leave this line blank and go to line 1b. Column: (h) Gain or (loss). Subtract column (e) from column (d) and combine the result with column (g)."
+},
+"1b_d": {
+"field": "topmostSubform[0].Page1[0].Table_PartI[0].Row1b[0].f1_7[0]",
+"description": ""
+},
+"1b_e": {
+"field": "topmostSubform[0].Page1[0].Table_PartI[0].Row1b[0].f1_8[0]",
+"description": ""
+},
+"1b_g": {
+"field": "topmostSubform[0].Page1[0].Table_PartI[0].Row1b[0].f1_9[0]",
+"description": ""
+},
+"1b_h": {
+"field": "topmostSubform[0].Page1[0].Table_PartI[0].Row1b[0].f1_10[0]",
+"description": ""
+},
+"2_d": {
+"field": "topmostSubform[0].Page1[0].Table_PartI[0].Row2[0].f1_11[0]",
+"description": "Row: 2. Totals for all transactions reported on Form(s) 8949 with Box B or Box H checked. Column: (d) Proceeds (sales price)."
+},
+"2_e": {
+"field": "topmostSubform[0].Page1[0].Table_PartI[0].Row2[0].f1_12[0]",
+"description": "Row: 2. Totals for all transactions reported on Form(s) 8949 with Box B or Box H checked. Column: (e) Cost (or other basis)."
+},
+"2_g": {
+"field": "topmostSubform[0].Page1[0].Table_PartI[0].Row2[0].f1_13[0]",
+"description": "Row: 2. Totals for all transactions reported on Form(s) 8949 with Box B or Box H checked. Column: (g) Adjustments to gain or loss from Form(s) 8949, Part I, line 2, column (g)."
+},
+"2_h": {
+"field": "topmostSubform[0].Page1[0].Table_PartI[0].Row2[0].f1_14[0]",
+"description": "Row: 2. Totals for all transactions reported on Form(s) 8949 with Box B or Box H checked. Column: (h) Gain or (loss). Subtract column (e) from column (d) and combine the result with column (g)."
+},
+"3_d": {
+"field": "topmostSubform[0].Page1[0].Table_PartI[0].Row3[0].f1_15[0]",
+"description": "Row: 3. Totals for all transactions reported on Form(s) 8949 with Box C or Box I checked. Column: (d) Proceeds (sales price)."
+},
+"3_e": {
+"field": "topmostSubform[0].Page1[0].Table_PartI[0].Row3[0].f1_16[0]",
+"description": "Row: 3. Totals for all transactions reported on Form(s) 8949 with Box C or Box I checked. Column: (e) Cost (or other basis)."
+},
+"3_g": {
+"field": "topmostSubform[0].Page1[0].Table_PartI[0].Row3[0].f1_17[0]",
+"description": "Row: 3. Totals for all transactions reported on Form(s) 8949 with Box C or Box I checked. Column: (g) Adjustments to gain or loss from Form(s) 8949, Part I, line 2, column (g)."
+},
+"3_h": {
+"field": "topmostSubform[0].Page1[0].Table_PartI[0].Row3[0].f1_18[0]",
+"description": "Row: 3. Totals for all transactions reported on Form(s) 8949 with Box C or Box I checked. Column: (h) Gain or (loss). Subtract column (e) from column (d) and combine the result with column (g)."
+},
+"8a_d": {
+"field": "topmostSubform[0].Page1[0].Table_PartII[0].Row8a[0].f1_23[0]",
+"description": "Part I I. Long-Term Capital Gains and Losses\u2014Generally Assets Held More Than One Year (see instructions). See instructions for how to figure the amounts to enter on the lines below. This form may be easier to complete if you round off the cents to whole dollars. Row: 8a. Totals for all long-term transactions reported on Form 1099-B or Form 1099-D A for which basis was reported to the I R S and for which you have no adjustments (see instructions). However, if you choose to report all these transactions on Form 8949, leave this line blank and go to line 8b. Column: (d) Proceeds (sales price)."
+},
+"8a_e": {
+"field": "topmostSubform[0].Page1[0].Table_PartII[0].Row8a[0].f1_24[0]",
+"description": "Row: 8a. Totals for all long-term transactions reported on Form 1099-B or Form 1099-D A for which basis was reported to the I R S and for which you have no adjustments (see instructions). However, if you choose to report all these transactions on Form 8949, leave this line blank and go to line 8b. Column: (e) Cost (or other basis)."
+},
+"8a_g": {
+"field": "topmostSubform[0].Page1[0].Table_PartII[0].Row8a[0].f1_25[0]",
+"description": "Row: 8a. Totals for all long-term transactions reported on Form 1099-B or Form 1099-D A for which basis was reported to the I R S and for which you have no adjustments (see instructions). However, if you choose to report all these transactions on Form 8949, leave this line blank and go to line 8b. Column: (g) Adjustments to gain or loss from Form(s) 8949, Part I I, line 2, column (g)."
+},
+"8a_h": {
+"field": "topmostSubform[0].Page1[0].Table_PartII[0].Row8a[0].f1_26[0]",
+"description": "Row: 8a. Totals for all long-term transactions reported on Form 1099-B or Form 1099-D A for which basis was reported to the I R S and for which you have no adjustments (see instructions). However, if you choose to report all these transactions on Form 8949, leave this line blank and go to line 8b. Column: (h) Gain or (loss). Subtract column (e) from column (d) and combine the result with column (g)."
+},
+"8b_d": {
+"field": "topmostSubform[0].Page1[0].Table_PartII[0].Row8b[0].f1_27[0]",
+"description": ""
+},
+"8b_e": {
+"field": "topmostSubform[0].Page1[0].Table_PartII[0].Row8b[0].f1_28[0]",
+"description": ""
+},
+"8b_g": {
+"field": "topmostSubform[0].Page1[0].Table_PartII[0].Row8b[0].f1_29[0]",
+"description": ""
+},
+"8b_h": {
+"field": "topmostSubform[0].Page1[0].Table_PartII[0].Row8b[0].f1_30[0]",
+"description": ""
+},
+"9_d": {
+"field": "topmostSubform[0].Page1[0].Table_PartII[0].Row9[0].f1_31[0]",
+"description": "Row: 9. Totals for all transactions reported on Form(s) 8949 with Box E or Box K checked. Column: (d) Proceeds (sales price)."
+},
+"9_e": {
+"field": "topmostSubform[0].Page1[0].Table_PartII[0].Row9[0].f1_32[0]",
+"description": "Row: 9. Totals for all transactions reported on Form(s) 8949 with Box E or Box K checked. Column: (e) Cost (or other basis)."
+},
+"9_g": {
+"field": "topmostSubform[0].Page1[0].Table_PartII[0].Row9[0].f1_33[0]",
+"description": "Row: 9. Totals for all transactions reported on Form(s) 8949 with Box E or Box K checked. Column: (g) Adjustments to gain or loss from Form(s) 8949, Part I I, line 2, column (g)."
+},
+"9_h": {
+"field": "topmostSubform[0].Page1[0].Table_PartII[0].Row9[0].f1_34[0]",
+"description": "Row: 9. Totals for all transactions reported on Form(s) 8949 with Box E or Box K checked. Column: (h) Gain or (loss). Subtract column (e) from column (d) and combine the result with column (g)."
+},
+"10_d": {
+"field": "topmostSubform[0].Page1[0].Table_PartII[0].Row10[0].f1_35[0]",
+"description": "Row: 10. Totals for all transactions reported on Form(s) 8949 with Box F or Box L checked. Column: (d) Proceeds (sales price)."
+},
+"10_e": {
+"field": "topmostSubform[0].Page1[0].Table_PartII[0].Row10[0].f1_36[0]",
+"description": "Row: 10. Totals for all transactions reported on Form(s) 8949 with Box F or Box L checked. Column: (e) Cost (or other basis)."
+},
+"10_g": {
+"field": "topmostSubform[0].Page1[0].Table_PartII[0].Row10[0].f1_37[0]",
+"description": "Row: 10. Totals for all transactions reported on Form(s) 8949 with Box F or Box L checked. Column: (g) Adjustments to gain or loss from Form(s) 8949, Part I I, line 2, column (g)."
+},
+"10_h": {
+"field": "topmostSubform[0].Page1[0].Table_PartII[0].Row10[0].f1_38[0]",
+"description": "Row: 10. Totals for all transactions reported on Form(s) 8949 with Box F or Box L checked. Column: (h) Gain or (loss). Subtract column (e) from column (d) and combine the result with column (g)."
+},
+"7": {
+"field": "topmostSubform[0].Page1[0].f1_22[0]",
+"description": "7. Net short-term capital gain or (loss). Combine lines 1a through 6 in column (h). Enter here and on Form 1120-S, Schedule K, line 7 or 10."
+},
+"13": {
+"field": "topmostSubform[0].Page1[0].f1_41[0]",
+"description": "13. Capital gain distributions (see instructions)."
+},
+"15": {
+"field": "topmostSubform[0].Page1[0].f1_43[0]",
+"description": "15. Net long-term capital gain or (loss). Combine lines 8a through 14 in column (h). Enter here and on Form 1120-S, Schedule K, line 8a or 10."
+},
+"23": {
+"field": "topmostSubform[0].Page2[0].f2_8[0]",
+"description": "23. Tax. Subtract line 22 from line 21 (if zero or less, enter 0). Enter here and on Form 1120-S, page 1, line 23b."
+}
+},
+"schedule_d_1065": {
+"1a_d": {
+"field": "topmostSubform[0].Page1[0].Table_PartI[0].Line1[0].f1_3[0]",
+"description": "Part I. Short-Term Capital Gains and Losses\u2014Generally Assets Held One Year or Less (see instructions). See instructions for how to figure the amounts to enter on the lines below. This form may be easier to complete if you round off cents to whole dollars.  Row: 1a. Totals for all short-term transactions reported on Form 1099-B or Form 1099-D A for which basis was reported to the I R S and for which you have no adjustments (see instructions). However, if you choose to report all these transactions on Form 8949, leave this line blank and go to line 1b. Column: (d) Proceeds (sales price). "
+},
+"1a_e": {
+"field": "topmostSubform[0].Page1[0].Table_PartI[0].Line1[0].f1_4[0]",
+"description": "Row: 1a. Totals for all short-term transactions reported on Form 1099-B or Form 1099-D A for which basis was reported to the I R S and for which you have no adjustments (see instructions). However, if you choose to report all these transactions on Form 8949, leave this line blank and go to line 1b. Column: (e) Cost (or other basis). "
+},
+"1a_g": {
+"field": "topmostSubform[0].Page1[0].Table_PartI[0].Line1[0].f1_5[0]",
+"description": "Row: 1a. Totals for all short-term transactions reported on Form 1099-B or Form 1099-D A for which basis was reported to the I R S and for which you have no adjustments (see instructions). However, if you choose to report all these transactions on Form 8949, leave this line blank and go to line 1b. Column: (g) Adjustments to gain or loss from Form(s) 8949, Part I, line 2, column (g)."
+},
+"1a_h": {
+"field": "topmostSubform[0].Page1[0].Table_PartI[0].Line1[0].f1_6[0]",
+"description": "Row: 1a. Totals for all short-term transactions reported on Form 1099-B or Form 1009-D A for which basis was reported to the I R S and for which you have no adjustments (see instructions). However, if you choose to report all these transactions on Form 8949, leave this line blank and go to line 1b. Column: (h) Gain or (loss). Subtract column (e) from column (d) and combine the result with column (g). "
+},
+"1b_d": {
+"field": "topmostSubform[0].Page1[0].Table_PartI[0].Line2[0].f1_7[0]",
+"description": "Row: 1b. Totals for all transactions reported on Form(s) 8949 with Box A or Box G checked. Column: (d) Proceeds (sales price). "
+},
+"1b_e": {
+"field": "topmostSubform[0].Page1[0].Table_PartI[0].Line2[0].f1_8[0]",
+"description": "Row: 1b. Totals for all transactions reported on Form(s) 8949 with Box A or Box G checked. Column: (e) Cost (or other basis)."
+},
+"1b_g": {
+"field": "topmostSubform[0].Page1[0].Table_PartI[0].Line2[0].f1_9[0]",
+"description": "Row: 1b. Totals for all transactions reported on Form(s) 8949 with Box A or Box G checked. Column: (g) Adjustments to gain or loss from Form(s) 8949, Part I, line 2, column (g)."
+},
+"1b_h": {
+"field": "topmostSubform[0].Page1[0].Table_PartI[0].Line2[0].f1_10[0]",
+"description": "Row: 1b. Totals for all transactions reported on Form(s) 8949 with Box A or Box G checked. Column: (h) Gain or (loss). Subtract column (e) from column (d) and combine the result with column (g). "
+},
+"2_d": {
+"field": "topmostSubform[0].Page1[0].Table_PartI[0].Line3[0].f1_11[0]",
+"description": "Row: 2. Totals for all transactions reported on Form(s) 8949 with Box B or Box H checked. Column: (d) Proceeds (sales price). "
+},
+"2_e": {
+"field": "topmostSubform[0].Page1[0].Table_PartI[0].Line3[0].f1_12[0]",
+"description": "Row: 2. Totals for all transactions reported on Form(s) 8949 with Box B or Box H checked. Column: (e) Cost (or other basis)."
+},
+"2_g": {
+"field": "topmostSubform[0].Page1[0].Table_PartI[0].Line3[0].f1_13[0]",
+"description": "Row: 2. Totals for all transactions reported on Form(s) 8949 with Box B or Box H checked. Column: (g) Adjustments to gain or loss from Form(s) 8949, Part I, line 2, column (g)."
+},
+"2_h": {
+"field": "topmostSubform[0].Page1[0].Table_PartI[0].Line3[0].f1_14[0]",
+"description": "Row: 2. Totals for all transactions reported on Form(s) 8949 with Box B or Box H checked. Column: (h) Gain or (loss). Subtract column (e) from column (d) and combine the result with column (g). "
+},
+"3_d": {
+"field": "topmostSubform[0].Page1[0].Table_PartI[0].Line4[0].f1_15[0]",
+"description": "Row: 3. Totals for all transactions reported on Form(s) 8949 with Box C or Box I checked. Column: (d) Proceeds (sales price). "
+},
+"3_e": {
+"field": "topmostSubform[0].Page1[0].Table_PartI[0].Line4[0].f1_16[0]",
+"description": "Row: 3. Totals for all transactions reported on Form(s) 8949 with Box C or Box I checked. Column: (e) Cost (or other basis)."
+},
+"3_g": {
+"field": "topmostSubform[0].Page1[0].Table_PartI[0].Line4[0].f1_17[0]",
+"description": "Row: 3. Totals for all transactions reported on Form(s) 8949 with Box C or Box I checked. Column: (g) Adjustments to gain or loss from Form(s) 8949, Part I, line 2, column (g)."
+},
+"3_h": {
+"field": "topmostSubform[0].Page1[0].Table_PartI[0].Line4[0].f1_18[0]",
+"description": "Row: 3. Totals for all transactions reported on Form(s) 8949 with Box C or Box I checked. Column: (h) Gain or (loss). Subtract column (e) from column (d) and combine the result with column (g). "
+},
+"8a_d": {
+"field": "topmostSubform[0].Page1[0].Table_PartII[0].Line1[0].f1_23[0]",
+"description": "Part I I. Long-Term Capital Gains and Losses\u2014Generally Assets Held More Than One Year (see instructions). See instructions for how to figure the amounts to enter on the lines below. This form may be easier to complete if you round off cents to whole dollars. Row: 8a. Totals for all long-term transactions reported on Form 1099-B or Form 1099-D A for which basis was reported to the I R S and for which you have no adjustments (see instructions). However, if you choose to report all these transactions on Form 8949, leave this line blank and go to line 8b. Column: (d) Proceeds (sales price). "
+},
+"8a_e": {
+"field": "topmostSubform[0].Page1[0].Table_PartII[0].Line1[0].f1_24[0]",
+"description": "Row: 8a. Totals for all long-term transactions reported on Form 1099-B or Form 1099-D A for which basis was reported to the I R S and for which you have no adjustments (see instructions). However, if you choose to report all these transactions on Form 8949, leave this line blank and go to line 8b. Column: (e) Cost (or other basis). "
+},
+"8a_g": {
+"field": "topmostSubform[0].Page1[0].Table_PartII[0].Line1[0].f1_25[0]",
+"description": "Row: 8a. Totals for all long-term transactions reported on Form 1099-B or Form 1099-D A for which basis was reported to the I R S and for which you have no adjustments (see instructions). However, if you choose to report all these transactions on Form 8949, leave this line blank and go to line 8b. Column: (g) Adjustments to gain or loss from Form(s) 8949, Part I I, line 2, column (g)."
+},
+"8a_h": {
+"field": "topmostSubform[0].Page1[0].Table_PartII[0].Line1[0].f1_26[0]",
+"description": "Row: 8a. Totals for all long-term transactions reported on Form 1099-B or Form 1099-D A for which basis was reported to the I R S and for which you have no adjustments (see instructions). However, if you choose to report all these transactions on Form 8949, leave this line blank and go to line 8b. Column: (h) Gain or (loss). Subtract column (e) from column (d) and combine the result with column (g)."
+},
+"8b_d": {
+"field": "topmostSubform[0].Page1[0].Table_PartII[0].Line2[0].f1_27[0]",
+"description": "Row: 8b. Totals for all transactions reported on Form(s) 8949 with Box D or Box J checked. Column: (d) Proceeds (sales price). "
+},
+"8b_e": {
+"field": "topmostSubform[0].Page1[0].Table_PartII[0].Line2[0].f1_28[0]",
+"description": "Row: 8b. Totals for all transactions reported on Form(s) 8949 with Box D or Box J checked. Column: (e) Cost (or other basis)."
+},
+"8b_g": {
+"field": "topmostSubform[0].Page1[0].Table_PartII[0].Line2[0].f1_29[0]",
+"description": "Row: 8b. Totals for all transactions reported on Form(s) 8949 with Box D or Box J checked. Column: (g) Adjustments to gain or loss from Form(s) 8949, Part I I, line 2, column (g)."
+},
+"8b_h": {
+"field": "topmostSubform[0].Page1[0].Table_PartII[0].Line2[0].f1_30[0]",
+"description": "Row: 8b. Totals for all transactions reported on Form(s) 8949 with Box D or Box J checked. Column: (h) Gain or (loss). Subtract column (e) from column (d) and combine the result with column (g). "
+},
+"9_d": {
+"field": "topmostSubform[0].Page1[0].Table_PartII[0].Line3[0].f1_31[0]",
+"description": "Row: 9. Totals for all transactions reported on Form(s) 8949 with Box E or Box K checked. Column: (d) Proceeds (sales price). "
+},
+"9_e": {
+"field": "topmostSubform[0].Page1[0].Table_PartII[0].Line3[0].f1_32[0]",
+"description": "Row: 9. Totals for all transactions reported on Form(s) 8949 with Box E or Box K checked. Column: (e) Cost (or other basis)."
+},
+"9_g": {
+"field": "topmostSubform[0].Page1[0].Table_PartII[0].Line3[0].f1_33[0]",
+"description": "Row: 9. Totals for all transactions reported on Form(s) 8949 with Box E or Box K checked. Column: (g) Adjustments to gain or loss from Form(s) 8949, Part I I, line 2, column (g)."
+},
+"9_h": {
+"field": "topmostSubform[0].Page1[0].Table_PartII[0].Line3[0].f1_34[0]",
+"description": "Row: 9. Totals for all transactions reported on Form(s) 8949 with Box E or Box K checked. Column: (h) Gain or (loss). Subtract column (e) from column (d) and combine the result with column (g). "
+},
+"10_d": {
+"field": "topmostSubform[0].Page1[0].Table_PartII[0].Line4[0].f1_35[0]",
+"description": "Row: 10. Totals for all transactions reported on Form(s) 8949 with Box F or Box L checked. Column: (d) Proceeds (sales price). "
+},
+"10_e": {
+"field": "topmostSubform[0].Page1[0].Table_PartII[0].Line4[0].f1_36[0]",
+"description": "Row: 10. Totals for all transactions reported on Form(s) 8949 with Box F or Box L checked. Column: (e) Cost (or other basis)."
+},
+"10_g": {
+"field": "topmostSubform[0].Page1[0].Table_PartII[0].Line4[0].f1_37[0]",
+"description": "Row: 10. Totals for all transactions reported on Form(s) 8949 with Box F or Box L checked. Column: (g) Adjustments to gain or loss from Form(s) 8949, Part I I, line 2, column (g)."
+},
+"10_h": {
+"field": "topmostSubform[0].Page1[0].Table_PartII[0].Line4[0].f1_38[0]",
+"description": "Row: 10. Totals for all transactions reported on Form(s) 8949 with Box F or Box L checked. Column: (h) Gain or (loss). Subtract column (e) from column (d) and combine the result with column (g). "
+},
+"7": {
+"field": "topmostSubform[0].Page1[0].f1_22[0]",
+"description": "7. Net short-term capital gain or (loss). Combine lines 1a through 6 in column (h). Enter here and on Form 1065, Schedule K, line 8 or 11; or Form 8865, Schedule K, line 8 or 11. "
+},
+"14": {
+"field": "topmostSubform[0].Page1[0].f1_42[0]",
+"description": "14. Capital gain distributions (see instructions). "
+},
+"15": {
+"field": "topmostSubform[0].Page1[0].f1_43[0]",
+"description": "15. Net long-term capital gain or (loss). Combine lines 8a through 14 in column (h). Enter here and on Form 1065, Schedule K, line 9a or 11; or Form 8865, Schedule K, line 9a or 11. "
+}
+}
+}
+}

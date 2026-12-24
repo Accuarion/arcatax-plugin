@@ -1,0 +1,8 @@
+description: single, gain above the 2025 deduction but under the 2026 one
+return:
+  profile: { filing_status: single, taxpayer_birth_year: 1990, dependents_confirmed: true }
+  w2s: []
+  states: { WA: { withholding: 0, answers: { wa_ltcg: 288000 } } }
+expect:
+  taxable: 0
+  total_tax: 0

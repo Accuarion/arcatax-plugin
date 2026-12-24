@@ -1,0 +1,23 @@
+description: married, two children
+return:
+  profile:
+    filing_status: mfj
+    taxpayer_birth_year: 1990
+    dependents_confirmed: true
+    spouse_birth_year: 1990
+    dependents:
+    - name: Kid0
+      birth_year: 2018
+    - name: Kid1
+      birth_year: 2020
+  w2s:
+  - box1_wages: 100000
+    box3_ss_wages: 100000
+    box5_medicare_wages: 100000
+  states:
+    KS:
+      withholding: 0
+      answers: {}
+expect:
+  taxable: 68800
+  total_tax: 3664

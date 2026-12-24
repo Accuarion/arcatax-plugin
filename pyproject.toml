@@ -1,0 +1,80 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "arcatax"
+version = "0.1.0"
+description = "Local-first US federal tax (Form 1040) calculator and IRS PDF filler that runs privately on your computer and talks to Claude over MCP."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+license-files = ["LICENSE"]
+authors = [{ name = "Accuarion" }]
+keywords = ["tax", "form-1040", "irs", "mcp", "model-context-protocol", "claude", "local-first", "privacy"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Financial and Insurance Industry",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business :: Financial",
+]
+dependencies = [
+    "mcp[cli]>=1.10,<2",
+    "pydantic>=2.7.0",
+    "pyyaml>=6.0",
+    "pypdf>=4.0.0",
+    "pdfplumber>=0.11",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0", "build>=1.2", "twine>=5.0", "reportlab>=4.0"]
+ocr = ["rapidocr-onnxruntime>=1.3"]
+
+[project.urls]
+Homepage = "https://github.com/Accuarion/arcatax-plugin"
+Documentation = "https://github.com/Accuarion/arcatax-plugin/blob/main/docs/INSTALL.md"
+Source = "https://github.com/Accuarion/arcatax-plugin"
+Issues = "https://github.com/Accuarion/arcatax-plugin/issues"
+
+[project.scripts]
+arcatax-mcp = "arcatax.personal.mcp_server:main"
+arcatax-business-mcp = "arcatax.business.mcp_server:main"
+arcatax-setup = "arcatax.installer:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/arcatax"]
+
+# Ship rules and the interview skill inside the wheel so `pip install arcatax` is self-contained.
+[tool.hatch.build.targets.wheel.force-include]
+"rules" = "arcatax/_bundled_rules"
+"skills" = "arcatax/_bundled_skills"
+"forms" = "arcatax/_bundled_forms"
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/rules", "/skills", "/forms", "/scripts", "/tests", "/docs","/templates/irs_blank/.gitkeep",
+           "/README.md", "/LICENSE", "/plugin", "/pyproject.toml"]
+
+# `uvx --from <folder>` builds this package from source and caches the wheel. Without these keys uv only
+# rebuilds when pyproject.toml changes, so edited code/rules would silently run stale.
+[tool.uv]
+cache-keys = [
+    { file = "pyproject.toml" },
+    { file = "src/**/*.py" },
+    { file = "rules/**/*" },
+    { file = "skills/**/*" },
+    { file = "forms/**/*" },
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

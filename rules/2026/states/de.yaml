@@ -1,0 +1,42 @@
+state: DE
+name: Delaware
+tax_year: 2026
+income_tax: true
+forms: ["PIT-RES"]
+sources:
+  rates: { title: "30 Del. C. 1102", url: "https://delcode.delaware.gov/title30/c011/sc01/index.html" }
+  ded: { title: "30 Del. C. 1106-1110", url: "https://delcode.delaware.gov/title30/c011/sc02/" }
+unverified:
+  - "Figures are current statute; 2026 return instructions are not published."
+inputs:
+  itemize: { type: bool, ask: "Will you itemize deductions on your Delaware return?", default: false }
+  retirement: { type: bool, ask: "Did you receive a pension, IRA distribution or other retirement income in 2026?" }
+  filers_60: { type: choice, choices: ["0", "1", "2"], ask: "How many filers on this return are 60 or older at the end of 2026?" }
+constants:
+  std_deduction: { source: ded, verified: true, value: { single: 3250, mfj: 6500, mfs: 3250, hoh: 3250, qss: 3250 } }
+  addl_ded: { source: ded, verified: true, value: 2500 }
+  credit: { source: ded, verified: true, value: 110 }
+brackets:
+  main:
+    source: rates
+    verified: true
+    single: [ { up_to: 2000, rate: 0 }, { up_to: 5000, rate: 0.022 }, { up_to: 10000, rate: 0.039 }, { up_to: 20000, rate: 0.048 }, { up_to: 25000, rate: 0.052 }, { up_to: 60000, rate: 0.0555 }, { up_to: null, rate: 0.066 } ]
+    mfj: single
+    mfs: single
+    hoh: single
+    qss: single
+unsupported:
+  - { when: "in_.itemize", message: "Delaware itemized deductions are not supported yet." }
+  - { when: "in_.retirement", message: "The Delaware pension exclusion is not supported yet." }
+  - { when: "fed.line_6b > 0", message: "Delaware treatment of Social Security is not supported yet." }
+lines:
+  - { id: agi, ref: "AGI", label: "Delaware AGI", value: "fed.line_11" }
+  - { id: ded, ref: "Ded", label: "Standard deduction", value: "c.std_deduction + c.addl_ded * (age65 + blind)" }
+  - { id: taxable, ref: "TI", label: "Taxable income", value: "pos(agi - ded)" }
+  - { id: tax, ref: "Tax", label: "Tax", value: "bracket_tax('main', taxable)" }
+  - { id: credits, ref: "PC", label: "Personal credits", value: "min(tax, c.credit * (people + dependents + (2 if in_.filers_60 == '2' else (1 if in_.filers_60 == '1' else 0))))" }
+  - { id: total, ref: "Total", label: "Tax after credits", value: "tax - credits" }
+summary: { taxable_income: taxable, total_tax: total, refundable_credits: null }
+warnings:
+  - { when: "status == 'mfj'", text: "Delaware lets spouses file separately on one return, which can lower tax. Not computed." }
+  - { when: "True", text: "Wilmington city tax and other Delaware credits are not computed." }

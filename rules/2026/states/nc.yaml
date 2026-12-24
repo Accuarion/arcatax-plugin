@@ -1,0 +1,33 @@
+state: NC
+name: North Carolina
+tax_year: 2026
+income_tax: true
+forms: ["D-400"]
+sources:
+  es: { title: "2026 NC estimated tax worksheet", url: "https://ncdor.gov/taxes-forms/individual-income-tax/estimated-income-tax/2026-individual-income-tax-estimator-worksheet" }
+  gs: { title: "G.S. 105-153.5", url: "https://www.ncleg.gov/enactedlegislation/statutes/pdf/bysection/chapter_105/gs_105-153.5.pdf" }
+constants:
+  std: { source: gs, verified: true, value: { single: 12750, mfj: 25500, mfs: 12750, hoh: 19125, qss: 25500 } }
+  child_step: { source: gs, verified: true, value: { single: 10000, mfj: 20000, mfs: 10000, hoh: 15000, qss: 20000 } }
+  child_first: { source: gs, verified: true, value: { single: 20000, mfj: 40000, mfs: 20000, hoh: 30000, qss: 40000 } }
+brackets:
+  main:
+    source: es
+    verified: true
+    single: [ { up_to: null, rate: 0.0399 } ]
+    mfj: single
+    mfs: single
+    hoh: single
+    qss: single
+unsupported:
+  - { when: "fed.line_6b > 0", message: "North Carolina Social Security deduction is not built." }
+lines:
+  - { id: agi, ref: "6", label: "Federal AGI", value: "fed.line_11" }
+  - { id: child_each, ref: "10", label: "Child deduction per child", value: "pos(3000 - 500 * pos(ceil((agi - c.child_first) / c.child_step)))" }
+  - { id: child, ref: "10b", label: "Child deduction", value: "child_each * dependents_under(17)" }
+  - { id: std, ref: "11", label: "Standard deduction", value: "c.std" }
+  - { id: taxable, ref: "14", label: "Taxable income", value: "pos(agi - child - std)" }
+  - { id: tax, ref: "15", label: "Tax", value: "bracket_tax('main', taxable)" }
+summary: { taxable_income: taxable, total_tax: tax, refundable_credits: null }
+warnings:
+  - { when: "True", text: "North Carolina itemized deductions, other adjustments and credits are not computed." }

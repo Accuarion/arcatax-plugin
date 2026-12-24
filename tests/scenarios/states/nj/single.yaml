@@ -1,0 +1,18 @@
+description: single, wages only
+return:
+  profile:
+    filing_status: single
+    taxpayer_birth_year: 1990
+    dependents_confirmed: true
+  w2s:
+  - box1_wages: 61000
+    box3_ss_wages: 61000
+    box5_medicare_wages: 61000
+  states:
+    NJ:
+      answers:
+        wage_difference: 0
+expect:
+  taxable: 60000
+  tax: 1823
+  total_tax: 1823

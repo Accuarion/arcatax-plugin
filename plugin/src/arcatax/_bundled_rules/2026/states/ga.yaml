@@ -1,0 +1,38 @@
+state: GA
+name: Georgia
+tax_year: 2026
+income_tax: true
+forms: ["500"]
+sources:
+  hb463: { title: "HB 463 (2026) as passed", url: "https://gov.georgia.gov/document/2026-signed-legislation/hb-463/download" }
+  dor: { title: "DOR Important Tax Updates", url: "https://dor.georgia.gov/taxes/important-tax-updates" }
+unverified: []
+inputs:
+  itemize: { type: bool, ask: "Will you itemize deductions on your Georgia return?", default: false }
+  retirement: { type: bool, ask: "Did you receive retirement income, or are you 62 or older or disabled?" }
+  tips_tp: { type: money, ask: "Your cash tips in 2026?", default: 0 }
+  tips_sp: { type: money, ask: "Spouse's cash tips in 2026?", default: 0 }
+  ot_tp: { type: money, ask: "Your overtime pay as a full-time hourly employee?", default: 0 }
+  ot_sp: { type: money, ask: "Spouse's overtime pay as a full-time hourly employee?", default: 0 }
+constants:
+  std_deduction: { source: hb463, verified: true, value: { single: 15000, mfj: 30000, mfs: 15000, hoh: 15000, qss: 15000 } }
+  dependent: { source: hb463, verified: true, value: 5000 }
+  rate: { source: hb463, verified: true, value: 0.0499 }
+  cap: { source: hb463, verified: true, value: 1750 }
+unsupported:
+  - { when: "in_.itemize", message: "Georgia itemized deductions are not supported yet." }
+  - { when: "in_.retirement", message: "The Georgia retirement income exclusion is not supported yet." }
+  - { when: "fed.line_6b > 0", message: "Georgia treatment of Social Security is not supported yet." }
+lines:
+  - { id: agi, ref: "8", label: "Federal AGI", value: "fed.line_11" }
+  - { id: excl, ref: "Excl", label: "Tips and overtime exclusions", value: "min(in_.tips_tp, c.cap) + min(in_.ot_tp, c.cap) + ((min(in_.tips_sp, c.cap) + min(in_.ot_sp, c.cap)) if status == 'mfj' else 0)" }
+  - { id: ga_agi, ref: "10", label: "Georgia adjusted gross income", value: "agi - excl" }
+  - { id: std, ref: "11", label: "Standard deduction", value: "c.std_deduction" }
+  - { id: after_std, ref: "13", label: "Georgia AGI less standard deduction", value: "ga_agi - std" }
+  - { id: dep_amount, ref: "14", label: "Dependent exemption", value: "c.dependent * dependents" }
+  - { id: ded, ref: "Ded", label: "Standard deduction and dependents", value: "c.std_deduction + c.dependent * dependents" }
+  - { id: taxable, ref: "TI", label: "Taxable income", value: "pos(agi - excl - ded)" }
+  - { id: total, ref: "Tax", label: "Tax", value: "taxable * c.rate" }
+summary: { taxable_income: taxable, total_tax: total, refundable_credits: null }
+warnings:
+  - { when: "True", text: "Georgia credits and other adjustments are not computed." }

@@ -1,0 +1,9 @@
+description: single, partial tax forgiveness
+return:
+  profile: { filing_status: single, taxpayer_birth_year: 1990, dependents_confirmed: true }
+  w2s: [ { box1_wages: 7000, box3_ss_wages: 7000, box5_medicare_wages: 7000 } ]
+  states: { PA: { withholding: 0, answers: { pa_compensation: 7000 } } }
+expect:
+  tax: 215
+  forgiveness: 172
+  total_tax: 43

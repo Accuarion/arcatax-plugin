@@ -1,0 +1,29 @@
+state: CO
+name: Colorado
+tax_year: 2026
+income_tax: true
+forms: ["DR 0104"]
+sources:
+  wh: { title: "2026 DR 1098 withholding worksheet", url: "https://tax.colorado.gov/sites/default/files/documents/DR_1098_Colorado_Withholding_Worksheet_for_Employees.pdf" }
+  guide: { title: "Individual Income Tax Guide, January 2026", url: "https://tax.colorado.gov/sites/default/files/documents/Individual_Income_Tax_Guide_January_2026.pdf" }
+unverified:
+  - "The 4.40% rate is from 2026 withholding guidance; the 2026 return instructions are not published."
+inputs:
+  state_tax_deducted: { type: money, ask: "State income tax included in your federal itemized deductions?", default: 0 }
+  overtime_deduction: { type: money, ask: "Federal qualified overtime deduction claimed (Schedule 1-A)?", default: 0 }
+  retirement: { type: bool, ask: "Did you receive a pension, annuity or IRA distribution in 2026?" }
+constants:
+  rate: { source: wh, verified: false, value: 0.044 }
+  ded_limit: { source: guide, verified: true, value: { single: 1000, mfj: 2000, mfs: 1000, hoh: 1000, qss: 1000 } }
+unsupported:
+  - { when: "fed.line_6b > 0 or in_.retirement", message: "The Colorado pension and Social Security subtraction is not supported yet." }
+  - { when: "fed.line_11 > (1000000 if status == 'mfj' else 500000)", message: "The Colorado QBI addback is not supported yet." }
+lines:
+  - { id: fti, ref: "1", label: "Federal taxable income", value: "fed.line_15" }
+  - { id: ded_add, ref: "Add", label: "Deduction addback", value: "pos(fed.line_12e - c.ded_limit) if fed.line_11 > 300000 else 0" }
+  - { id: other_add, ref: "Add", label: "State tax and overtime addbacks", value: "(0 if fed.line_11 > 300000 else in_.state_tax_deducted) + in_.overtime_deduction" }
+  - { id: taxable, ref: "Taxable", label: "Colorado taxable income", value: "pos(fti + ded_add + other_add)" }
+  - { id: total, ref: "Tax", label: "Colorado tax", value: "taxable * c.rate" }
+summary: { taxable_income: taxable, total_tax: total, refundable_credits: null }
+warnings:
+  - { when: "True", text: "Other Colorado subtractions and credits are not computed." }

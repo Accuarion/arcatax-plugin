@@ -1,0 +1,30 @@
+state: ID
+name: Idaho
+tax_year: 2026
+income_tax: true
+forms: ["40"]
+sources:
+  code: { title: "Idaho Code 63-3024", url: "https://legislature.idaho.gov/statutesrules/idstat/title63/t63ch30/sect63-3024/" }
+  inst: { title: "2025 individual income tax instructions", url: "https://tax.idaho.gov/wp-content/uploads/forms/EIN00046/EIN00046_03-02-2026.pdf" }
+  food: { title: "Idaho Code 63-3024A", url: "https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH30/SECT63-3024A/" }
+unverified:
+  - "The 2026 indexed zero-tax threshold is not published; the 2025 amounts are used."
+  - "Idaho conformity to the 2026 federal deductions is assumed from 2025 guidance."
+inputs:
+  itemize: { type: bool, ask: "Will you itemize deductions on your Idaho return?", default: false }
+  retirement: { type: bool, ask: "Did you receive a pension or retirement distribution in 2026?" }
+constants:
+  threshold: { source: inst, verified: false, value: { single: 4811, mfj: 9622, mfs: 4811, hoh: 9622, qss: 9622 } }
+  rate: { source: code, verified: true, value: 0.053 }
+  food_credit: { source: food, verified: true, value: 155 }
+unsupported:
+  - { when: "in_.itemize", message: "Idaho itemized deductions are not supported yet." }
+  - { when: "in_.retirement", message: "Idaho treatment of retirement income is not supported yet." }
+  - { when: "fed.line_6b > 0", message: "Idaho treatment of Social Security is not supported yet." }
+lines:
+  - { id: taxable, ref: "TI", label: "Idaho taxable income", value: "fed.line_15" }
+  - { id: total, ref: "Tax", label: "Tax", value: "pos(taxable - c.threshold) * c.rate" }
+  - { id: food, ref: "Food", label: "Food tax credit", value: "c.food_credit * (people + dependents)" }
+summary: { taxable_income: taxable, total_tax: total, refundable_credits: food }
+warnings:
+  - { when: "True", text: "The food tax credit assumes full-year Idaho residency for everyone. The Idaho child tax credit, permanent building fund tax and other adjustments are not computed." }

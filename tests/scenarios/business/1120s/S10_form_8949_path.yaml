@@ -1,0 +1,35 @@
+# Frozen from S10_form_8949_path.worksheet.md (APPROVED 2026-11-13).
+profile: {nickname: "sales co", total_assets_end_of_year: 200000}
+shareholders:
+  - {nickname: me, is_officer: true, works_in_business: true, distributions_received: 10000,
+     ownership_periods: [{start: 2026-01-01, end: 2026-12-31, shares: 100}]}
+inputs:
+  sells_products_or_holds_inventory: false
+  aaa_beginning: 0
+  gross_receipts: 50000
+  officer_compensation: 30000
+  rents: 6000
+  capital_sales:
+    - {description: 100 sh. stock P, date_acquired: 2026-02-01, date_sold: 2026-09-01, proceeds: 10000, cost: 7000,
+       form_1099b: true, basis_reported_to_irs: false, used_in_business: false}
+    - {description: 200 sh. stock Q, date_acquired: 2023-05-10, date_sold: 2026-06-15, proceeds: 20000, cost: 26000,
+       form_1099b: true, basis_reported_to_irs: true, adjustment_code: W, adjustment_amount: 2000,
+       used_in_business: false}
+    - {description: investment land, date_acquired: 2019-03-01, date_sold: 2026-10-01, proceeds: 50000,
+       cost: 30000, form_1099b: false, used_in_business: false}
+expected:
+  form_8949:
+    B: {d: 10000, e: 7000, g: 0, h: 3000}
+    D: {d: 20000, e: 26000, g: 2000, h: -4000, code: W}
+    F: {d: 50000, e: 30000, g: 0, h: 20000}
+  schedule_d_lines: {"2": 3000, "8b": -4000, "10": 20000, "1a": 0, "8a": 0}
+  schedule_d: {"7": 3000, "15": 16000}
+  schedule_m2_a: {"1": 0, "2": 14000, "3": 19000, "4": 0, "5": 0, "6": 33000, "7": 10000, "8": 23000}
+  page1: {"1a": 50000, "6": 50000, "7": 30000, "11": 6000, "21": 36000, "22": 14000}
+  q11_total_receipts: 69000
+  q11_answer_yes: true
+  form_1125e_required: false
+  schedule_k: {"1": 14000, "7": 3000, "8a": 16000, "16d": 10000, "17a": 0, "18": 33000}
+  k17d: {qbi: 14000, w2_wages: 30000, ubia: 0}
+  k1:
+    me: {"1": 14000, "7": 3000, "8a": 16000, "16D": 10000, qbi: 14000, w2_wages: 30000, item_g: "100.0000"}

@@ -1,0 +1,7 @@
+state: NV
+name: Nevada
+tax_year: 2026
+income_tax: false
+sources:
+  official: { title: "Nevada Department of Taxation, Income Tax in Nevada", url: "https://tax.nv.gov/about-nevada-department-of-taxation/income-tax-in-nevada/" }
+note: "Nevada has no income tax on individuals, so there is no resident return to file."

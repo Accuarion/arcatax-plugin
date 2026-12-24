@@ -1,0 +1,7 @@
+# Taxable 100,000 - 5,900 = 94,100. Tax 3,310.88 + 9.3% x (94,100 - 75,197) = 5,069. Less exemption 158 = 4,911.
+description: single, wages only
+return:
+  profile: { filing_status: single, taxpayer_birth_year: 1990, dependents_confirmed: true }
+  w2s: [ { box1_wages: 100000, box3_ss_wages: 100000, box5_medicare_wages: 100000 } ]
+  states: { CA: { withholding: 5000, answers: { full_year_health_coverage: true } } }
+expect: { ca_agi: 100000, taxable: 94100, tax: 5069, exemptions: 158, total_tax: 4911, refund: 89 }

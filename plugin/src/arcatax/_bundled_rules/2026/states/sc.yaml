@@ -1,0 +1,46 @@
+state: SC
+name: South Carolina
+tax_year: 2026
+income_tax: true
+forms: ["SC1040"]
+sources:
+  il26_20: { title: "SC Information Letter 26-20 (Act 110)", url: "https://dor.sc.gov/sites/dor/files/policies/IL26-20.pdf" }
+  iit: { title: "SCDOR Individual Income Tax page", url: "https://dor.sc.gov/iit" }
+  retirees: { title: "SCDOR tax tips for retirees", url: "https://dor.sc.gov/tax-tips/retirees-lower-your-individual-income-tax-bill-these-five-tips" }
+unverified:
+  - "The age 65 deduction and Social Security exemption come from SCDOR guidance not dated for 2026."
+  - "For joint filers the age 65 deduction is not limited to each spouse's own income."
+inputs:
+  sc_subtractions: { type: money, ask: "Other South Carolina subtractions (US obligation interest, retirement deduction)?", default: 0 }
+  fed_eitc: { type: money, ask: "Federal earned income credit claimed for 2026?", default: 0 }
+  itemized_federal: { type: bool, ask: "Did you itemize deductions on your federal return?", default: false }
+constants:
+  sciad: { source: il26_20, verified: true, value: { single: 15000, mfj: 30000, mfs: 15000, hoh: 22500, qss: 30000 } }
+  sciad_lo: { source: il26_20, verified: true, value: { single: 40000, mfj: 80000, mfs: 40000, hoh: 60000, qss: 80000 } }
+  sciad_hi: { source: il26_20, verified: true, value: { single: 95000, mfj: 190000, mfs: 95000, hoh: 142500, qss: 190000 } }
+  dependent_exemption: { source: iit, verified: true, value: 5040 }
+  age65_deduction: { source: retirees, verified: false, value: 15000 }
+brackets:
+  main:
+    source: il26_20
+    verified: true
+    single: [ { up_to: 30000, rate: 0.0199 }, { up_to: null, rate: 0.0521 } ]
+    mfj: single
+    mfs: single
+    hoh: single
+    qss: single
+unsupported:
+  - { when: "in_.itemized_federal", message: "South Carolina treatment of itemized deductions under Act 110 is not sourced yet." }
+lines:
+  - { id: agi, ref: "1", label: "Federal AGI", value: "fed.line_11" }
+  - { id: reduction, ref: "W", label: "Deduction phase-out", value: "min(c.sciad, floor(c.sciad * pos(agi - c.sciad_lo) / (c.sciad_hi - c.sciad_lo) / 10) * 10)" }
+  - { id: sciad, ref: "W", label: "SC Income Adjusted Deduction", value: "c.sciad - reduction" }
+  - { id: subs, ref: "S", label: "Subtractions", value: "fed.line_6b + in_.sc_subtractions + c.dependent_exemption * dependents + c.age65_deduction * age65" }
+  - { id: taxable, ref: "5", label: "SC taxable income", value: "pos(agi - subs - sciad)" }
+  - { id: tax, ref: "6", label: "Tax", value: "bracket_tax('main', taxable)" }
+  - { id: eitc, ref: "C", label: "Earned income credit", value: "min(tax, 200, 1.25 * in_.fed_eitc)" }
+  - { id: total, ref: "T", label: "Total tax", value: "tax - eitc" }
+summary: { taxable_income: taxable, total_tax: total, refundable_credits: null }
+warnings:
+  - { when: "fed.line_7 > 0", text: "South Carolina's capital gain deduction is not figured; tax may be overstated." }
+  - { when: "True", text: "Two wage earner and child care credits are not figured." }

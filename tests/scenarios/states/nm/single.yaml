@@ -1,0 +1,17 @@
+description: single, wages only
+return:
+  profile:
+    filing_status: single
+    taxpayer_birth_year: 1990
+    dependents_confirmed: true
+  w2s:
+  - box1_wages: 56100
+    box3_ss_wages: 56100
+    box5_medicare_wages: 56100
+  states:
+    NM:
+      answers: {}
+expect:
+  taxable: 40000
+  tax: 1471
+  total_tax: 1471

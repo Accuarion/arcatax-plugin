@@ -1,0 +1,91 @@
+state: KY
+name: Kentucky
+tax_year: 2026
+income_tax: true
+forms:
+- '740'
+sources:
+  hb1:
+    title: 2025 HB 1 (KRS 141.020)
+    url: https://apps.legislature.ky.gov/law/acts/25RS/documents/0001.pdf
+  sd26:
+    title: DOR announces 2026 standard deduction
+    url: https://revenue.ky.gov/News/Pages/Kentucky-DOR-Announces-2026-Standard-Deduction.aspx
+  schm:
+    title: 2025 Schedule M
+    url: https://revenue.ky.gov/Forms/Schedule%20M%20(2025).pdf
+unverified:
+- The pension exclusion is the 2025 amount.
+inputs:
+  retirement_you:
+    type: money
+    ask: Your taxable retirement benefits (not Social Security)?
+    default: 0
+  retirement_spouse:
+    type: money
+    ask: Spouse's taxable retirement benefits (not Social Security)?
+    default: 0
+  us_bond_interest:
+    type: money
+    ask: Interest from U.S. government bonds?
+    default: 0
+constants:
+  rate:
+    source: hb1
+    verified: true
+    value: 0.035
+  std:
+    source: sd26
+    verified: true
+    value: 3360
+  pension_max:
+    source: schm
+    verified: false
+    value: 31110
+  aged_blind_credit:
+    source: hb1
+    verified: false
+    value: 40
+unsupported: []
+lines:
+- id: agi
+  ref: '5'
+  label: Federal AGI
+  value: fed.line_11
+- id: subtractions
+  ref: Sch M
+  label: Social Security, pension and U.S. interest subtractions
+  value: fed.line_6b + min(in_.retirement_you, c.pension_max) + min(in_.retirement_spouse, c.pension_max) + in_.us_bond_interest
+- id: ky_agi
+  ref: '9'
+  label: Kentucky AGI
+  value: pos(agi - subtractions)
+- id: deduction
+  ref: '10'
+  label: Standard deduction
+  value: c.std
+- id: taxable
+  ref: '11'
+  label: Taxable income
+  value: pos(ky_agi - deduction)
+- id: tax
+  ref: '12'
+  label: Tax
+  value: taxable * c.rate
+- id: credits
+  ref: '17'
+  label: Age 65 / blind credits
+  value: min(tax, c.aged_blind_credit * (age65 + blind))
+- id: total
+  ref: '26'
+  label: Total tax
+  value: tax - credits
+summary:
+  taxable_income: taxable
+  total_tax: total
+  refundable_credits: null
+warnings:
+- when: 'True'
+  text: Family size tax credit, itemized deductions and local occupational taxes are not included.
+- when: status == 'mfj'
+  text: Filing separately on a combined return (status 2) may lower Kentucky tax; it is not computed.

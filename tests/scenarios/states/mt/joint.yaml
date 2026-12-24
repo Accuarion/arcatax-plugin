@@ -1,0 +1,18 @@
+description: joint, wages only
+return:
+  profile:
+    filing_status: mfj
+    taxpayer_birth_year: 1990
+    dependents_confirmed: true
+    spouse_birth_year: 1990
+  w2s:
+  - box1_wages: 122200
+    box3_ss_wages: 122200
+    box5_medicare_wages: 122200
+  states:
+    MT:
+      answers: {}
+expect:
+  taxable: 90000
+  tax: 4230
+  total_tax: 4230

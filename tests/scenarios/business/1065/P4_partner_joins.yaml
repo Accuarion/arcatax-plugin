@@ -1,0 +1,40 @@
+# Frozen from WORKSHEETS.md, P4 (APPROVED 2026-12-19). Synthetic data.
+profile: {nickname: p four co, entity_type: partnership, accounting_method: cash, total_assets_end_of_year: 182000}
+partners:
+  - {nickname: partner A, partner_class: general_partner_or_llc_member_manager, is_individual_us_person: true, works_in_business: true,
+     materially_participates: true, cash_distributions: 40000, beginning_capital: 30000,
+     periods: [{start: 2026-01-01, end: 2026-07-01, profit_and_loss_share: "50", capital_share: "50"},
+               {start: 2026-07-02, end: 2026-12-31, profit_and_loss_share: "40", capital_share: "40"}]}
+  - {nickname: partner B, partner_class: general_partner_or_llc_member_manager, is_individual_us_person: true, works_in_business: true,
+     materially_participates: true, cash_distributions: 40000, beginning_capital: 30000,
+     periods: [{start: 2026-01-01, end: 2026-07-01, profit_and_loss_share: "50", capital_share: "50"},
+               {start: 2026-07-02, end: 2026-12-31, profit_and_loss_share: "40", capital_share: "40"}]}
+  - {nickname: partner C, partner_class: general_partner_or_llc_member_manager, is_individual_us_person: true, works_in_business: true,
+     materially_participates: true, cash_contributed: 60000, cash_distributions: 5000,
+     periods: [{start: 2026-07-02, end: 2026-12-31, profit_and_loss_share: "20", capital_share: "20"}]}
+inputs:
+  {has_special_allocations: false, property_contributed_or_distributed: false, has_section_754_or_basis_adjustment: false, owns_partnership_interest: false, has_other_unsupported_items: false, paid_partner_benefits: false,
+   sells_products_or_holds_inventory: false, partnership_kind: llc, k1s_on_time: true,
+   partners_agreed_to_proration: true, gross_receipts: 300000, salaries_and_wages: 100000, rent: 37000,
+   taxes_and_licenses: 9000, other_deductions: [{description: supplies, amount: 8000}], interest_income: 1000,
+   schedule_l_beginning: {lines: {"1": 60000, "21": 60000}}, schedule_l_end: {lines: {"1": 182000, "21": 182000}},
+   books: {net_income_per_books: 147000}}
+expected:
+  page1: {"22": 154000, "23": 146000}
+  schedule_k: {"1": 146000, "5": 1000, 14a: 146000, 19a: 85000, 20a: 1000}
+  k199a: {qbi: 146000}
+  q4_receipts: 301000
+  q4: false
+  b1: []
+  number_of_k1s: 3
+  analysis: 147000
+  schedule_l: {beginning: 60000, end: 182000}
+  schedule_m1: {"1": 147000, "5": 147000, "9": 147000}
+  schedule_m2: {"1": 60000, 2a: 60000, "3": 147000, "5": 267000, 6a: 85000, "8": 85000, "9": 182000}
+  k1:
+    partner A: {"1": 65680, "5": 450, 14A: 65680, 19A: 40000, 20A: 450, qbi: 65680, item_j: ["50.0000", "40.0000", exchange],
+                item_l: [30000, 0, 66130, 40000, 56130]}
+    partner B: {"1": 65680, "5": 450, 14A: 65680, 19A: 40000, 20A: 450, qbi: 65680, item_j: ["50.0000", "40.0000", exchange],
+                item_l: [30000, 0, 66130, 40000, 56130]}
+    partner C: {"1": 14640, "5": 100, 14A: 14640, 19A: 5000, 20A: 100, qbi: 14640, item_j: ["20.0000", "20.0000", null],
+                item_l: [0, 60000, 14740, 5000, 69740]}

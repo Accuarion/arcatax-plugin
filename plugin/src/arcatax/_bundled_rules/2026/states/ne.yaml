@@ -1,0 +1,34 @@
+state: NE
+name: Nebraska
+tax_year: 2026
+income_tax: true
+forms: ["1040N"]
+sources:
+  sch: { title: "DRAFT 2026 NE tax calculation schedule", url: "https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/drafts/2026_tax_calculation_schedule.pdf" }
+  f: { title: "DRAFT 2026 Form 1040N", url: "https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/drafts/f_1040n.pdf" }
+unverified:
+  - "All Nebraska figures are from draft 2026 forms dated 8/17/2026."
+constants:
+  std: { source: f, verified: false, value: { single: 8850, mfj: 17700, mfs: 8850, hoh: 12950, qss: 17700 } }
+  exemption_credit: { source: f, verified: false, value: 176 }
+brackets:
+  main:
+    source: sch
+    verified: false
+    single: [ { up_to: 4130, rate: 0.0246 }, { up_to: 24760, rate: 0.0351 }, { up_to: null, rate: 0.0455 } ]
+    mfj: [ { up_to: 8250, rate: 0.0246 }, { up_to: 49530, rate: 0.0351 }, { up_to: null, rate: 0.0455 } ]
+    mfs: single
+    hoh: [ { up_to: 7700, rate: 0.0246 }, { up_to: 39620, rate: 0.0351 }, { up_to: null, rate: 0.0455 } ]
+    qss: mfj
+unsupported:
+  - { when: "age65 + blind > 0", message: "Nebraska age and blindness amounts have not been sourced." }
+  - { when: "fed.line_6b > 0", message: "Nebraska Social Security treatment has not been sourced." }
+lines:
+  - { id: agi, ref: "1", label: "Federal AGI", value: "fed.line_11" }
+  - { id: taxable, ref: "2", label: "Taxable income", value: "pos(agi - c.std)" }
+  - { id: tax, ref: "3", label: "Tax before credits", value: "bracket_tax('main', taxable)" }
+  - { id: credit, ref: "4", label: "Personal exemption credit", value: "min(tax, c.exemption_credit * (people + dependents))" }
+  - { id: total, ref: "5", label: "Total tax", value: "tax - credit" }
+summary: { taxable_income: taxable, total_tax: total, refundable_credits: null }
+warnings:
+  - { when: "True", text: "Itemized deductions, high-income limits and other credits are not computed." }

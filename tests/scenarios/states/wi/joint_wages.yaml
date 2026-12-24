@@ -1,0 +1,9 @@
+description: joint, deduction phasing out
+return:
+  profile: { filing_status: mfj, taxpayer_birth_year: 1990, dependents_confirmed: true, spouse_birth_year: 1990 }
+  w2s: [ { box1_wages: 80000, box3_ss_wages: 80000, box5_medicare_wages: 80000 } ]
+  states: { WI: { withholding: 0, answers: {  } } }
+expect:
+  std: 15761
+  taxable: 62839
+  total_tax: 2584

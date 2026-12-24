@@ -1,0 +1,103 @@
+state: IA
+name: Iowa
+tax_year: 2026
+income_tax: true
+forms:
+- IA 1040
+sources:
+  r26:
+    title: IDR announces 2026 individual income tax rate
+    url: https://revenue.iowa.gov/press-release/2025-10-21/idr-announces-2026-individual-income-tax-and-interest-rates
+  es26:
+    title: 2026 IA 1040ES instructions
+    url: https://revenue.iowa.gov/media/2725/download?inline=
+  ex25:
+    title: '2025 IA 1040 instructions: exemption credits'
+    url: https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/1040-expanded-instructions/exemption-credits
+  eic25:
+    title: '2025 IA 1040 instructions: earned income credit'
+    url: https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/1040-expanded-instructions/iowa-earned-income-tax-credit
+  f25:
+    title: 2025 IA 1040 and Schedule 1
+    url: https://revenue.iowa.gov/media/4400/download?inline=
+unverified:
+- Exemption credits, earned income credit rate and subtractions are from 2025 forms.
+inputs:
+  retirement_income:
+    type: money
+    ask: Retirement income you are entitled to subtract on IA 1040 Schedule 1?
+    default: 0
+  school_surtax_pct:
+    type: money
+    ask: School district plus EMS surtax percentage for your district (percent of tax; 0 if none)?
+  federal_eitc:
+    type: money
+    ask: Federal earned income credit on your Form 1040?
+    default: 0
+constants:
+  rate:
+    source: r26
+    verified: true
+    value: 0.038
+  personal_credit:
+    source: ex25
+    verified: false
+    value: 40
+  aged_blind_credit:
+    source: ex25
+    verified: false
+    value: 20
+  dependent_credit:
+    source: ex25
+    verified: false
+    value: 40
+  eitc_pct:
+    source: eic25
+    verified: false
+    value: 0.15
+unsupported: []
+lines:
+- id: fed_taxable
+  ref: '1'
+  label: Federal taxable income
+  value: fed.line_15
+- id: subtractions
+  ref: '2'
+  label: Social Security and retirement subtractions
+  value: fed.line_6b + in_.retirement_income
+- id: taxable
+  ref: '3'
+  label: Iowa taxable income
+  value: pos(fed_taxable - subtractions)
+- id: tax
+  ref: '4'
+  label: Iowa tax
+  value: taxable * c.rate
+- id: credits
+  ref: '7'
+  label: Exemption credits
+  value: min(tax, c.personal_credit * (2 if status == "mfj" or status == "hoh" else 1) + c.aged_blind_credit * (age65
+    + blind) + c.dependent_credit * dependents)
+- id: after_credits
+  ref: '8'
+  label: Tax after credits
+  value: tax - credits
+- id: surtax
+  ref: '19'
+  label: School district / EMS surtax
+  value: after_credits * in_.school_surtax_pct / 100
+- id: total
+  ref: '20'
+  label: Total tax
+  value: after_credits + surtax
+- id: eitc
+  ref: '25'
+  label: Iowa earned income credit
+  value: in_.federal_eitc * c.eitc_pct
+summary:
+  taxable_income: taxable
+  total_tax: total
+  refundable_credits: eitc
+warnings:
+- when: 'True'
+  text: Low-income exemption, alternate tax, other Iowa modifications and other credits are not included.

@@ -1,0 +1,254 @@
+# ArcaTax intake checklist, tax year 2026.
+#
+# Decides WHAT TO SUGGEST, never what to compute: nothing here changes a number on the return.
+# The checklist is optional and unordered. Every tool works without it, in any order.
+#
+# Rules for this file (enforced by tests/test_checklist.py):
+#   * No dollar figures, percentages or thresholds.
+#   * Every `fact:` must be one that arcatax.personal.checklist.facts() produces (a closed vocabulary).
+#   * Every `last_year` question id must match a field of PriorYearAnswers in schema.py, and the reverse.
+#   * Every tool named in `tools` must be a tool on the personal ArcaTax server.
+#   * Conditions are tri-state: a fact that is not known yet (None) gives "unknown", never "no".
+#     all: no if any part is no, else unknown if any part is unknown, else yes. any: the mirror.
+#     Only "no" hides an item; "unknown" lists it as "maybe".
+tax_year: 2026
+
+# Quick screen about last year (asked only if the user wants; any order; any subset).
+# Answers are kept on this computer and only change which checklist items appear.
+last_year:
+  - id: w2_job
+    question: "In 2025, did you (or your spouse) have a job that gave you a W-2?"
+  - id: interest
+    question: "In 2025, did you receive interest from a bank, credit union or bonds (a 1099-INT)?"
+  - id: dividends
+    question: "In 2025, did you receive dividends from stocks or funds (a 1099-DIV)?"
+  - id: sold_investments
+    question: "In 2025, did you sell stocks, funds, crypto or other investments (a 1099-B)?"
+  - id: capital_loss_carryover
+    question: "Did your 2025 return end with a capital loss carryover (investment losses larger than you could deduct that year)?"
+  - id: self_employment
+    question: "In 2025, did you have self-employment or side-business income (Schedule C, a 1099-NEC or a 1099-K)?"
+  - id: rental
+    question: "In 2025, did you own a rental property (Schedule E)?"
+  - id: s_corp_k1
+    question: "In 2025, did you own part of an S corporation (a Schedule K-1 from Form 1120-S)?"
+  - id: partnership_k1
+    question: "In 2025, were you a partner in a partnership or a member of a multi-member LLC (a Schedule K-1 from Form 1065)?"
+  - id: retirement_distributions
+    question: "In 2025, did you take money out of an IRA, 401(k), pension or annuity (a 1099-R)?"
+  - id: social_security
+    question: "In 2025, did you receive Social Security benefits (an SSA-1099)?"
+  - id: itemized
+    question: "On your 2025 return, did you itemize deductions (Schedule A) instead of taking the standard deduction?"
+  - id: estimated_or_applied
+    question: "Did you make estimated tax payments for 2026, or apply part of your 2025 refund to 2026?"
+  - id: hsa
+    question: "In 2025, did you have a Health Savings Account (HSA)?"
+  - id: marketplace_insurance
+    question: "In 2025, did you have health insurance through the Marketplace (HealthCare.gov or a state exchange, Form 1095-A)?"
+  - id: other_carryforwards
+    question: "Did your 2025 return carry anything else forward, such as suspended passive or rental losses, losses limited by S corporation basis, a QBI loss, or unused charitable contributions?"
+
+items:
+  - id: profile
+    title: "Filing profile"
+    why: "Filing status, birth years and dependents decide the standard deduction and credits."
+    applies: always
+    done: {fact: profile.complete, eq: true}
+    gather: ["Filing status", "Birth years", "Dependents: nickname, birth year, whether each has an SSN valid for work"]
+    tools: [update_filing_profile]
+
+  - id: prior_year
+    title: "Last year's return (optional)"
+    why: "A few questions about 2025 let ArcaTax skip topics that do not apply to you. Skip this if you prefer."
+    applies: always
+    done: {fact: last_year.unanswered, eq: 0}
+    gather: ["Your 2025 return or IRS tax return transcript as a PDF in your tax documents folder, or just answer the quick questions"]
+    tools: [scan_intake_folder, read_prior_year_return, confirm_prior_year, update_checklist]
+
+  - id: w2
+    title: "W-2s from jobs"
+    why: "Wages and withholding."
+    applies:
+      any:
+        - {fact: last_year.w2_job, eq: true}
+        - {fact: count.w2, gte: 1}
+    done: {fact: count.w2, gte: 1}
+    gather: ["Each W-2 (yours and your spouse's)"]
+    tools: [scan_intake_folder, extract_document, upsert_w2]
+
+  - id: interest
+    title: "Interest (1099-INT)"
+    why: "Interest income, and any tax withheld."
+    applies:
+      any:
+        - {fact: last_year.interest, eq: true}
+        - {fact: count.1099_int, gte: 1}
+    done: {fact: count.1099_int, gte: 1}
+    gather: ["Each 1099-INT from banks, credit unions and brokers"]
+    tools: [scan_intake_folder, extract_document, upsert_1099]
+
+  - id: dividends
+    title: "Dividends (1099-DIV)"
+    why: "Ordinary and qualified dividends and capital gain distributions."
+    applies:
+      any:
+        - {fact: last_year.dividends, eq: true}
+        - {fact: count.1099_div, gte: 1}
+    done: {fact: count.1099_div, gte: 1}
+    gather: ["Each 1099-DIV, or the dividend section of a brokerage statement"]
+    tools: [scan_intake_folder, extract_document, upsert_1099]
+
+  - id: investment_sales
+    title: "Investment sales (1099-B)"
+    why: "Sales of stocks, funds and other investments go on Schedule D."
+    applies:
+      any:
+        - {fact: last_year.sold_investments, eq: true}
+        - {fact: count.1099_b, gte: 1}
+    done: {fact: count.1099_b, gte: 1}
+    gather: ["Each 1099-B or brokerage composite statement (typed in for now)"]
+    tools: [upsert_1099]
+
+  - id: capital_loss_carryover
+    title: "Capital loss carryover from 2025"
+    why: "Unused capital losses from 2025 reduce 2026 gains and up to the yearly limit of other income."
+    applies:
+      any:
+        - {fact: last_year.capital_loss_carryover, eq: true}
+    done: {fact: amount.capital_loss_carryover, gt: 0}
+    gather: ["Short-term and long-term carryover amounts from your 2025 Capital Loss Carryover Worksheet"]
+    tools: [update_other_inputs]
+
+  - id: self_employment
+    title: "Self-employment or side business (Schedule C)"
+    why: "Business income and expenses, and self-employment tax."
+    applies:
+      any:
+        - {fact: last_year.self_employment, eq: true}
+        - {fact: count.1099_nec, gte: 1}
+        - {fact: count.schedule_c, gte: 1}
+    done: {fact: count.schedule_c, gte: 1}
+    gather: ["1099-NEC and 1099-K forms", "Income and expense totals", "Business miles, January to June and July to December"]
+    tools: [upsert_1099, upsert_schedule_c]
+
+  - id: rental
+    title: "Rental property (Schedule E)"
+    why: "Rents, expenses and depreciation for each property."
+    applies:
+      any:
+        - {fact: last_year.rental, eq: true}
+        - {fact: count.schedule_e, gte: 1}
+    done: {fact: count.schedule_e, gte: 1}
+    gather: ["Rent received and expenses for each property", "Depreciation from your 2025 return"]
+    tools: [upsert_schedule_e]
+
+  - id: s_corp_k1
+    title: "S corporation K-1 (Form 1120-S)"
+    why: "Your share of the corporation's income, and your stock basis."
+    applies:
+      any:
+        - {fact: last_year.s_corp_k1, eq: true}
+        - {fact: count.k1_1120s, gte: 1}
+    done: {fact: count.k1_1120s, gte: 1}
+    gather: ["Each Schedule K-1 (Form 1120-S)", "Your stock basis at the start of 2026, if you track it"]
+    tools: [upsert_k1_1120s]
+
+  - id: partnership_k1
+    title: "Partnership K-1 (Form 1065)"
+    why: "Your share of the partnership's income, self-employment earnings and your basis."
+    applies:
+      any:
+        - {fact: last_year.partnership_k1, eq: true}
+        - {fact: count.k1_1065, gte: 1}
+    done: {fact: count.k1_1065, gte: 1}
+    gather: ["Each Schedule K-1 (Form 1065)", "Your basis in the partnership at the start of 2026, if you track it"]
+    tools: [upsert_k1_1065]
+
+  - id: retirement_distributions
+    title: "Retirement distributions (1099-R)"
+    why: "IRA, 401(k), pension and annuity withdrawals, rollovers and any early-distribution tax."
+    applies:
+      any:
+        - {fact: last_year.retirement_distributions, eq: true}
+        - {fact: count.1099_r, gte: 1}
+    done:
+      any:
+        - {fact: count.1099_r, gte: 1}
+        - {fact: amount.ira_pension_taxable, gt: 0}
+    gather: ["Each 1099-R", "Any amount you rolled over within 60 days"]
+    tools: [upsert_1099]
+
+  - id: social_security
+    title: "Social Security benefits (SSA-1099)"
+    why: "Part of your benefits may be taxable."
+    applies:
+      any:
+        - {fact: last_year.social_security, eq: true}
+        - {fact: count.ssa_1099, gte: 1}
+    done:
+      any:
+        - {fact: count.ssa_1099, gte: 1}
+        - {fact: amount.social_security_taxable, gt: 0}
+    gather: ["Your SSA-1099"]
+    tools: [upsert_1099]
+
+  - id: itemized
+    title: "Itemized deductions (Schedule A)"
+    why: "Mortgage interest, state and local taxes, charity and medical costs, if they beat the standard deduction."
+    applies:
+      any:
+        - {fact: last_year.itemized, eq: true}
+        - {fact: itemized.present, eq: true}
+    done: {fact: itemized.present, eq: true}
+    gather: ["Form 1098 mortgage interest", "State and local tax payments", "Charitable receipts", "Medical costs"]
+    tools: [update_other_inputs]
+
+  - id: estimated_payments
+    title: "Estimated payments and refund applied to 2026"
+    why: "Payments you already made count toward your 2026 tax."
+    applies:
+      any:
+        - {fact: last_year.estimated_or_applied, eq: true}
+        - {fact: amount.estimated_or_applied, gt: 0}
+    done: {fact: amount.estimated_or_applied, gt: 0}
+    gather: ["Dates and amounts of 2026 estimated payments", "Any 2025 refund you applied to 2026"]
+    tools: [update_other_inputs]
+
+  - id: hsa
+    title: "Health Savings Account (HSA)"
+    why: "Contributions you made yourself may be deductible."
+    applies:
+      any:
+        - {fact: last_year.hsa, eq: true}
+        - {fact: amount.hsa_deduction, gt: 0}
+        - {fact: count.hsa, gte: 1}
+    done:
+      any:
+        - {fact: count.hsa, gte: 1}
+        - {fact: amount.hsa_deduction, gt: 0}
+    gather: ["Form 5498-SA and 1099-SA", "W-2 box 12 code W"]
+    tools: [update_other_inputs]
+    note: "Enter your coverage months, your own contributions and any withdrawals; ArcaTax works out Form 8889."
+
+  - id: marketplace_insurance
+    title: "Marketplace health insurance (Form 1095-A)"
+    why: "Marketplace coverage has to be reconciled on Form 8962."
+    applies:
+      any:
+        - {fact: last_year.marketplace_insurance, eq: true}
+    done: never
+    gather: ["Form 1095-A"]
+    tools: [update_other_inputs]
+    note: "Enter each month's premium, benchmark premium and advance payment from the 1095-A; ArcaTax works out Form 8962. Mark this done once it is entered."
+
+  - id: other_carryforwards
+    title: "Other carryforwards from 2025"
+    why: "Some losses and deductions carry from one year to the next."
+    applies:
+      any:
+        - {fact: last_year.other_carryforwards, eq: true}
+    done: never
+    gather: ["The carryforward amounts and the 2025 forms they came from (for example Form 8582, Form 7203, Form 8995)"]
+    tools: []
+    note: "ArcaTax does not yet carry these forward into 2026. Keep your 2025 figures and check them with a qualified preparer. Mark this done once handled."

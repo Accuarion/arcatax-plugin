@@ -1,0 +1,25 @@
+# Frozen from S11_1125a_purchases_only.worksheet.md (APPROVED 2026-11-13).
+profile: {nickname: "resale shop", accounting_method: accrual, total_assets_end_of_year: 60000}
+shareholders:
+  - {nickname: me, is_officer: true, works_in_business: true,
+     ownership_periods: [{start: 2026-01-01, end: 2026-12-31, shares: 100}]}
+inputs:
+  sells_products_or_holds_inventory: true
+  inventory: {valuation_method: cost, inventory_beginning: 20000, purchases: 80000, inventory_end: 25000,
+              goods_withdrawn_for_personal_use: false, lifo_used: false, change_in_inventory_method: false,
+              goods_damaged_obsolete_or_unsalable: false, section_263a_applies: "no"}
+  gross_receipts: 150000
+  officer_compensation: 30000
+  rents: 12000
+  taxes_and_licenses: 3000
+  other_deductions: [{description: supplies, amount: 2000}]
+expected:
+  form_1125a: {"1": 20000, "2": 80000, "3": 0, "4": 0, "5": 0, "6": 100000, "7": 25000, "8": 75000}
+  page1: {"1a": 150000, "1c": 150000, "2": 75000, "3": 75000, "6": 75000, "21": 47000, "22": 28000}
+  q11_total_receipts: 150000
+  q11_answer_yes: true
+  form_1125e_required: false
+  schedule_k: {"1": 28000, "18": 28000}
+  k17d: {qbi: 28000, w2_wages: 30000, ubia: 0}
+  k1:
+    me: {"1": 28000, qbi: 28000, w2_wages: 30000, item_g: "100.0000"}

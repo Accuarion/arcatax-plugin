@@ -1,0 +1,39 @@
+# Frozen from S5_rental_activity.worksheet.md (APPROVED 2026-11-13).
+profile: {nickname: "rental co", total_assets_end_of_year: 352000}
+shareholders:
+  - {nickname: partner A, distributions_received: 10000,
+     ownership_periods: [{start: 2026-01-01, end: 2026-12-31, shares: 50}]}
+  - {nickname: partner B, distributions_received: 10000,
+     ownership_periods: [{start: 2026-01-01, end: 2026-12-31, shares: 50}]}
+inputs:
+  sells_products_or_holds_inventory: false
+  aaa_beginning: 30000
+  gross_receipts: 40000
+  salaries_and_wages: 10000
+  taxes_and_licenses: 1000
+  other_deductions: [{description: supplies, amount: 4000}]
+  rental_properties:
+    - {nickname: the duplex, property_type: 2, fair_rental_days: 365, gross_rents: 36000,
+       cleaning_and_maintenance: 1000, insurance: 1800, interest: 9000, real_estate_taxes: 4200, repairs: 2000,
+       depreciation: 7000}
+  books: {net_income_per_books: 38000, book_depreciation: 5000}
+  schedule_l_beginning: {lines: {"1": 20000, "10a": 300000, "10b": 40000, "12": 60000, "17": 6000, "20": 194000,
+                                 "22": 1000, "23": 99000, "24": 40000}}
+  schedule_l_end: {lines: {"1": 37000, "10a": 300000, "10b": 45000, "12": 60000, "17": 6000, "20": 188000,
+                           "22": 1000, "23": 99000, "24": 58000}}
+expected:
+  schedule_m2_a: {"1": 30000, "2": 25000, "3": 11000, "4": 0, "5": 0, "6": 66000, "7": 20000, "8": 46000}
+  page1: {"1a": 40000, "6": 40000, "8": 10000, "12": 1000, "20": 4000, "21": 15000, "22": 25000}
+  form_8825: {"2a": 36000, "2c": 36000, "5": 1000, "7": 1800, "8": 9000, "10": 4200, "11": 2000, "14": 7000,
+              "18": 25000, "19": 11000, "20a": 36000, "20b": 25000, "23": 11000}
+  q11_total_receipts: 76000
+  q11_answer_yes: false
+  form_1125e_required: false
+  schedule_k: {"1": 25000, "2": 11000, "16d": 20000, "18": 36000}
+  k17d: {qbi: 25000, w2_wages: 10000, ubia: 0}
+  schedule_l: {beginning: {"15": 340000, "27": 340000, "17": 6000, "20": 194000},
+               end: {"15": 352000, "27": 352000, "17": 6000, "20": 188000}}
+  schedule_m1: {"1": 38000, "3a": 0, "3b": 0, "4": 38000, "6a": 2000, "7": 2000, "8": 36000}
+  k1:
+    partner A: {"1": 12500, "2": 5500, "16D": 10000, qbi: 12500, w2_wages: 5000, item_g: "50.0000"}
+    partner B: {"1": 12500, "2": 5500, "16D": 10000, qbi: 12500, w2_wages: 5000, item_g: "50.0000"}

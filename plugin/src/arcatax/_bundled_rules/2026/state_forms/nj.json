@@ -1,0 +1,285 @@
+{
+ "forms": [
+  {
+   "stem": "nj1040",
+   "name": "Form NJ-1040",
+   "url": "https://www.nj.gov/treasury/taxation/pdf/current/1040.pdf",
+   "sha256": "ff69d2f2f90195a297cfc67919b768c462ad2fecc217910e1c35c342b45c36a3",
+   "note": "Only the totals are filled. Enter the income detail on lines 15 to 28c yourself and check that it adds to line 29.",
+   "entries": [
+    {
+     "line": "29",
+     "value": "gross",
+     "cents": 2,
+     "boxes": [
+      "270",
+      "29",
+      "204",
+      "undefined_87",
+      "205",
+      "206",
+      "undefined_88",
+      "207",
+      "208",
+      "undefined_89",
+      "209"
+     ]
+    },
+    {
+     "line": "30",
+     "value": "exemptions",
+     "cents": 2,
+     "boxes": [
+      "30",
+      "210",
+      "211",
+      "undefined_90",
+      "212",
+      "213",
+      "undefined_91",
+      "214"
+     ]
+    },
+    {
+     "line": "38",
+     "value": "exemptions",
+     "cents": 2,
+     "boxes": [
+      "278",
+      "undefined_104",
+      "246",
+      "247",
+      "undefined_105",
+      "248",
+      "249",
+      "undefined_106",
+      "250"
+     ]
+    },
+    {
+     "line": "39",
+     "value": "taxable",
+     "cents": 2,
+     "boxes": [
+      "279",
+      "38a Total Property Taxes 18 of Rent Paid See instructions page 23 38a",
+      "251",
+      "undefined_107",
+      "252",
+      "253",
+      "undefined_108",
+      "254",
+      "255",
+      "undefined_109",
+      "256"
+     ]
+    },
+    {
+     "line": "42",
+     "value": "taxable",
+     "cents": 2,
+     "boxes": [
+      "Enter Code4332",
+      "40",
+      "undefined_114",
+      "Text19",
+      "Text20",
+      "Text30",
+      "Text37",
+      "Text38",
+      "Text39",
+      "Text40",
+      "Text41"
+     ]
+    },
+    {
+     "line": "43",
+     "value": "tax",
+     "cents": 2,
+     "boxes": [
+      "Enter Code4332243ew",
+      "4036y54ethdf",
+      "42",
+      "undefined_119",
+      "undefined_120",
+      "Text43",
+      "Text44",
+      "Text45",
+      "Text46",
+      "Text63"
+     ]
+    },
+    {
+     "line": "45",
+     "value": "tax",
+     "cents": 2,
+     "boxes": [
+      "Enter Code4332243ewR@434",
+      "4036y54ethdf!!!##$$",
+      "45",
+      "undefined_125",
+      "undefined_126",
+      "Text99",
+      "Text102",
+      "Text108",
+      "Text109",
+      "Text110"
+     ]
+    },
+    {
+     "line": "50",
+     "value": "tax",
+     "cents": 2,
+     "boxes": [
+      "Enter Code4332243ew6576z66z##",
+      "4036y54ethdf(*H",
+      "49",
+      "undefined_133",
+      "undefined_134",
+      "Text126",
+      "Text127",
+      "Text128",
+      "Text129",
+      "Text130"
+     ]
+    },
+    {
+     "line": "54",
+     "value": "total_tax",
+     "cents": 2,
+     "boxes": [
+      "Enter Code4332243ew^^%$#",
+      "4036y54ethdf%%^87",
+      "53",
+      "undefined_141",
+      "undefined_142",
+      "Text148",
+      "Text149",
+      "Text150",
+      "Text151",
+      "Text152"
+     ]
+    },
+    {
+     "line": "55",
+     "value": "withholding",
+     "cents": 2,
+     "boxes": [
+      "undefined_1471qerw",
+      "undefined_114",
+      "undefined_143",
+      "undefined_144",
+      "undefined_145",
+      "Text153",
+      "Text154",
+      "Text155",
+      "Text156",
+      "Text157"
+     ]
+    },
+    {
+     "line": "57",
+     "value": "estimated_payments",
+     "cents": 2,
+     "boxes": [
+      "56!#$$",
+      "56",
+      "undefined_147",
+      "undefined_148",
+      "undefined_149",
+      "Text160",
+      "55",
+      "undefined_146",
+      "Text158",
+      "Text159"
+     ]
+    },
+    {
+     "line": "66",
+     "value": "total_payments",
+     "cents": 2,
+     "boxes": [
+      "undefined_167",
+      "66page2!!",
+      "62",
+      "undefined_160",
+      "undefined_161",
+      "66",
+      "undefined_172",
+      "Text202",
+      "Text203",
+      "Text204"
+     ]
+    },
+    {
+     "line": "67",
+     "value": "amount_owed",
+     "cents": 2,
+     "boxes": [
+      "67AA12vvff434tei7yt#",
+      "67AA12vvff434te",
+      "67AA12133vvve367AA12vvff434te",
+      "67AA127434ERDFvfr67AA12vvff434te",
+      "67AA12697TDFGCXDqaffw67AA12vvff434te",
+      "672wqreafd67AA12vvff434te",
+      "undefined_173t24wsd67AA12vvff434te",
+      "Text20523rwefa67AA12vvff434te",
+      "Text2061ddwQz1267AA12vvff434te",
+      "Text20711231167AA12vvff434te"
+     ]
+    },
+    {
+     "line": "68",
+     "value": "refund",
+     "cents": 2,
+     "boxes": [
+      "74112###5z5643",
+      "7412###5z564312###5z5643",
+      "undefined_18112###5z564312###5z5643",
+      "undefined_18212###5z564312###5z5643",
+      "undefined_18312###5z564312###5z5643",
+      "Text22912###5z564312###5z5643",
+      "Text23012###5z564312###5z5643",
+      "Text23112###5z564312###5z5643",
+      "Text23212###5z564312###5z5643",
+      "Text23312###5z564312###5z5643"
+     ]
+    },
+    {
+     "line": "79",
+     "value": "amount_owed",
+     "cents": 2,
+     "boxes": [
+      "754112###",
+      "75",
+      "undefined_184",
+      "undefined_185",
+      "undefined_186",
+      "Text234",
+      "Text235",
+      "Text236",
+      "Text237",
+      "Text238"
+     ]
+    },
+    {
+     "line": "80",
+     "value": "refund",
+     "cents": 2,
+     "boxes": [
+      "764112###",
+      "76",
+      "undefined_187",
+      "undefined_188",
+      "undefined_189",
+      "Text240",
+      "Text241",
+      "Text242",
+      "Text243",
+      "Text244"
+     ]
+    }
+   ]
+  }
+ ]
+}

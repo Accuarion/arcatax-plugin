@@ -1,0 +1,38 @@
+state: MS
+name: Mississippi
+tax_year: 2026
+income_tax: true
+forms: ["80-105"]
+sources:
+  wh: { title: "MS 2026 computer payroll withholding flowchart", url: "https://www.dor.ms.gov/sites/default/files/business/Computer%20Payroll%20Flowchart%20-%20updated%208-13-25.pdf" }
+  pub: { title: "MS income tax withholding publication 89-700", url: "https://www.dor.ms.gov/sites/default/files/business/89700251.pdf" }
+  faq: { title: "MS individual income tax FAQ", url: "https://www.dor.ms.gov/individual/individual-income-tax-faqs" }
+unverified:
+  - "2026 rate and amounts come from withholding publications, not the 2026 return instructions."
+inputs:
+  both_spouses_have_income: { type: bool, ask: "If filing jointly, do both spouses have their own income?", default: false }
+constants:
+  exemption: { source: pub, verified: false, value: { single: 6000, mfj: 12000, mfs: 6000, hoh: 9500, qss: 12000 } }
+  extra_exemption: { source: pub, verified: false, value: 1500 }
+  std: { source: wh, verified: false, value: { single: 2300, mfj: 4600, mfs: 2300, hoh: 3400, qss: 4600 } }
+brackets:
+  main:
+    source: wh
+    verified: false
+    single: [ { up_to: 10000, rate: 0.0 }, { up_to: null, rate: 0.04 } ]
+    mfj: single
+    mfs: single
+    hoh: single
+    qss: single
+unsupported:
+  - { when: "status == 'qss' or status == 'mfs'", message: "Mississippi treatment of this filing status has not been sourced." }
+  - { when: "status == 'mfj' and in_.both_spouses_have_income", message: "Mississippi figures each spouse separately; two-income joint returns are not built." }
+lines:
+  - { id: agi, ref: "1", label: "Federal AGI less Social Security", value: "fed.line_11 - fed.line_6b" }
+  - { id: exemptions, ref: "2", label: "Exemptions", value: "c.exemption + c.extra_exemption * (age65 + blind + (pos(dependents - 1) if status == 'hoh' else dependents))" }
+  - { id: std, ref: "3", label: "Standard deduction", value: "c.std" }
+  - { id: taxable, ref: "4", label: "Taxable income", value: "pos(agi - exemptions - std)" }
+  - { id: tax, ref: "5", label: "Tax", value: "bracket_tax('main', taxable)" }
+summary: { taxable_income: taxable, total_tax: tax, refundable_credits: null }
+warnings:
+  - { when: "True", text: "Retirement income exclusions, itemized deductions and credits are not computed." }

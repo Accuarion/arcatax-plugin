@@ -1,0 +1,165 @@
+state: NY
+name: New York
+tax_year: 2026
+income_tax: true
+forms: ["IT-201", "IT-213"]
+sources:
+  it201_2026: { title: "2026 Instructions for Form IT-201", url: "https://www.tax.ny.gov/forms/current-forms/it/it201i.htm" }
+  it2105_2026: { title: "Instructions for Form IT-2105, tax year 2026", url: "https://www.tax.ny.gov/pdf/current_forms/it/it2105i.pdf" }
+  it213_2026: { title: "2026 Instructions for Form IT-213", url: "https://www.tax.ny.gov/forms/html-instructions/2026/it/it213i-2026.htm" }
+unverified: []
+inputs:
+  locality: { type: choice, choices: [none, nyc, yonkers], ask: "Did you live in New York City (nyc), Yonkers (yonkers) or elsewhere in New York (none) all year?" }
+  pension_you: { type: money, ask: "Your qualifying pension and IRA income taxed federally, if you are 59 1/2 or older?", default: 0 }
+  pension_spouse: { type: money, ask: "Your spouse's qualifying pension and IRA income taxed federally, if 59 1/2 or older?", default: 0 }
+  us_bond_interest: { type: money, ask: "Interest from US Treasury bonds and bills included in your income?", default: 0 }
+  state_tax_refund: { type: money, ask: "State or local income tax refund included in your federal income?", default: 0 }
+  college_savings: { type: money, ask: "Contributions to a New York 529 college savings account in 2026?", default: 0 }
+  other_state_muni_interest: { type: money, ask: "Tax-exempt interest from bonds of states other than New York?", default: 0 }
+  other_additions: { type: money, ask: "Other New York additions (for example 414(h) retirement or IRC 125 amounts on your W-2)?", default: 0 }
+constants:
+  std_deduction: { source: it201_2026, verified: true, value: { single: 8000, mfs: 8000, mfj: 16050, qss: 16050, hoh: 11200 } }
+  dependent_exemption: { source: it201_2026, verified: true, value: 1000 }
+  pension_cap: { source: it201_2026, verified: true, value: 20000 }
+  college_cap: { source: it201_2026, verified: true, value: { single: 5000, mfs: 5000, mfj: 10000, hoh: 5000, qss: 5000 } }
+  supplemental_start: { source: it2105_2026, verified: true, value: 107650 }
+  supplemental_span: { source: it2105_2026, verified: true, value: 50000 }
+  top_agi: { source: it2105_2026, verified: true, value: 25000000 }
+  top_rate: { source: it2105_2026, verified: true, value: 0.109 }
+  # steps: [taxable income up to, AGI threshold, recapture base, incremental benefit]
+  worksheets:
+    source: it2105_2026
+    verified: true
+    value:
+      mfj:
+        flat_up_to: 161550
+        flat_rate: 0.054
+        steps: [[323200, 161550, 333, 807], [2155350, 323200, 1140, 3071], [5000000, 2155350, 4211, 60350], [null, 5000000, 64561, 32500]]
+      single:
+        flat_up_to: 215400
+        flat_rate: 0.059
+        steps: [[1077550, 215400, 567, 2047], [5000000, 1077550, 2614, 30172], [null, 5000000, 32786, 32500]]
+      hoh:
+        flat_up_to: 269300
+        flat_rate: 0.059
+        steps: [[1616450, 269300, 787, 2559], [5000000, 1616450, 3346, 45260], [null, 5000000, 48606, 32500]]
+      mfs: single
+      qss: mfj
+  household_nys:
+    source: it201_2026
+    verified: true
+    value:
+      single: [[5000, 75, 0], [6000, 60, 0], [7000, 50, 0], [20000, 45, 0], [25000, 40, 0], [28000, 20, 0]]
+      mfj: [[5000, 90, 15], [6000, 75, 15], [7000, 65, 15], [20000, 60, 15], [22000, 60, 10], [25000, 50, 10], [28000, 40, 5], [32000, 20, 5]]
+      hoh: mfj
+      qss: mfj
+      mfs: []
+  household_nyc:
+    source: it201_2026
+    verified: true
+    value:
+      single: [[10000, 15, 0], [12500, 10, 0]]
+      mfj: [[15000, 30, 30], [17500, 25, 25], [20000, 15, 15], [22500, 10, 10]]
+      hoh: mfj
+      qss: mfj
+      mfs: []
+  child_under_4: { source: it213_2026, verified: true, value: 1000 }
+  child_4_to_16: { source: it213_2026, verified: true, value: 500 }
+  child_phaseout_start: { source: it213_2026, verified: true, value: { single: 75000, hoh: 75000, qss: 75000, mfj: 110000, mfs: 55000 } }
+  child_phaseout_per_1000: { source: it213_2026, verified: true, value: 16.5 }
+  yonkers_rate: { source: it2105_2026, verified: true, value: 0.1675 }
+  school_fixed: { source: it2105_2026, verified: true, value: { single: 63, mfs: 63, hoh: 63, mfj: 125, qss: 125 } }
+  school_fixed_limit: { source: it2105_2026, verified: true, value: 250000 }
+  school_rate_limit: { source: it2105_2026, verified: true, value: 500000 }
+  school_break: { source: it2105_2026, verified: true, value: { single: 12000, mfs: 12000, hoh: 14400, mfj: 21600, qss: 21600 } }
+  school_base: { source: it2105_2026, verified: true, value: { single: 21, mfs: 21, hoh: 25, mfj: 37, qss: 37 } }
+  school_low_rate: { source: it201_2026, verified: true, value: 0.00171 }
+  school_high_rate: { source: it201_2026, verified: true, value: 0.00228 }
+brackets:
+  nys:
+    source: it2105_2026
+    verified: true
+    single:
+      - { up_to: 8500, rate: 0.039 }
+      - { up_to: 11700, rate: 0.044 }
+      - { up_to: 13900, rate: 0.0515 }
+      - { up_to: 80650, rate: 0.054 }
+      - { up_to: 215400, rate: 0.059 }
+      - { up_to: 1077550, rate: 0.0685 }
+      - { up_to: 5000000, rate: 0.0965 }
+      - { up_to: 25000000, rate: 0.103 }
+      - { up_to: null, rate: 0.109 }
+    mfj:
+      - { up_to: 17150, rate: 0.039 }
+      - { up_to: 23600, rate: 0.044 }
+      - { up_to: 27900, rate: 0.0515 }
+      - { up_to: 161550, rate: 0.054 }
+      - { up_to: 323200, rate: 0.059 }
+      - { up_to: 2155350, rate: 0.0685 }
+      - { up_to: 5000000, rate: 0.0965 }
+      - { up_to: 25000000, rate: 0.103 }
+      - { up_to: null, rate: 0.109 }
+    hoh:
+      - { up_to: 12800, rate: 0.039 }
+      - { up_to: 17650, rate: 0.044 }
+      - { up_to: 20900, rate: 0.0515 }
+      - { up_to: 107650, rate: 0.054 }
+      - { up_to: 269300, rate: 0.059 }
+      - { up_to: 1616450, rate: 0.0685 }
+      - { up_to: 5000000, rate: 0.0965 }
+      - { up_to: 25000000, rate: 0.103 }
+      - { up_to: null, rate: 0.109 }
+    mfs: single
+    qss: mfj
+  nyc:
+    source: it2105_2026
+    verified: true
+    single:
+      - { up_to: 12000, rate: 0.03078 }
+      - { up_to: 25000, rate: 0.03762 }
+      - { up_to: 50000, rate: 0.03819 }
+      - { up_to: null, rate: 0.03876 }
+    mfj:
+      - { up_to: 21600, rate: 0.03078 }
+      - { up_to: 45000, rate: 0.03762 }
+      - { up_to: 90000, rate: 0.03819 }
+      - { up_to: null, rate: 0.03876 }
+    hoh:
+      - { up_to: 14400, rate: 0.03078 }
+      - { up_to: 30000, rate: 0.03762 }
+      - { up_to: 60000, rate: 0.03819 }
+      - { up_to: null, rate: 0.03876 }
+    mfs: single
+    qss: mfj
+lines:
+  - { id: federal_agi, ref: "19", label: "Federal AGI", value: "fed.line_11" }
+  - { id: additions, ref: "23", label: "New York additions", value: "in_.other_state_muni_interest + in_.other_additions" }
+  - { id: subtractions, ref: "32", label: "New York subtractions", value: "fed.line_6b + in_.us_bond_interest + in_.state_tax_refund + min(in_.pension_you, c.pension_cap) + (min(in_.pension_spouse, c.pension_cap) if status == 'mfj' else 0) + min(in_.college_savings, c.college_cap)" }
+  - { id: ny_agi, ref: "33", label: "New York AGI", value: "federal_agi + additions - subtractions" }
+  - { id: deduction, ref: "34", label: "Standard deduction", value: "c.std_deduction" }
+  - { id: exemption, ref: "36", label: "Dependent exemptions", value: "c.dependent_exemption * dependents" }
+  - { id: taxable, ref: "38", label: "Taxable income", value: "pos(ny_agi - deduction - exemption)" }
+  - { id: nys_tax, ref: "39", label: "New York State tax", value: "ny_supplemental_tax(bracket_tax('nys', taxable), taxable, ny_agi, c.worksheets, c.top_rate, c.supplemental_start, c.supplemental_span, c.top_agi)" }
+  - { id: persons, ref: "", label: "Persons for the household credit", value: "dependents + people" }
+  - { id: nys_household, ref: "40", label: "State household credit", value: "min(nys_tax, ny_household_credit(federal_agi, persons, c.household_nys))" }
+  - { id: nys_net, ref: "46", label: "State tax after credits", value: "nys_tax - nys_household" }
+  - { id: nyc_tax, ref: "47a", label: "New York City resident tax", value: "bracket_tax('nyc', taxable) if in_.locality == 'nyc' else 0" }
+  - { id: nyc_household, ref: "48", label: "City household credit", value: "min(nyc_tax, ny_household_credit(federal_agi, persons, c.household_nyc))" }
+  - { id: yonkers, ref: "55", label: "Yonkers resident surcharge", value: "nys_net * c.yonkers_rate if in_.locality == 'yonkers' else 0" }
+  - { id: total, ref: "61", label: "Total state and city tax", value: "nys_net + nyc_tax - nyc_household + yonkers" }
+  - { id: child_credit, ref: "63", label: "Empire State child credit", value: "pos(c.child_under_4 * dependents_under(4) + c.child_4_to_16 * (dependents_under(17) - dependents_under(4)) - c.child_phaseout_per_1000 * floor(pos(floor(federal_agi / 1000) * 1000 - c.child_phaseout_start) / 1000))" }
+  - { id: school_fixed, ref: "69", label: "NYC school tax credit (fixed)", value: "c.school_fixed if in_.locality == 'nyc' and federal_agi <= c.school_fixed_limit else 0" }
+  - { id: school_rate, ref: "69a", label: "NYC school tax credit (rate reduction)", value: "0 if in_.locality != 'nyc' or taxable > c.school_rate_limit else (taxable * c.school_low_rate if taxable <= c.school_break else c.school_base + (taxable - c.school_break) * c.school_high_rate)" }
+  - { id: refundable, ref: "", label: "Refundable credits", value: "child_credit + school_fixed + school_rate" }
+summary:
+  taxable_income: taxable
+  total_tax: total
+  refundable_credits: refundable
+warnings:
+  - { when: "taxable < 65000", text: "New York uses printed tax tables at this income; the official figure may differ by a few dollars." }
+  - { when: "item.home_mortgage_interest + item.real_estate_taxes + item.charity_cash + item.charity_noncash > 0", text: "Only the New York standard deduction is used. New York itemized deductions (Form IT-196) may be larger; compare them." }
+  - { when: "status == 'mfs'", text: "The New York household credits for married filing separately use both spouses' income and are not computed." }
+  - { when: "dependents_under(17) > 0", text: "The Empire State child credit assumes each dependent under 17 is a qualifying child (IT-213)." }
+  - { when: "in_.locality == 'yonkers'", text: "The Yonkers surcharge is approximate: check the worksheet credits." }
+  - { when: "earned_income > wages + 150000", text: "Self-employment income this high may owe the metropolitan commuter transportation mobility tax, which is not computed." }
+  - { when: "True", text: "Not computed for New York: earned income, dependent care and college credits, NYC income-based credits, NYC unincorporated business tax and use tax." }

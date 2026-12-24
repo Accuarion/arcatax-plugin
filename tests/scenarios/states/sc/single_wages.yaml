@@ -1,0 +1,9 @@
+description: single, full SCIAD
+return:
+  profile: { filing_status: single, taxpayer_birth_year: 1990, dependents_confirmed: true }
+  w2s: [ { box1_wages: 35000, box3_ss_wages: 35000, box5_medicare_wages: 35000 } ]
+  states: { SC: { withholding: 0, answers: {  } } }
+expect:
+  sciad: 15000
+  taxable: 20000
+  total_tax: 398

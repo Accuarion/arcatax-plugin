@@ -1,0 +1,35 @@
+# Frozen from WORKSHEETS.md, P2 (APPROVED 2026-12-19). Synthetic data.
+profile: {nickname: p two co, entity_type: partnership, accounting_method: accrual, total_assets_end_of_year: 150000}
+partners:
+  - {nickname: partner A, partner_class: general_partner_or_llc_member_manager, is_individual_us_person: true, works_in_business: true,
+     materially_participates: true, guaranteed_payments_services: 48000, cash_distributions: 100000, beginning_capital: 60000,
+     periods: [{start: 2026-01-01, end: 2026-12-31, profit_and_loss_share: "60", capital_share: "60"}]}
+  - {nickname: partner B, partner_class: general_partner_or_llc_member_manager, is_individual_us_person: true, works_in_business: true,
+     materially_participates: true, cash_distributions: 70000, beginning_capital: 40000,
+     periods: [{start: 2026-01-01, end: 2026-12-31, profit_and_loss_share: "40", capital_share: "40"}]}
+inputs:
+  {has_special_allocations: false, property_contributed_or_distributed: false, has_section_754_or_basis_adjustment: false, owns_partnership_interest: false, has_other_unsupported_items: false, paid_partner_benefits: false,
+   sells_products_or_holds_inventory: false, partnership_kind: llc, k1s_on_time: true,
+   gross_receipts: 400000, salaries_and_wages: 90000, rent: 30000, taxes_and_licenses: 9000, interest_expense: 2000,
+   depreciation: 6000,
+   other_deductions: [{description: supplies, amount: 20000}, {description: meals, amount: 2000, category: meals}],
+   schedule_l_beginning: {lines: {"1": 70000, 2a: 30000, 9a: 40000, 9b: 10000, "15": 10000, 19b: 20000, "21": 100000}},
+   schedule_l_end: {lines: {"1": 90000, 2a: 36000, 9a: 40000, 9b: 16000, "15": 12000, 19b: 15000, "21": 123000}},
+   books: {net_income_per_books: 193000}}
+expected:
+  page1: {"8": 400000, "9": 90000, "10": 48000, "13": 30000, "14": 9000, "15": 2000, 16c: 6000, "21": 21000, "22": 206000,
+          "23": 194000}
+  schedule_k: {"1": 194000, 4a: 48000, 4c: 48000, 14a: 242000, 18c: 1000, 19a: 170000}
+  k199a: {qbi: 194000, w2_wages: 90000}
+  q4_receipts: 400000
+  q4: false
+  b1: [partner A]
+  analysis: 242000
+  schedule_l: {beginning: 130000, end: 150000}
+  schedule_m1: {"1": 193000, "3": 48000, 4b: 1000, "5": 242000, "8": 0, "9": 242000}
+  schedule_m2: {"1": 100000, "3": 242000, "5": 342000, 6a: 170000, "7": 49000, "8": 219000, "9": 123000}
+  k1:
+    partner A: {"1": 116400, 4a: 48000, 4c: 48000, 14A: 164400, 18C: 600, 19A: 100000, qbi: 116400, w2_wages: 54000,
+                item_l: [60000, 0, 115800, 100000, 75800]}
+    partner B: {"1": 77600, 4a: 0, 4c: 0, 14A: 77600, 18C: 400, 19A: 70000, qbi: 77600, w2_wages: 36000,
+                item_l: [40000, 0, 77200, 70000, 47200]}

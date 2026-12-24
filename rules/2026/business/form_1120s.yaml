@@ -1,0 +1,103 @@
+# ArcaTax - Form 1120-S filing rules used by the business interview (tax year 2026 returns)
+#
+# Only filing-path facts live here (e-file mandate, waiver, mailing addresses, due date). Tax computation rules
+# arrive in later milestones.
+#
+# PROVENANCE
+#   [REG]   Treasury regulation text (read via Cornell LII; eCFR blocked automated access).
+#   [I2025] Instructions for Form 1120-S (2025), the latest final instructions when this file was written.
+#           Tax-year-2026 instructions were not yet published: recheck every [I2025] item when they are.
+#   [IRM]   Internal Revenue Manual.
+#   [UNV]   Not verified against a primary source. Never shown to users as fact.
+
+metadata:
+  form: "1120-S"
+  tax_year: 2026
+  instructions_year: 2025          # the code refuses to show mailing addresses unless this equals tax_year
+  written: "2026-11-13"
+  sources:
+    reg_301_6037_2: "https://www.law.cornell.edu/cfr/text/26/301.6037-2"
+    i1120s: "https://www.irs.gov/instructions/i1120s"
+    irm_3_42_4: "https://www.irs.gov/irm/part3/irm_03-042-004r"
+
+efile_mandate:
+  # [REG] Treas. Reg. 301.6037-2(a)(1), (d)(5), (f); [I2025] "Electronic Filing"
+  threshold_returns: 10
+  counted: "returns of any type the corporation is required to file during the calendar year ending with or within its tax year: income tax, employment tax, excise tax and information returns (each Form W-2 and each Form 1099 counts)"
+  not_counted: "schedules attached to the S corporation return, such as Schedules K-1"
+  asset_size_exception: false
+  cross_entity_aggregation: false   # only Form 1120 aggregates across a controlled group (Reg. 301.6011-5)
+  applies_to: "returns required to be filed during calendar years beginning after December 31, 2023"
+  paper_when_required: "treated as a failure to file the return (Reg. 301.6037-2(c))"
+  count_own_return: true            # conservative reading: the regulation excludes only attached schedules [UNV]
+  close_margin: 2                   # counts this close below the threshold are flagged as "close, confirm"
+  exceptions:
+    - "a hardship waiver granted by the IRS for this tax year before the return is filed"
+    - "the religious exemption (Notice 2024-18): write 'Religious Exemption' at the top of page 1 and file on paper"
+    - "IRS systems do not support electronic filing of the return (Reg. 301.6037-2(b)(3))"
+
+hardship_waiver:
+  # [REG] 301.6037-2(b)(1); [I2025] "Electronic Filing"; [IRM] 3.42.4.17.3
+  standard: "undue hardship; the cost of e-filing compared with paper is a principal factor"
+  request: "a written request (no form)"
+  heading: "Form 1120 (series) e-file Waiver Request"
+  contents:
+    - "the corporation's name, EIN, mailing address, and a contact name and phone number (you write these; ArcaTax does not)"
+    - "the form type and the tax year"
+    - "total assets at the end of the tax year"
+    - "a detailed statement of the steps taken to e-file, why they failed, and the hardship, with a schedule comparing paper and e-file costs"
+    - "a declaration under penalties of perjury signed by an officer authorized to sign the return"
+  mail_to: "Internal Revenue Service, Ogden Submission Processing Center, Attn: Form 1120 e-file Waiver Request, Mail Stop 1057, Ogden, UT 84201"
+  fax: "877-477-0575"
+  help: "IRS e-Help Desk, 866-255-0654"
+  timing: "at least 45 days before the due date, including extensions [IRM]"
+  scope: "one tax period only; approval does not cover later years [IRM]"
+  response: "the IRS answers within 30 days (Letter 4069-C); a denial cannot be appealed [IRM]"
+  caveat: "IRS sources disagree on the mail stop (1057 in the form instructions; 1056 in some IRM text). Confirm with the e-Help Desk before sending."
+
+due_date:
+  # [I2025] "When To File"
+  rule: "15th day of the 3rd month after the end of the tax year; next business day if that is a weekend or legal holiday"
+  calendar_year_2026: "2027-03-15"   # [UNV] March 15, 2027 is a Monday; confirm in the 2026 instructions
+
+where_to_file:
+  # [I2025] "Where To File". Address depends on the principal business office's state and total assets at the end
+  # of the tax year (page 1, item F), and on whether Schedule M-3 is filed.
+  group_east:
+    states: [CT, DE, DC, GA, IL, IN, KY, ME, MD, MA, MI, NH, NJ, NY, NC, OH, PA, RI, SC, TN, VT, VA, WV, WI]
+    under_10m_no_m3: "Department of the Treasury, Internal Revenue Service, Kansas City, MO 64999-0013"
+    otherwise: "Department of the Treasury, Internal Revenue Service, Ogden, UT 84201-0013"
+  group_west:
+    states: [AL, AK, AZ, AR, CA, CO, FL, HI, ID, IA, KS, LA, MN, MS, MO, MT, NE, NV, NM, ND, OK, OR, SD, TX, UT, WA, WY]
+    any: "Department of the Treasury, Internal Revenue Service, Ogden, UT 84201-0013"
+  foreign_or_territory: "Internal Revenue Service, P.O. Box 409101, Ogden, UT 84409"
+  assets_threshold: 10000000
+
+computation:
+  # [I2025] Instructions for Form 1120-S (2025), PDF https://www.irs.gov/pub/irs-pdf/i1120s.pdf
+  meals_deductible_fraction: 0.5        # "the corporation can deduct only 50% of the amount otherwise allowable for meal expenses" (Travel, meals, and entertainment); IRC 274(n)(1)
+  schedules_l_m1_receipts_limit: 250000 # Form 1120-S (2025) Schedule B question 11(a): total receipts "less than $250,000"
+  schedules_l_m1_assets_limit: 250000   # Schedule B question 11(b): total assets "less than $250,000"
+  form_1125e_receipts_threshold: 500000 # line 7: "If the corporation's total receipts ... are $500,000 or more, complete Form 1125-E"
+  # Total receipts (Schedule B Question 11 instructions, PDF page 24): line 1a; page 1 lines 4 and 5; Schedule K lines
+  # 3a, 4, 5a and 6; income or net gain on Schedule K lines 7, 8a, 9 and 10; Form 8825 income (lines 2, 21, 22a).
+  allocation: "per share, per day (IRC 1377(a)(1); Treas. Reg. 1.1377-1); seller holds the day of sale (1.1377-1(a)(2)(ii))"
+  rounding: "whole dollars; shares made to add up by largest remainder, ties to the shareholder added first (ArcaTax method, owner-approved 2026-11-13)"
+  item_g_decimals: 4                    # display only; decimals not specified by the IRS ("confirm with a preparer")
+
+filing_guide:
+  # Wording used by the business filing guide. Sources: Form 1120-S (2025) and its instructions.
+  line_numbers_note: "Line numbers for Form 1120-S and Schedule K-1 were checked against the final 2026 forms. Related forms and schedules, and the instructions, still follow the 2025 versions; confirm those against the 2026 versions when the IRS publishes them."
+  forms_url: "https://www.irs.gov/Form1120S"
+  you_write: >-
+    The corporation's name, EIN and address; each shareholder's name, identifying number and address on their
+    Schedule K-1 (Part I items A-C and Part II items E-F); the officer's signature, title and date (page 1, "Sign
+    Here"); bank details for any refund (lines 28c-28e). ArcaTax never stores these.
+  # [I2025] Shareholder's Instructions for Schedule K-1 (Form 1120-S) (2025), page 1: "The corporation files a copy of
+  # Schedule K-1 with the IRS." Instructions for Form 1120-S (2025), PDF page 24: "Attach a copy of each Schedule K-1 to
+  # the Form 1120-S filed with the IRS. Keep a copy for the corporation's records and give each shareholder a copy."
+  k1_copies: "Attach a copy of each Schedule K-1 to the Form 1120-S filed with the IRS, keep a copy for the corporation's records, and give each shareholder a copy (Instructions for Form 1120-S (2025); Shareholder's Instructions for Schedule K-1 (Form 1120-S) (2025))."
+  state_returns: "State returns are not covered by ArcaTax. Your state may require its own S corporation return."
+  not_computed:
+    - "Form 4562 (depreciation) is not prepared by ArcaTax; the depreciation figures are yours and the form must be attached when required."
+  extension: "Form 7004 extends the time to file (not to pay). ArcaTax does not prepare it."

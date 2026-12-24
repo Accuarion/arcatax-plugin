@@ -1,0 +1,34 @@
+state: UT
+name: Utah
+tax_year: 2026
+income_tax: true
+forms: ["TC-40"]
+sources:
+  code104: { title: "Utah Code 59-10-104 (effective 1/1/2026)", url: "https://le.utah.gov/xcode/Title59/Chapter10/C59-10-S104_2026050620260506.pdf" }
+  tc40: { title: "2026 TC-40", url: "https://files.tax.utah.gov/tax/forms/drafts/tc-40.pdf" }
+unverified:
+  - "Exemption and phase-out amounts come from the 2026 TC-40 posted in the state's drafts folder."
+inputs:
+  ut_additions: { type: money, ask: "Utah additions to income (TC-40A part 5)?", default: 0 }
+  ut_subtractions: { type: money, ask: "Utah subtractions (TC-40A part 6, such as US obligation interest)?", default: 0 }
+  state_refund: { type: money, ask: "State tax refund included in federal income?", default: 0 }
+  state_income_tax_in_itemized: { type: money, ask: "If you itemized, state income tax included in your deductions?", default: 0 }
+  born_2026: { type: int, ask: "How many of your dependents were born in 2026?", default: 0 }
+constants:
+  rate: { source: code104, verified: true, value: 0.0445 }
+  personal_exemption: { source: tc40, verified: false, value: 2167 }
+  threshold: { source: tc40, verified: false, value: { single: 18696, mfj: 37392, mfs: 18696, hoh: 28045, qss: 37392 } }
+unsupported:
+  - { when: "fed.line_6b > 0", message: "Utah Social Security credit is not supported yet." }
+lines:
+  - { id: agi, ref: "2", label: "Federal AGI", value: "fed.line_11" }
+  - { id: taxable, ref: "7", label: "Utah taxable income", value: "agi + in_.ut_additions - in_.state_refund - in_.ut_subtractions" }
+  - { id: tax, ref: "8", label: "Utah tax", value: "pos(c.rate * taxable)" }
+  - { id: exemption, ref: "9", label: "Utah personal exemption", value: "c.personal_exemption * (dependents + in_.born_2026)" }
+  - { id: initial, ref: "14", label: "Initial credit", value: "0.06 * pos(exemption + fed.line_12e - in_.state_income_tax_in_itemized)" }
+  - { id: phaseout, ref: "17", label: "Phase-out", value: "0.013 * pos(taxable - c.threshold)" }
+  - { id: credit, ref: "18", label: "Taxpayer tax credit", value: "pos(initial - phaseout)" }
+  - { id: total, ref: "20", label: "Utah income tax", value: "pos(tax - credit)" }
+summary: { taxable_income: taxable, total_tax: total, refundable_credits: null }
+warnings:
+  - { when: "True", text: "Qualified exempt taxpayer status and other Utah credits are not figured." }

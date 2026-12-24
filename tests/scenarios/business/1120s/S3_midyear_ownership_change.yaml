@@ -1,0 +1,31 @@
+# Frozen from S3_midyear_ownership_change.worksheet.md (APPROVED 2026-11-13). Item G to 4 decimals is ArcaTax's
+# display convention ("confirm with a preparer"), not an IRS rule.
+profile: {nickname: "shared co", total_assets_end_of_year: 90000}
+shareholders:
+  - {nickname: A, distributions_received: 16000,
+     ownership_periods: [{start: 2026-01-01, end: 2026-07-01, shares: 100},
+                         {start: 2026-07-02, end: 2026-12-31, shares: 60}]}
+  - {nickname: B, distributions_received: 4000,
+     ownership_periods: [{start: 2026-07-02, end: 2026-12-31, shares: 40}]}
+inputs:
+  sells_products_or_holds_inventory: false
+  aaa_beginning: 10000
+  gross_receipts: 120000
+  salaries_and_wages: 60000
+  rents: 18000
+  taxes_and_licenses: 5500
+  interest_income: 365
+expected:
+  schedule_m2_a: {"1": 10000, "2": 36500, "3": 365, "4": 0, "5": 0, "6": 46865, "7": 20000, "8": 26865}
+  page1: {"1a": 120000, "6": 120000, "8": 60000, "11": 18000, "12": 5500, "21": 83500, "22": 36500}
+  q11_total_receipts: 120365
+  q11_answer_yes: true
+  form_1125e_required: false
+  shareholders_during_year: 2
+  schedule_k: {"1": 36500, "4": 365, "16d": 20000, "17a": 365, "18": 36865}
+  k17d: {qbi: 36500, w2_wages: 60000, ubia: 0}
+  k1:
+    A: {"1": 29180, "4": 292, "17A": 292, "16D": 16000, qbi: 29180, w2_wages: 47967, share_days: 29180,
+        item_h: [100, 60], item_d: [100, 100], item_g: "79.9452"}
+    B: {"1": 7320, "4": 73, "17A": 73, "16D": 4000, qbi: 7320, w2_wages: 12033, share_days: 7320,
+        item_h: [0, 40], item_d: [100, 100], item_g: "20.0548"}

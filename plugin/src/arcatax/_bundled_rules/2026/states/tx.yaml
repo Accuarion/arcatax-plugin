@@ -1,0 +1,7 @@
+state: TX
+name: Texas
+tax_year: 2026
+income_tax: false
+sources:
+  official: { title: "Texas Constitution, article 8, section 24-a", url: "https://statutes.capitol.texas.gov/docviewer/?docName=CN.8.24-a.htm" }
+note: "Texas has no income tax on individuals, so there is no resident return to file."

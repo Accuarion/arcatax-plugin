@@ -1,0 +1,108 @@
+state: KS
+name: Kansas
+tax_year: 2026
+income_tax: true
+forms:
+- K-40
+sources:
+  b26:
+    title: 2026 Individual Income Tax Instruction Booklet
+    url: https://www.ksrevenue.gov/pdf/ip26.pdf
+  es26:
+    title: 2026 K-40ES tax computation schedules
+    url: https://www.ksrevenue.gov/pdf/k-40es26.pdf
+unverified: []
+inputs:
+  federal_eitc:
+    type: money
+    ask: Federal earned income credit on your Form 1040?
+    default: 0
+constants:
+  std:
+    source: b26
+    verified: true
+    value:
+      single: 3605
+      mfj: 8240
+      mfs: 4120
+      hoh: 6180
+      qss: 8240
+  exemption:
+    source: b26
+    verified: true
+    value:
+      single: 9160
+      mfj: 18320
+      mfs: 9160
+      hoh: 9160
+      qss: 9160
+  dependent:
+    source: b26
+    verified: true
+    value: 2320
+  eitc_pct:
+    source: b26
+    verified: true
+    value: 0.17
+brackets:
+  main:
+    source: es26
+    verified: true
+    single:
+    - up_to: 23000
+      rate: 0.052
+    - up_to: null
+      rate: 0.0558
+    mfj:
+    - up_to: 46000
+      rate: 0.052
+    - up_to: null
+      rate: 0.0558
+    mfs: single
+    hoh: single
+unsupported:
+- when: status == 'qss'
+  message: Kansas amounts for qualifying surviving spouse are not sourced yet.
+lines:
+- id: agi
+  ref: '1'
+  label: Federal AGI
+  value: fed.line_11
+- id: ss
+  ref: A10
+  label: Social Security subtraction
+  value: fed.line_6b
+- id: ks_agi
+  ref: '3'
+  label: Kansas AGI
+  value: agi - ss
+- id: deduction
+  ref: '4'
+  label: Standard deduction
+  value: c.std
+- id: exemptions
+  ref: '5'
+  label: Exemptions
+  value: c.exemption + c.dependent * dependents
+- id: taxable
+  ref: '7'
+  label: Taxable income
+  value: pos(ks_agi - deduction - exemptions)
+- id: tax
+  ref: '8'
+  label: Tax
+  value: bracket_tax('main', taxable)
+- id: eitc
+  ref: '17'
+  label: Earned income credit
+  value: in_.federal_eitc * c.eitc_pct
+summary:
+  taxable_income: taxable
+  total_tax: tax
+  refundable_credits: eitc
+warnings:
+- when: age65 + blind > 0
+  text: The extra standard deduction for age 65 or blind is not included.
+- when: 'True'
+  text: Kansas itemized deductions, additional dependent exemptions and other adjustments are not included. Returns
+    under $100,000 use the printed tax table, which can differ by a few dollars.

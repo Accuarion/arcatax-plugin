@@ -1,0 +1,8 @@
+# Taxable 60,000 - 8,000 = 52,000. State: 585.60 + 5.40% x (52,000 - 13,900) = 2,643.
+# City: 369.36 + 489.06 + 954.75 + 3.876% x 2,000 = 1,891. School credits 63 and 21 + .228% x 40,000 = 112.
+description: single New York City resident
+return:
+  profile: { filing_status: single, taxpayer_birth_year: 1990, dependents_confirmed: true }
+  w2s: [ { box1_wages: 60000, box3_ss_wages: 60000, box5_medicare_wages: 60000 } ]
+  states: { NY: { withholding: 5000, answers: { locality: nyc } } }
+expect: { taxable: 52000, nys_tax: 2643, nyc_tax: 1891, school_fixed: 63, school_rate: 112, total_tax: 4534, refund: 641 }

@@ -1,0 +1,497 @@
+# ArcaTax - Tax Year 2026 federal parameters (Form 1040)
+#
+# Everything the engine treats as a "number the IRS can change" lives here.
+# Percentages are decimals (0.10 = 10%). `up_to: null` means "no upper limit".
+#
+# PROVENANCE
+#   [RP]   Rev. Proc. 2025-32 (IRB 2025-44), 2026 inflation adjustments as amended
+#          for the One Big Beautiful Bill Act (P.L. 119-21).
+#   [STAT] Statutory amount written into the Code by P.L. 119-21 (not in the Rev. Proc.).
+#   [SSA]  Social Security Administration announcement.
+#   [UNV]  NOT verified against a primary source when this file was written.
+#          Check these before relying on the output.
+
+metadata:
+  tax_year: 2026
+  source: "Rev. Proc. 2025-32; P.L. 119-21 (OBBBA); SSA 2026 COLA fact sheet"
+  unverified_items:
+    - "salt                                [STAT] cap/threshold per OBBBA 1%-growth rule"
+    - "charity.non_itemizer_*              [STAT] new for 2026"
+    - "charity.itemizer_floor_pct          [STAT] new for 2026"
+    - "senior_deduction                    [STAT] OBBBA 2025-2028 deduction"
+    - "passive_activity / student items    [STAT]"
+
+# --- Standard deduction [RP] ---------------------------------------------------
+standard_deduction:
+  single: 16100
+  mfj: 32200
+  mfs: 16100
+  hoh: 24150
+  qss: 32200
+
+# Additional standard deduction for age 65+ / blind, per person per condition [RP]
+additional_standard_deduction:
+  married: 1650      # MFJ, MFS, QSS
+  unmarried: 2050    # Single, HOH
+
+# Standard deduction for someone who can be claimed as a dependent (Code 63(c)(5)) [RP] sec. 4.14(2)
+dependent_standard_deduction:
+  minimum: 1350
+  earned_income_addon: 450
+
+# --- Ordinary income tax brackets [RP] ----------------------------------------
+brackets:
+  single:
+    - { up_to: 12400,  rate: 0.10 }
+    - { up_to: 50400,  rate: 0.12 }
+    - { up_to: 105700, rate: 0.22 }
+    - { up_to: 201775, rate: 0.24 }
+    - { up_to: 256225, rate: 0.32 }
+    - { up_to: 640600, rate: 0.35 }
+    - { up_to: null,   rate: 0.37 }
+  mfj:
+    - { up_to: 24800,  rate: 0.10 }
+    - { up_to: 100800, rate: 0.12 }
+    - { up_to: 211400, rate: 0.22 }
+    - { up_to: 403550, rate: 0.24 }
+    - { up_to: 512450, rate: 0.32 }
+    - { up_to: 768700, rate: 0.35 }
+    - { up_to: null,   rate: 0.37 }
+  mfs:
+    - { up_to: 12400,  rate: 0.10 }
+    - { up_to: 50400,  rate: 0.12 }
+    - { up_to: 105700, rate: 0.22 }
+    - { up_to: 201775, rate: 0.24 }
+    - { up_to: 256225, rate: 0.32 }
+    - { up_to: 384350, rate: 0.35 }   # half of the MFJ 37% threshold
+    - { up_to: null,   rate: 0.37 }
+  hoh:
+    - { up_to: 17700,  rate: 0.10 }
+    - { up_to: 67450,  rate: 0.12 }
+    - { up_to: 105700, rate: 0.22 }
+    - { up_to: 201750, rate: 0.24 }
+    - { up_to: 256200, rate: 0.32 }
+    - { up_to: 640600, rate: 0.35 }
+    - { up_to: null,   rate: 0.37 }
+  qss:
+    - { up_to: 24800,  rate: 0.10 }
+    - { up_to: 100800, rate: 0.12 }
+    - { up_to: 211400, rate: 0.22 }
+    - { up_to: 403550, rate: 0.24 }
+    - { up_to: 512450, rate: 0.32 }
+    - { up_to: 768700, rate: 0.35 }
+    - { up_to: null,   rate: 0.37 }
+
+# IRS Tax Table (rows of $25 / $50, taxed at the row midpoint) applies below this
+# taxable income; at or above it the rate schedule is used. [Form 1040 instructions]
+tax_table:
+  enabled: true
+  applies_below: 100000
+
+# --- Long-term capital gains / qualified dividends [RP] ------------------------
+# Taxable income up to `zero_rate_max` -> 0%; up to `fifteen_rate_max` -> 15%; above -> 20%.
+capital_gains:
+  zero_rate_max:
+    single: 49450
+    mfj: 98900
+    mfs: 49450
+    hoh: 66200
+    qss: 98900
+  fifteen_rate_max:
+    single: 545500
+    mfj: 613700
+    mfs: 306850
+    hoh: 579600
+    qss: 613700
+  net_capital_loss_limit:       # Schedule D line 21
+    default: 3000
+    mfs: 1500
+
+# --- Net Investment Income Tax (Form 8960) [STAT, not indexed] ------------------
+niit:
+  rate: 0.038
+  threshold:
+    single: 200000
+    mfj: 250000
+    mfs: 125000
+    hoh: 200000
+    qss: 250000
+
+# --- Taxable Social Security benefits (Form 1040 lines 6a/6b) ---------------------
+# IRC 86(c): these amounts are statutory and not inflation-indexed. Worksheet and figures: Pub. 915 (2026),
+# Worksheet 1, https://www.irs.gov/publications/p915 (read 2026-12-24).
+eitc:
+  # Amounts: Rev. Proc. 2025-32, section 4.06. Rates: 26 U.S.C. 32(b)(1).
+  # Keys are the number of qualifying children (3 means three or more). The formula at the middle of each
+  # $50 band reproduces the EIC Table in IRS Publication 596 (2026).
+  maximum_credit: {0: 664, 1: 4427, 2: 7316, 3: 8231}
+  earned_income_amount: {0: 8680, 1: 13020, 2: 18290, 3: 18290}
+  credit_rate: {0: 0.0765, 1: 0.34, 2: 0.40, 3: 0.45}
+  phaseout_rate: {0: 0.0765, 1: 0.1598, 2: 0.2106, 3: 0.2106}
+  phaseout_start: {0: 10860, 1: 23890, 2: 23890, 3: 23890}
+  phaseout_start_joint: {0: 18140, 1: 31160, 2: 31160, 3: 31160}
+  completed_phaseout: {0: 19540, 1: 51593, 2: 58629, 3: 62974}
+  completed_phaseout_joint: {0: 26820, 1: 58863, 2: 65899, 3: 70244}
+  investment_income_limit: 12200
+  table_band: 50
+  no_child_min_age: 25          # Publication 596 (2026), Rule 11: age at the end of the year
+  no_child_max_age: 64
+
+social_security_benefits:
+  base_amount:                 # worksheet line 9
+    mfj: 32000
+    default: 25000             # single, HOH, QSS, and MFS who lived apart all year
+  second_band:                 # worksheet line 11
+    mfj: 12000
+    default: 9000
+  first_rate: 0.50
+  second_rate: 0.85            # also the most that can ever be taxable, as a share of box 5
+
+# --- Health Savings Accounts (Form 8889) -----------------------------------------
+# Limits: Rev. Proc. 2025-19, https://www.irs.gov/pub/irs-drop/rp-25-19.pdf. Catch-up and the 20% additional tax:
+# IRC 223(b)(3), 223(f)(4). Lines: 2026 Instructions for Form 8889,
+# https://www.irs.gov/pub/irs-prior/i8889--2026.pdf (read 2026-12-24).
+hsa:
+  self_only_limit: 4400
+  family_limit: 8750
+  catch_up: 1000
+  catch_up_age: 55
+  additional_tax_rate: 0.20
+
+# --- Foreign tax credit without Form 1116 (Schedule 3 line 1) --------------------
+# IRC 904(j): statutory, not indexed. Conditions (passive income only, all on payee statements):
+# https://www.irs.gov/individuals/international-taxpayers/foreign-tax-credit-how-to-figure-the-credit
+# (read 2026-12-24).
+foreign_tax_credit:
+  no_form_1116_limit:
+    mfj: 600
+    default: 300
+
+# --- Foreign earned income exclusion (Form 2555) -----------------------------------
+# $132,900 for 2026: Instructions for Form 2555 (2026). Housing base 16% and standard limit 30% of it: section 911(c).
+foreign_earned_income:
+  limit: 132900
+  housing_base_pct: 0.16
+  housing_limit_pct: 0.30
+
+# --- Smaller items -----------------------------------------------------------------
+# Schedule H (2026) and its instructions: $3,000 and $1,000 tests; FUTA 0.6% after the state credit, 6% without it.
+household_employment:
+  fica_rate: 0.153
+  futa_rate: 0.006
+  futa_rate_without_state_credit: 0.06
+# Section 22 amounts are fixed by law.
+elderly_credit:
+  rate: 0.15
+  base: {single: 5000, mfj_one: 5000, mfj_both: 7500, mfs: 3750}
+  agi_floor: {single: 7500, mfj: 10000, mfs: 5000}
+# Form 8839 (2026).
+adoption_credit:
+  limit: 17670
+  refundable_limit: 5120
+  phaseout_start: 265080
+  phaseout_range: 40000
+# Section 30C for personal property: 30%, $1,000, ending for property placed in service after June 30, 2026.
+ev_charger_credit:
+  rate: 0.30
+  limit: 1000
+  last_day: 2026-06-30
+
+# --- Traditional IRA deduction (Schedule 1 line 20) -------------------------------
+# Limits and phase-out ranges: Notice 2025-67 (IR-2025-111),
+# https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500
+# Rounding ($10 up, $200 minimum) and compensation rules: Pub. 590-A Worksheet 1-2 (2026 draft). Read 2026-12-24.
+ira:
+  contribution_limit: 7500
+  catch_up: 1100
+  catch_up_age: 50
+  round_up_to: 10
+  minimum_reduced_deduction: 200
+  phaseout:                    # [start, end] of modified AGI
+    covered:
+      single: [81000, 91000]
+      hoh: [81000, 91000]
+      mfj: [129000, 149000]
+      qss: [129000, 149000]
+      mfs: [0, 10000]
+    spouse_covered_only:
+      mfj: [242000, 252000]
+      mfs: [0, 10000]
+
+# --- Payroll / self-employment [SSA, STAT] -------------------------------------
+social_security:
+  wage_base: 184500             # SSA contribution and benefit base, https://ssa.gov/oact/cola/cbb.html (read 2026-12-24)
+  employee_rate: 0.062
+  self_employed_rate: 0.124
+medicare:
+  employee_rate: 0.0145
+  self_employed_rate: 0.029
+self_employment:
+  earnings_factor: 0.9235
+  minimum_net_earnings: 400
+  deductible_fraction: 0.5
+
+# Additional Medicare Tax (Form 8959) [STAT, not indexed]
+additional_medicare:
+  rate: 0.009
+  threshold:
+    single: 200000
+    mfj: 250000
+    mfs: 125000
+    hoh: 200000
+    qss: 250000
+
+# --- SALT cap, Schedule A [STAT: OBBBA] ----------------------------------------
+# Cap = max(floor, cap - phaseout_rate * (MAGI - phaseout_threshold)). MFS gets half of each.
+salt:
+  cap: 40400
+  floor: 10000
+  phaseout_threshold: 505000
+  phaseout_rate: 0.30
+  mfs_factor: 0.5
+
+medical:
+  agi_floor_pct: 0.075
+
+charity:
+  agi_limit_pct: 0.60                 # simplified: cash + non-cash combined
+  itemizer_floor_pct: 0.005           # [STAT] 0.5%-of-AGI floor starting 2026
+  non_itemizer_cash_max:              # [STAT] new above-the-line-ish deduction for 2026
+    single: 1000
+    mfj: 2000
+    mfs: 1000
+    hoh: 1000
+    qss: 1000
+
+# --- Section 199A QBI [RP] ------------------------------------------------------
+qbi:
+  rate: 0.20
+  reit_ptp_rate: 0.20
+  wage_limit_pct: 0.50                # 50% of W-2 wages
+  wage_ubia_limit_wage_pct: 0.25      # or 25% of W-2 wages ...
+  wage_ubia_limit_ubia_pct: 0.025     # ... + 2.5% of UBIA
+  minimum_deduction: 400              # [STAT] OBBBA 199A(i); needs >= $1,000 active QBI
+  minimum_deduction_qbi_floor: 1000
+  threshold:                          # start of phase-in
+    single: 201750
+    mfj: 403500
+    mfs: 201775
+    hoh: 201750
+    qss: 403500
+  phase_in_range:                     # width of phase-in (OBBBA widened it)
+    single: 75000
+    mfj: 150000
+    mfs: 75000
+    hoh: 75000
+    qss: 150000
+
+# --- Credits [RP] ----------------------------------------------------------------
+child_tax_credit:
+  per_child: 2200
+  refundable_max_per_child: 1700
+  refundable_earned_income_floor: 2500
+  refundable_rate: 0.15
+  child_max_age: 16                   # must be under 17 at year end
+  other_dependent_credit: 500
+  phaseout_threshold:
+    mfj: 400000
+    qss: 400000
+    default: 200000
+  phaseout_per_1000: 50
+
+# --- Child and dependent care (Form 2441) -----------------------------------------
+# Source: 2026 Form 2441 and Instructions for Form 2441 (2026), "2026 Phaseout Schedule", irs.gov.
+dependent_care:
+  expense_limit_one: 3000
+  expense_limit_two: 6000
+  exclusion: 7500
+  exclusion_mfs: 3750
+  top_rate: 0.50
+  middle_rate: 0.35
+  floor_rate: 0.20
+  first_start: 15000
+  first_step: 2000
+  second_start: 75000
+  second_step: 2000
+  second_start_joint: 150000
+  second_step_joint: 4000
+  deemed_monthly_one: 250
+  deemed_monthly_two: 500
+
+# --- Education credits (Form 8863) -------------------------------------------------
+# Source: 2026 Form 8863, irs.gov.
+education_credits:
+  magi_limit: 90000
+  magi_limit_joint: 180000
+  magi_band: 10000
+  magi_band_joint: 20000
+  aotc_expense_limit: 4000
+  aotc_full_rate_expenses: 2000
+  aotc_partial_rate: 0.25
+  aotc_refundable_rate: 0.40
+  llc_expense_limit: 10000
+  llc_rate: 0.20
+
+# --- Saver's credit (Form 8880) ----------------------------------------------------
+# Source: 2026 Form 8880, line 9 table and cautions, irs.gov. AGI limits pair with the rates in order.
+savers_credit:
+  contribution_limit: 2000
+  born_no_later_than: 2008
+  rates: [0.50, 0.20, 0.10]
+  agi_limits:
+    mfj: [48500, 52500, 80500]
+    hoh: [36375, 39375, 60375]
+    default: [24250, 26250, 40250]
+
+# --- Premium tax credit (Form 8962) ------------------------------------------------
+# Sources: Rev. Proc. 2025-25 (applicable percentages) and the 2026 Instructions for Form 8962 (poverty lines,
+# Table 2; no repayment limit after 2025), irs.gov. Bands: from %, to %, first figure, last figure.
+premium_tax_credit:
+  bands:
+    - [0, 133, 0.0210, 0.0210]
+    - [133, 150, 0.0314, 0.0419]
+    - [150, 200, 0.0419, 0.0660]
+    - [200, 250, 0.0660, 0.0844]
+    - [250, 300, 0.0844, 0.0996]
+  top_figure: 0.0996
+  poverty_line:          # first person, each additional person
+    contiguous: [15650, 5500]
+    alaska: [19550, 6880]
+    hawaii: [17990, 6330]
+
+# --- OBBBA senior deduction (Schedule 1-A) [STAT, 2025-2028] -----------------------
+senior_deduction:
+  amount_per_person: 6000
+  age: 65
+  phaseout_rate: 0.06
+  phaseout_threshold:
+    mfj: 150000
+    qss: 150000
+    default: 75000
+  allowed_for_mfs: false
+
+# --- Schedule 1-A tips, overtime, car loan interest [STAT, 2025-2028] ----------------
+# 2026 draft Schedule 1-A, https://www.irs.gov/pub/irs-dft/f1040s1a--dft.pdf (read 2026-12-24).
+new_deductions:
+  tips:
+    max: {mfj: 25000, default: 25000}
+    threshold: {mfj: 300000, default: 150000}
+    per_1000: 100
+  overtime:
+    max: {mfj: 25000, default: 12500}
+    threshold: {mfj: 300000, default: 150000}
+    per_1000: 100
+  car_loan:
+    max: 10000
+    threshold: {mfj: 200000, default: 100000}
+    per_1000: 200
+
+# --- Student loan interest, IRC 221 [RP] sec. 4 (rp-25-32) ---------------------------
+student_loan_interest:
+  max: 2500
+  phaseout_start: {mfj: 175000, default: 85000}
+  phaseout_range: {mfj: 30000, default: 15000}
+
+# --- Alternative minimum tax screen [RP] ---------------------------------------------
+amt:
+  exemption: {mfj: 140200, mfs: 70100, default: 90100}
+  phaseout_start: {mfj: 1000000, mfs: 500000, default: 500000}
+  phaseout_rate: 0.50          # [STAT] P.L. 119-21
+  rate_28_over: {mfs: 122250, default: 244500}
+  low_rate: 0.26
+  high_rate: 0.28
+
+kiddie_tax:
+  unearned_income_over: 2700   # twice the $1,350 in rp-25-32
+
+gambling:
+  loss_share: 0.90             # [STAT] P.L. 119-21, from 2026 (draft 2026 Schedule A instructions)
+
+# --- Estimated tax, Forms 2210 and 1040-ES --------------------------------------------
+# Rates: https://www.irs.gov/payments/quarterly-interest-rates (read 2026-12-24). April 2027 is not announced yet and
+# is taken at the first-quarter rate.
+estimated_tax:
+  minimum_owed: 1000
+  current_year_share: 0.90
+  high_agi: {mfs: 75000, default: 150000}
+  high_agi_share: 1.10
+  due_dates: ["2026-04-15", "2026-06-15", "2026-09-15", "2027-01-15"]
+  next_due_dates: ["2027-04-15", "2027-06-15", "2027-09-15", "2028-01-18"]
+  payment_deadline: "2027-04-15"
+  rate_periods:                # each rate runs up to and including the date
+    - {through: "2026-06-30", rate: 0.06}
+    - {through: "2026-09-30", rate: 0.07}
+    - {through: "2026-12-31", rate: 0.07}
+    - {through: "2027-04-15", rate: 0.08}
+
+# --- Passive activity loss allowance, Form 8582 [STAT, not indexed] -----------------
+passive_activity:
+  rental_allowance: 25000
+  phaseout_start_magi: 100000
+  phaseout_rate: 0.50
+  mfs_allowance: 0                    # assumes MFS lived with spouse
+
+# --- Schedule C -------------------------------------------------------------------
+business:
+  meals_deductible_pct: 0.50
+  simplified_home_office_rate: 5
+  simplified_home_office_max_sqft: 300
+  # Business standard mileage, dollars per mile. The IRS raised the 2026 rate mid-year, so miles are kept by half-year.
+  standard_mileage_rate_h1: 0.725     # miles driven Jan 1 - Jun 30, 2026: Notice 2026-10, sec. 3 (IR-2025-128)
+  standard_mileage_rate_h2: 0.76      # miles driven Jul 1 - Dec 31, 2026: Announcement 2026-11, I.R.B. 2026-29 (IR-2026-29)
+
+# --- Retirement plan limits for self-employed ------------------------------------------
+retirement:
+  sep_and_solo_employer_pct_of_net_se: 0.20   # Pub. 560 rate table: a 25% plan rate is 20% of net SE earnings
+  section_415c_limit: 72000                   # Notice 2025-67, section 415(c)(1)(A)
+  elective_deferral_limit: 24500              # Notice 2025-67, section 402(g)(1)
+
+# --- Retirement distributions, Form 1099-R ------------------------------------------------
+# Additional tax on early distributions: IRC 72(t)(1) (10%) and 72(t)(6) (25%, SIMPLE IRA in the first two
+# years of participation). Source: Instructions for Form 5329 (2025), https://www.irs.gov/instructions/i5329
+# [STAT; 2025 instructions; recheck against the 2026 edition].
+# When code 1 is correct on every 1099-R and the 10% is owed on the full taxable amount, Form 5329 is not
+# required: the tax goes directly on Schedule 2 line 5 (Form 5329 instructions, "Who Must File").
+# Schedule 2 line 5 -> Schedule 2 line 21 -> Form 1040 line 23 (checked on the 2026 Schedule 2; line 8 was the 2025 number).
+#
+# Box 7 distribution codes and permitted pairings: Table 1, "Guide to Distribution Codes", Instructions for
+# Forms 1099-R and 5498 (2026), https://www.irs.gov/instructions/i1099r (PDF at irs.gov/pub/irs-pdf/i1099r.pdf,
+# dated June 2026). Recheck if the IRS revises it.
+retirement_distributions:
+  early_distribution_additional_tax_rate: 0.10     # code 1, no exception claimed
+  simple_ira_first_two_years_rate: 0.25            # code S, no exception claimed
+  no_additional_tax_codes: ["2", "3", "4", "7", "G"]
+  modelled_codes: ["1", "2", "3", "4", "7", "G", "S"]
+  # code: codes it may be combined with (Table 1). An empty list means it must appear alone.
+  codes:
+    "1": ["8", "B", "D", "K", "L", "M", "P"]
+    "2": ["8", "B", "D", "K", "L", "M", "P"]
+    "3": ["D"]
+    "4": ["8", "A", "B", "D", "G", "H", "K", "L", "M", "P", "Y"]
+    "5": []
+    "6": ["W"]
+    "7": ["A", "B", "D", "K", "L", "M", "Y"]
+    "8": ["1", "2", "4", "B", "J", "K"]
+    "9": []
+    "A": ["4", "7"]
+    "B": ["1", "2", "4", "7", "8", "G", "L", "M", "P", "U"]
+    "C": ["D"]
+    "D": ["1", "2", "3", "4", "7", "C"]
+    "E": []
+    "F": []
+    "G": ["4", "B", "K"]
+    "H": ["4"]
+    "J": ["8", "P", "S"]
+    "K": ["1", "2", "4", "7", "8", "G", "Y"]
+    "L": ["1", "2", "4", "7", "B"]
+    "M": ["1", "2", "4", "7", "B"]
+    "N": []
+    "P": ["1", "2", "4", "B", "J"]
+    "Q": []
+    "R": []
+    "S": ["J"]
+    "T": []
+    "U": ["B"]
+    "W": ["6"]
+    "Y": ["4", "7", "K"]
+  must_pair: {"Y": ["4", "7", "K"]}               # code Y is never used alone

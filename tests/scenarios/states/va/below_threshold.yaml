@@ -1,0 +1,7 @@
+description: single, under the filing threshold
+return:
+  profile: { filing_status: single, taxpayer_birth_year: 1990, dependents_confirmed: true }
+  w2s: [ { box1_wages: 11000, box3_ss_wages: 11000, box5_medicare_wages: 11000 } ]
+  states: { VA: { withholding: 0, answers: {  } } }
+expect:
+  total_tax: 0

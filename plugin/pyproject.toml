@@ -1,0 +1,12 @@
+[project]
+name = "arcatax-plugin"
+version = "0.1.0"
+description = "Runtime packages for the ArcaTax Claude plugin. The ArcaTax code itself is in src/ beside this file."
+requires-python = ">=3.11,<3.15"
+dependencies = [
+    "mcp>=1.10,<2",
+    "pydantic>=2.7.0",
+    "pyyaml>=6.0",
+    "pypdf>=4.0.0",
+    "pdfplumber>=0.11",
+]

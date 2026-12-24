@@ -1,0 +1,102 @@
+# ArcaTax - Form 1065 rules used by the business interview (tax year 2026 returns)
+#
+# PROVENANCE
+#   [F2026] Final 2026 Form 1065 and Schedule K-1 (read 2026-12-19).
+#   [I2025] Instructions for Form 1065 (2025), PDF https://www.irs.gov/pub/irs-pdf/i1065.pdf, the latest published.
+#           Recheck every [I2025] item when the 2026 instructions are published.
+#   [REG]   Treasury regulation text (read via Cornell LII).
+#   [UNV]   Not verified against a primary source. Never shown to users as fact.
+
+metadata:
+  form: "1065"
+  entity: "partnership"
+  tax_year: 2026
+  instructions_year: 2025          # the code refuses to show mailing addresses unless this equals tax_year
+  written: "2026-12-19"
+  sources:
+    reg_301_6011_3: "https://www.law.cornell.edu/cfr/text/26/301.6011-3"
+    i1065: "https://www.irs.gov/instructions/i1065"
+
+efile_mandate:
+  # [REG] Treas. Reg. 301.6011-3(a), (b), (c), (d); [I2025] "Electronic Filing"
+  threshold_returns: 10
+  partner_threshold: 100            # [REG] more than 100 partners at any time in the year must e-file whatever the count
+  counted: "returns of any type the partnership is required to file during the calendar year ending with or within its tax year: information returns (each Form W-2 and each Form 1099 counts), income tax, employment tax and excise tax returns"
+  not_counted: "schedules attached to the partnership return, such as Schedules K-1"
+  asset_size_exception: false
+  cross_entity_aggregation: false
+  paper_when_required: "treated as a failure to file the return in the manner required, for the penalties that apply to information returns (Reg. 301.6011-3)"
+  count_own_return: true            # cautious reading [UNV]
+  close_margin: 2
+  exceptions:
+    - "a hardship waiver granted by the IRS (Reg. 301.6011-3(b))"
+    - "the religious exemption (Notice 2024-18): write 'Religious Exemption' at the top of page 1 and file on paper"
+    - "IRS systems do not support electronic filing of the return (Reg. 301.6011-3(b))"
+    - "bankruptcy returns and returns with pre-computed penalty and interest"
+
+hardship_waiver:
+  # [I2025] "Exclusions From Electronic Filing"
+  standard: "undue hardship; the cost of e-filing compared with paper is the principal factor"   # [REG]
+  request: "a written request"
+  heading: "Form 1065 e-file Waiver Request"
+  contents:
+    - "what the IRS asks for is on its page 'Guidance on waivers for partnerships unable to meet e-file requirements' (IRS.gov); ask the e-Help Desk if unsure"
+  mail_to: "Internal Revenue Service, Ogden Submission Processing Center, Attn: Form 1065 e-file Waiver Request, Stop 1057, Ogden, UT 84201"
+  fax: "877-477-0575"
+  help: "IRS e-Help Desk, 866-255-0654"
+  timing: "before the return is due; ask the e-Help Desk how early"
+  scope: "ask the e-Help Desk which years an approval covers"
+  response: "in writing"
+  caveat: "These details come from the 2025 instructions. Confirm them with the e-Help Desk before sending."
+
+due_date:
+  # [I2025] "When To File"
+  rule: "15th day of the 3rd month after the end of the tax year; next business day if that is a weekend or legal holiday"
+  calendar_year_2026: "2027-03-15"   # a Monday
+
+where_to_file:
+  # [I2025] "Where To File"
+  group_east:
+    states: [CT, DE, DC, GA, IL, IN, KY, ME, MD, MA, MI, NH, NJ, NY, NC, OH, PA, RI, SC, TN, VT, VA, WV, WI]
+    under_10m_no_m3: "Department of the Treasury, Internal Revenue Service Center, Kansas City, MO 64999-0011"
+    otherwise: "Department of the Treasury, Internal Revenue Service Center, Ogden, UT 84201-0011"
+  group_west:
+    states: [AL, AK, AZ, AR, CA, CO, FL, HI, ID, IA, KS, LA, MN, MS, MO, MT, NE, NV, NM, ND, OK, OR, SD, TX, UT, WA, WY]
+    any: "Department of the Treasury, Internal Revenue Service Center, Ogden, UT 84201-0011"
+  foreign_or_territory: "Internal Revenue Service, P.O. Box 409101, Ogden, UT 84409"
+  assets_threshold: 10000000
+
+computation:
+  meals_deductible_fraction: 0.5      # [I2025] "Meals": "only 50% of the amount otherwise allowable"
+  q4_receipts_limit: 250000           # [F2026] Schedule B question 4a: "less than $250,000"
+  q4_assets_limit: 1000000            # [F2026] Schedule B question 4b: "less than $1 million"
+  schedule_b1_share: 0.5              # [F2026] Schedule B question 2b: "an interest of 50% or more"
+  # Total receipts (Question 4, [I2025]): line 1a; page 1 lines 4-7; Schedule K lines 3a, 5, 6a, 7; income or net gain on
+  # Schedule K lines 8, 9a, 10, 11; Form 8825 income.
+  proration: "calendar day convention: a change counts at the end of the day it happens (Treas. Reg. 1.706-4(c))"   # [REG]
+  rounding: "whole dollars; shares made to add up by largest remainder, ties to the partner added first (owner-approved 2026-12-19)"
+  item_j_decimals: 4
+
+filing_guide:
+  line_numbers_note: "Line numbers for Form 1065 and Schedule K-1 were checked against the final 2026 forms. Related forms and schedules, and the instructions, still follow the versions available in December 2026; confirm those before filing."
+  forms_url: "https://www.irs.gov/Form1065"
+  you_write: >-
+    The partnership's name, EIN, address and business code; each partner's name, identifying number and address on their
+    Schedule K-1; the signature of a partner or LLC member and the date; any bank details. ArcaTax never stores these.
+  k1_copies: "Attach a copy of each Schedule K-1 to the Form 1065 filed with the IRS, keep a copy for the partnership's records, and give each partner a copy by the due date of the return."
+  state_returns: "State returns are not covered by ArcaTax. Your state may require its own partnership return."
+  not_computed:
+    - "Form 4562 (depreciation) is not prepared by ArcaTax; the depreciation figures are yours and the form must be attached when required."
+    - "Schedule K line 14c (gross nonfarm income) is left for you. It matters only to a partner who uses the nonfarm optional method for self-employment tax."
+    - "Schedules K-2 and K-3 (international items). Many small domestic partnerships meet an exception; check the instructions."
+  questions_for_you: >-
+    Questions 3a, 7 to 9, 10d, 11 to 13, 15 to 32 are yours to answer. Two come up often: question 16 (payments that need a
+    Form 1099) and question 24 (interest expense limit; usually No for a small business that is not a tax shelter).
+  representative: >-
+    If question 33 is No, the form asks for a partnership representative: the one person who can act for the partnership in an
+    IRS audit and bind every partner. That person needs a substantial presence in the United States. Agree on who it is, then
+    write their name, US address and phone number on the form yourself; ArcaTax never stores them. A partnership whose partners
+    are all individuals and that issues 100 or fewer Schedules K-1 can usually answer Yes instead and opt out of those audit
+    rules, but only on a return filed on time and with Schedule B-2 attached. ArcaTax does not prepare Schedule B-2. Ask a tax
+    professional which answer fits.
+  extension: "Form 7004 extends the time to file (not to pay). ArcaTax does not prepare it."

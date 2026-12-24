@@ -1,0 +1,44 @@
+state: AZ
+name: Arizona
+tax_year: 2026
+income_tax: true
+forms: ["140"]
+sources:
+  std: { title: "A.R.S. 43-1041", url: "https://www.azleg.gov/ars/43/01041.htm" }
+  hb4168: { title: "2026 HB4168 summary (Chapter 140)", url: "https://www.azleg.gov/legtext/57leg/2R/summary/H.HB4168_061726_SIGNED.pdf" }
+  dep: { title: "A.R.S. 43-1073.01", url: "https://www.azleg.gov/ars/43/01073-01.htm" }
+  f140: { title: "2025 Form 140", url: "https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2025_140_f.pdf" }
+  i140: { title: "2025 Form 140 booklet", url: "https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2025_140Booklet.pdf" }
+unverified:
+  - "2026 inflation-adjusted standard deduction is not published; statutory base amounts are used."
+  - "Tax rate and age 65 and blind exemptions come from 2025 forms."
+inputs:
+  itemize: { type: bool, ask: "Will you itemize deductions on your Arizona return?", default: false }
+  military_pension: { type: money, ask: "Uniformed services retired pay included in federal AGI?", default: 0 }
+  other_gov_pension: { type: bool, ask: "Did you receive an Arizona or US government civil service pension in 2026?" }
+  tips_ot_senior: { type: money, ask: "Total federal deduction for qualified tips, overtime and the senior deduction?", default: 0 }
+  charity: { type: money, ask: "Charitable contributions in 2026 (if not itemizing)?", default: 0 }
+constants:
+  std_deduction: { source: std, verified: false, value: { single: 15750, mfj: 31500, mfs: 15750, hoh: 23625, qss: 23625 } }
+  charity_cap: { source: hb4168, verified: true, value: { single: 1000, mfj: 2000, mfs: 1000, hoh: 1000, qss: 1000 } }
+  rate: { source: f140, verified: false, value: 0.025 }
+  age65: { source: i140, verified: false, value: 2100 }
+  blind: { source: i140, verified: false, value: 1500 }
+unsupported:
+  - { when: "in_.itemize", message: "Arizona itemized deductions are not supported yet." }
+  - { when: "in_.other_gov_pension", message: "The Arizona government pension subtraction is not supported yet." }
+lines:
+  - { id: agi, ref: "12", label: "Federal AGI", value: "fed.line_11" }
+  - { id: subs, ref: "29-36", label: "Subtractions", value: "fed.line_6b + in_.military_pension + in_.tips_ot_senior" }
+  - { id: exempt, ref: "38-39", label: "Exemptions", value: "c.age65 * age65 + c.blind * blind" }
+  - { id: azagi, ref: "42", label: "Arizona AGI", value: "pos(agi - subs - exempt)" }
+  - { id: ded, ref: "43-44", label: "Standard deduction", value: "c.std_deduction + min(in_.charity, c.charity_cap)" }
+  - { id: taxable, ref: "45", label: "Taxable income", value: "pos(azagi - ded)" }
+  - { id: tax, ref: "46", label: "Tax", value: "taxable * c.rate" }
+  - { id: factor, ref: "49w", label: "Dependent credit phase-out factor", value: "pos(1 - 0.05 * ceil(pos(agi - (400000 if status == 'mfj' else 200000)) / 1000))", round: false }
+  - { id: depcredit, ref: "49", label: "Dependent tax credit", value: "min(tax, (125 * dependents_under(17) + 25 * (dependents - dependents_under(17))) * factor)" }
+  - { id: total, ref: "52", label: "Balance of tax", value: "tax - depcredit" }
+summary: { taxable_income: taxable, total_tax: total, refundable_credits: null }
+warnings:
+  - { when: "fed.line_7 > 0", text: "The 25% Arizona long-term capital gain subtraction is not computed." }
+  - { when: "True", text: "The family income tax credit and other Arizona additions, subtractions and credits are not computed." }

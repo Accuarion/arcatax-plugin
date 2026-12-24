@@ -1,0 +1,19 @@
+description: single renter
+return:
+  profile:
+    filing_status: single
+    taxpayer_birth_year: 1990
+    dependents_confirmed: true
+  w2s:
+  - box1_wages: 60000
+    box3_ss_wages: 60000
+    box5_medicare_wages: 60000
+  states:
+    MA:
+      withholding: 0
+      answers:
+        rent_paid: 24000
+expect:
+  rent: 4000
+  taxable: 51600
+  total_tax: 2580

@@ -1,0 +1,159 @@
+state: ME
+name: Maine
+tax_year: 2026
+income_tax: true
+forms:
+- 1040ME
+sources:
+  rs26:
+    title: 2026 individual income tax rate schedules
+    url: https://www1.maine.gov/revenue/sites/maine.gov.revenue/files/2026-05/ind_tax_rate_sched_2026_rev.pdf
+  es26:
+    title: 2026 Form 1040ES-ME
+    url: https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/26_1040es_fillable.pdf
+  pe26:
+    title: 2026 personal exemption phaseout worksheet
+    url: https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/26_1040es_pers_exempt_phaseout_wksht.pdf
+  s1s:
+    title: 2023 Schedule 1S subtractions
+    url: https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/23_1040me_sched_1s.pdf
+unverified:
+- Social Security and U.S. bond interest subtractions are confirmed on the 2023 schedule only.
+inputs:
+  us_bond_interest:
+    type: money
+    ask: Interest from U.S. government bonds?
+    default: 0
+constants:
+  std:
+    source: rs26
+    verified: true
+    value:
+      single: 15700
+      mfj: 31400
+      mfs: 15700
+      hoh: 23550
+      qss: 31400
+  extra:
+    source: rs26
+    verified: true
+    value:
+      single: 2050
+      mfj: 1650
+      mfs: 1650
+      hoh: 2050
+      qss: 1650
+  std_limit:
+    source: es26
+    verified: true
+    value: 102250
+  exemption:
+    source: pe26
+    verified: true
+    value: 5300
+  exemption_start:
+    source: pe26
+    verified: true
+    value:
+      single: 341000
+      mfj: 409150
+      mfs: 204575
+      hoh: 375050
+      qss: 409150
+  exemption_range:
+    source: pe26
+    verified: true
+    value:
+      single: 125000
+      mfj: 125000
+      mfs: 62500
+      hoh: 125000
+      qss: 125000
+  surtax_start:
+    source: rs26
+    verified: true
+    value:
+      single: 1000000
+      mfj: 1500000
+      mfs: 750000
+      hoh: 1500000
+      qss: 1500000
+  surtax_rate:
+    source: rs26
+    verified: true
+    value: 0.02
+brackets:
+  main:
+    source: rs26
+    verified: true
+    single:
+    - up_to: 27400
+      rate: 0.058
+    - up_to: 64850
+      rate: 0.0675
+    - up_to: null
+      rate: 0.0715
+    mfj:
+    - up_to: 54850
+      rate: 0.058
+    - up_to: 129750
+      rate: 0.0675
+    - up_to: null
+      rate: 0.0715
+    mfs: single
+    hoh:
+    - up_to: 41100
+      rate: 0.058
+    - up_to: 97300
+      rate: 0.0675
+    - up_to: null
+      rate: 0.0715
+    qss: mfj
+unsupported:
+- when: fed.line_11 - fed.line_6b > c.std_limit
+  message: Maine reduces the deduction above $102,250 of income and that worksheet is not sourced yet.
+lines:
+- id: agi
+  ref: '14'
+  label: Federal AGI
+  value: fed.line_11
+- id: subtractions
+  ref: 15b
+  label: Social Security and U.S. interest
+  value: fed.line_6b + in_.us_bond_interest
+- id: me_agi
+  ref: '16'
+  label: Maine AGI
+  value: agi - subtractions
+- id: deduction
+  ref: '17'
+  label: Standard deduction
+  value: c.std + c.extra * (age65 + blind)
+- id: exemption
+  ref: '18'
+  label: Personal exemption
+  value: c.exemption * people * (1 - min(1, pos(me_agi - c.exemption_start) / c.exemption_range))
+- id: taxable
+  ref: '19'
+  label: Taxable income
+  value: pos(me_agi - deduction - exemption)
+- id: tax
+  ref: '20'
+  label: Tax
+  value: bracket_tax('main', taxable)
+- id: surtax
+  ref: 20a
+  label: Surcharge
+  value: pos(taxable - c.surtax_start) * c.surtax_rate
+- id: total
+  ref: '24'
+  label: Total tax
+  value: tax + surtax
+summary:
+  taxable_income: taxable
+  total_tax: total
+  refundable_credits: null
+warnings:
+- when: 'True'
+  text: Itemized deductions, pension deduction, dependent exemption credit, earned income credit and property tax
+    fairness credit are not included.

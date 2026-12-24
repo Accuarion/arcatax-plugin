@@ -1,0 +1,1014 @@
+{
+ "_comment": "Where each figure goes on the final 2026 Form 1065 and Schedule K-1. `description` is the IRS's own text for the field; the filler refuses the form if it differs. `check` is the checkbox state. Positions were checked on rendered pages. Rebuild and recheck every year.",
+ "forms": {
+  "1065": {
+   "p1.F": {
+    "field": "topmostSubform[0].Page1[0].f1_16[0]",
+    "description": "F. Total assets (see instructions). $."
+   },
+   "p1.I": {
+    "field": "topmostSubform[0].Page1[0].f1_18[0]",
+    "description": "I. Number of Schedules K-1. Attach one for each person who was a partner at any time during the tax year:"
+   },
+   "h.cash": {
+    "field": "topmostSubform[0].Page1[0].c1_6[0]",
+    "description": "",
+    "check": "/1"
+   },
+   "h.accrual": {
+    "field": "topmostSubform[0].Page1[0].c1_6[1]",
+    "description": "",
+    "check": "/2"
+   },
+   "p1.1a": {
+    "field": "topmostSubform[0].Page1[0].f1_19[0]",
+    "description": "Caution: Include only trade or business income and expenses on lines 1a through 23 below. See instructions for more information. Income. 1a. Gross receipts or sales."
+   },
+   "p1.1b": {
+    "field": "topmostSubform[0].Page1[0].f1_20[0]",
+    "description": "1b. Less returns and allowances."
+   },
+   "p1.1c": {
+    "field": "topmostSubform[0].Page1[0].f1_21[0]",
+    "description": "1c. Balance."
+   },
+   "p1.2": {
+    "field": "topmostSubform[0].Page1[0].f1_22[0]",
+    "description": "2. Cost of goods sold (attach Form 1125-A)."
+   },
+   "p1.3": {
+    "field": "topmostSubform[0].Page1[0].f1_23[0]",
+    "description": "3. Gross profit. Subtract line 2 from line 1c."
+   },
+   "p1.4": {
+    "field": "topmostSubform[0].Page1[0].f1_24[0]",
+    "description": "4. Ordinary income (loss) from other partnerships, estates, and trusts (attach statement)."
+   },
+   "p1.5": {
+    "field": "topmostSubform[0].Page1[0].f1_25[0]",
+    "description": "5. Net farm profit (loss) (attach Schedule F (Form 1040))."
+   },
+   "p1.6": {
+    "field": "topmostSubform[0].Page1[0].f1_26[0]",
+    "description": "6. Net gain (loss) from Form 4797, Part I I, line 19 (attach Form 4797)."
+   },
+   "p1.7": {
+    "field": "topmostSubform[0].Page1[0].f1_27[0]",
+    "description": "7. Other income (loss) (attach statement)."
+   },
+   "p1.8": {
+    "field": "topmostSubform[0].Page1[0].f1_28[0]",
+    "description": "8. Total income (loss). Combine lines 3 through 7."
+   },
+   "p1.9": {
+    "field": "topmostSubform[0].Page1[0].f1_29[0]",
+    "description": "Deductions (see instructions for limitations). 9. Salaries and wages (other than to partners) (less employment credits)."
+   },
+   "p1.10": {
+    "field": "topmostSubform[0].Page1[0].f1_30[0]",
+    "description": "10. Guaranteed payments to partners."
+   },
+   "p1.11": {
+    "field": "topmostSubform[0].Page1[0].f1_31[0]",
+    "description": "11. Repairs and maintenance."
+   },
+   "p1.12": {
+    "field": "topmostSubform[0].Page1[0].f1_32[0]",
+    "description": "12. Bad debts."
+   },
+   "p1.13": {
+    "field": "topmostSubform[0].Page1[0].f1_33[0]",
+    "description": "13. Rent."
+   },
+   "p1.14": {
+    "field": "topmostSubform[0].Page1[0].f1_34[0]",
+    "description": "14. Taxes and licenses."
+   },
+   "p1.15": {
+    "field": "topmostSubform[0].Page1[0].f1_35[0]",
+    "description": "15. Interest (see instructions)."
+   },
+   "p1.16a": {
+    "field": "topmostSubform[0].Page1[0].f1_36[0]",
+    "description": "16a. Depreciation (if required, attach Form 4562)."
+   },
+   "p1.16b": {
+    "field": "topmostSubform[0].Page1[0].f1_37[0]",
+    "description": "16b. Less depreciation reported on Form 1125-A and elsewhere on return."
+   },
+   "p1.16c": {
+    "field": "topmostSubform[0].Page1[0].f1_38[0]",
+    "description": "16c. Amount of line 16a less 16b."
+   },
+   "p1.17": {
+    "field": "topmostSubform[0].Page1[0].f1_39[0]",
+    "description": "17. Depletion (Do not deduct oil and gas depletion.)."
+   },
+   "p1.18": {
+    "field": "topmostSubform[0].Page1[0].f1_40[0]",
+    "description": "18. Retirement plans, etc."
+   },
+   "p1.19": {
+    "field": "topmostSubform[0].Page1[0].f1_41[0]",
+    "description": "19. Employee benefit programs."
+   },
+   "p1.20": {
+    "field": "topmostSubform[0].Page1[0].f1_42[0]",
+    "description": "20. Energy efficient commercial buildings deduction (attach Form 7205)."
+   },
+   "p1.21": {
+    "field": "topmostSubform[0].Page1[0].f1_43[0]",
+    "description": "21. Other deductions (attach statement)."
+   },
+   "p1.22": {
+    "field": "topmostSubform[0].Page1[0].f1_44[0]",
+    "description": "22. Total deductions. Add the amounts shown in the far right column for lines 9 through 21."
+   },
+   "p1.23": {
+    "field": "topmostSubform[0].Page1[0].f1_45[0]",
+    "description": "23. Ordinary business income (loss). Subtract line 22 from line 8."
+   },
+   "p1.24": {
+    "field": "topmostSubform[0].Page1[0].f1_46[0]",
+    "description": "Tax and Payment. 24. Interest due under the look-back method—completed long-term contracts (attach Form 8697)."
+   },
+   "p1.25": {
+    "field": "topmostSubform[0].Page1[0].f1_47[0]",
+    "description": "25. Interest due under the look-back method—income forecast method (attach Form 8866)."
+   },
+   "p1.26": {
+    "field": "topmostSubform[0].Page1[0].f1_48[0]",
+    "description": "26. B B A A A R imputed underpayment (see instructions)."
+   },
+   "p1.27": {
+    "field": "topmostSubform[0].Page1[0].f1_49[0]",
+    "description": "27. Other taxes (see instructions)."
+   },
+   "p1.28": {
+    "field": "topmostSubform[0].Page1[0].f1_50[0]",
+    "description": "28. Total balance due. Add lines 24 through 27."
+   },
+   "p1.29": {
+    "field": "topmostSubform[0].Page1[0].f1_51[0]",
+    "description": "29. Elective payment election amount from Form 3800."
+   },
+   "p1.30": {
+    "field": "topmostSubform[0].Page1[0].f1_52[0]",
+    "description": "30. Payment (see instructions)."
+   },
+   "p1.31": {
+    "field": "topmostSubform[0].Page1[0].f1_53[0]",
+    "description": "31. Amount owed. If the sum of line 29 and line 30 is smaller than line 28, enter amount owed."
+   },
+   "p1.32a": {
+    "field": "topmostSubform[0].Page1[0].f1_54[0]",
+    "description": "32a. Overpayment. If the sum of line 29 and line 30 is larger than line 28, enter overpayment."
+   },
+   "b1.general_partnership": {
+    "field": "topmostSubform[0].Page2[0].c2_1[0]",
+    "description": "",
+    "check": "/1"
+   },
+   "b1.limited_partnership": {
+    "field": "topmostSubform[0].Page2[0].c2_1[1]",
+    "description": "",
+    "check": "/2"
+   },
+   "b1.llc": {
+    "field": "topmostSubform[0].Page2[0].c2_1[2]",
+    "description": "",
+    "check": "/3"
+   },
+   "b1.llp": {
+    "field": "topmostSubform[0].Page2[0].c2_1[3]",
+    "description": "",
+    "check": "/4"
+   },
+   "b2a.no": {
+    "field": "topmostSubform[0].Page2[0].c2_2[1]",
+    "description": "",
+    "check": "/2"
+   },
+   "b2b.yes": {
+    "field": "topmostSubform[0].Page2[0].c2_3[0]",
+    "description": "",
+    "check": "/1"
+   },
+   "b4.yes": {
+    "field": "topmostSubform[0].Page2[0].c2_6[0]",
+    "description": "",
+    "check": "/1"
+   },
+   "b4.no": {
+    "field": "topmostSubform[0].Page2[0].c2_6[1]",
+    "description": "",
+    "check": "/2"
+   },
+   "k.1": {
+    "field": "topmostSubform[0].Page5[0].f5_1[0]",
+    "description": "Page 5. Schedule K. Partners’ Distributive Share Items. Income (Loss). 1. Ordinary business income (loss) (page 1, line 23). Total amount."
+   },
+   "k.2": {
+    "field": "topmostSubform[0].Page5[0].f5_2[0]",
+    "description": "2. Net rental real estate income (loss) (attach Form 8825)."
+   },
+   "k.3a": {
+    "field": "topmostSubform[0].Page5[0].f5_3[0]",
+    "description": "3a. Other gross rental income (loss)."
+   },
+   "k.3b": {
+    "field": "topmostSubform[0].Page5[0].f5_4[0]",
+    "description": "3b. Expenses from other rental activities (attach statement)."
+   },
+   "k.3c": {
+    "field": "topmostSubform[0].Page5[0].f5_5[0]",
+    "description": "3c. Other net rental income (loss). Subtract line 3b from line 3a."
+   },
+   "k.4a": {
+    "field": "topmostSubform[0].Page5[0].f5_6[0]",
+    "description": "4a. Guaranteed payment for services."
+   },
+   "k.4b": {
+    "field": "topmostSubform[0].Page5[0].f5_7[0]",
+    "description": "4b. Guaranteed payments for capital."
+   },
+   "k.4c": {
+    "field": "topmostSubform[0].Page5[0].f5_8[0]",
+    "description": "4c. Total guaranteed payments. Add lines 4a and 4b."
+   },
+   "k.5": {
+    "field": "topmostSubform[0].Page5[0].f5_9[0]",
+    "description": "5. Interest income."
+   },
+   "k.6a": {
+    "field": "topmostSubform[0].Page5[0].f5_10[0]",
+    "description": "6a. Ordinary dividends."
+   },
+   "k.6b": {
+    "field": "topmostSubform[0].Page5[0].f5_11[0]",
+    "description": "6b. Qualified dividends."
+   },
+   "k.6c": {
+    "field": "topmostSubform[0].Page5[0].f5_12[0]",
+    "description": "6c. Dividend equivalents."
+   },
+   "k.7": {
+    "field": "topmostSubform[0].Page5[0].f5_13[0]",
+    "description": "7. Royalties."
+   },
+   "k.8": {
+    "field": "topmostSubform[0].Page5[0].f5_14[0]",
+    "description": "8. Net short-term capital gain (loss) (attach Schedule D (Form 1065))."
+   },
+   "k.9a": {
+    "field": "topmostSubform[0].Page5[0].f5_15[0]",
+    "description": "9a. Net long-term capital gain (loss) (attach Schedule D (Form 1065))."
+   },
+   "k.9b": {
+    "field": "topmostSubform[0].Page5[0].f5_16[0]",
+    "description": "9b. Collectibles (28%) gain (loss)."
+   },
+   "k.9c": {
+    "field": "topmostSubform[0].Page5[0].f5_17[0]",
+    "description": "9c. Unrecaptured section 1250 gain (attach statement)."
+   },
+   "k.10": {
+    "field": "topmostSubform[0].Page5[0].f5_18[0]",
+    "description": "10. Net section 1231 gain (loss) (attach Form 4797)."
+   },
+   "k.11": {
+    "field": "topmostSubform[0].Page5[0].f5_20[0]",
+    "description": "11. Amount."
+   },
+   "k.12": {
+    "field": "topmostSubform[0].Page5[0].f5_21[0]",
+    "description": "Deductions. 12. Section 179 deduction (attach Form 4562)."
+   },
+   "k.13a": {
+    "field": "topmostSubform[0].Page5[0].f5_22[0]",
+    "description": "13a. Cash contributions."
+   },
+   "k.13b": {
+    "field": "topmostSubform[0].Page5[0].f5_23[0]",
+    "description": "13b. Noncash contributions."
+   },
+   "k.13c": {
+    "field": "topmostSubform[0].Page5[0].f5_24[0]",
+    "description": "13c. Investment interest expense."
+   },
+   "k.13d": {
+    "field": "topmostSubform[0].Page5[0].f5_26[0]",
+    "description": "13d(2). Amount:"
+   },
+   "k.13e": {
+    "field": "topmostSubform[0].Page5[0].f5_28[0]",
+    "description": "13e. Amount."
+   },
+   "k.14a": {
+    "field": "topmostSubform[0].Page5[0].f5_29[0]",
+    "description": "Self-Employment. 14a. Net earnings (loss) from self-employment."
+   },
+   "k.14b": {
+    "field": "topmostSubform[0].Page5[0].f5_30[0]",
+    "description": "14b. Gross farming or fishing income."
+   },
+   "k.14c": {
+    "field": "topmostSubform[0].Page5[0].f5_31[0]",
+    "description": "14c. Gross nonfarm income."
+   },
+   "k.18a": {
+    "field": "topmostSubform[0].Page5[0].f5_47[0]",
+    "description": "Other Information. 18a. Tax-exempt interest income."
+   },
+   "k.18b": {
+    "field": "topmostSubform[0].Page5[0].f5_48[0]",
+    "description": "18b. Other tax-exempt income."
+   },
+   "k.18c": {
+    "field": "topmostSubform[0].Page5[0].f5_49[0]",
+    "description": "18c. Nondeductible expenses."
+   },
+   "k.19a": {
+    "field": "topmostSubform[0].Page5[0].f5_50[0]",
+    "description": "19a. Distributions of cash and marketable securities."
+   },
+   "k.19b": {
+    "field": "topmostSubform[0].Page5[0].f5_51[0]",
+    "description": "19b. Distributions of other property."
+   },
+   "k.20a": {
+    "field": "topmostSubform[0].Page5[0].f5_52[0]",
+    "description": "20a. Investment income."
+   },
+   "k.20b": {
+    "field": "topmostSubform[0].Page5[0].f5_53[0]",
+    "description": "20b. Investment expenses."
+   },
+   "k.21": {
+    "field": "topmostSubform[0].Page5[0].f5_55[0]",
+    "description": "21. Total foreign taxes paid or accrued."
+   },
+   "an.1": {
+    "field": "topmostSubform[0].Page6[0].f6_1[0]",
+    "description": "Page 6. Analysis of Net Income (Loss) per Return. 1. Net income (loss). Combine Schedule K, lines 1 through 11. From the result, subtract the sum of Schedule K, lines 12 through 13e, and 21."
+   },
+   "an.2a.active": {
+    "field": "topmostSubform[0].Page6[0].Table_Line2[0].BodyRowA[0].f6_3[0]",
+    "description": "Row: 2a. General partners. Column: (i i) Individual (active)."
+   },
+   "an.2a.passive": {
+    "field": "topmostSubform[0].Page6[0].Table_Line2[0].BodyRowA[0].f6_4[0]",
+    "description": "Row: 2a. General partners. Column: (i i i) Individual (passive)."
+   },
+   "an.2b.active": {
+    "field": "topmostSubform[0].Page6[0].Table_Line2[0].BodyRowB[0].f6_9[0]",
+    "description": "Row: 2b. Limited partners. Column: (i i) Individual (active)."
+   },
+   "an.2b.passive": {
+    "field": "topmostSubform[0].Page6[0].Table_Line2[0].BodyRowB[0].f6_10[0]",
+    "description": "Row: 2b. Limited partners. Column: (i i i) Individual (passive)."
+   },
+   "l.1.b": {
+    "field": "topmostSubform[0].Page6[0].Table_Assets[0].Line1[0].f6_15[0]",
+    "description": "Row: 1. Cash. Column: Beginning of tax year. (b)."
+   },
+   "l.1.d": {
+    "field": "topmostSubform[0].Page6[0].Table_Assets[0].Line1[0].f6_17[0]",
+    "description": "Row: 1. Cash. Column: End of tax year. (d)."
+   },
+   "l.2a.a": {
+    "field": "topmostSubform[0].Page6[0].Table_Assets[0].Line2a[0].f6_18[0]",
+    "description": "Row: 2a. Trade notes and accounts receivable. Column: Beginning of tax year. (a)."
+   },
+   "l.2a.c": {
+    "field": "topmostSubform[0].Page6[0].Table_Assets[0].Line2a[0].f6_20[0]",
+    "description": "Row: 2a. Trade notes and accounts receivable. Column: End of tax year. (c)."
+   },
+   "l.2b.a": {
+    "field": "topmostSubform[0].Page6[0].Table_Assets[0].Line2b[0].f6_22[0]",
+    "description": "Row: 2b. Less allowance for bad debts. Column: Open parenthesis. Beginning of tax year. (a). Close parenthesis."
+   },
+   "l.2b.b": {
+    "field": "topmostSubform[0].Page6[0].Table_Assets[0].Line2b[0].f6_23[0]",
+    "description": "Row: 2b. Less allowance for bad debts. Column: Beginning of tax year. (b)."
+   },
+   "l.2b.c": {
+    "field": "topmostSubform[0].Page6[0].Table_Assets[0].Line2b[0].f6_24[0]",
+    "description": "Row: 2b. Less allowance for bad debts. Column: Open parenthesis. End of tax year. (c). Close parenthesis."
+   },
+   "l.2b.d": {
+    "field": "topmostSubform[0].Page6[0].Table_Assets[0].Line2b[0].f6_25[0]",
+    "description": "Row: 2b. Less allowance for bad debts. Column: End of tax year. (d)."
+   },
+   "l.3.b": {
+    "field": "topmostSubform[0].Page6[0].Table_Assets[0].Line3[0].f6_27[0]",
+    "description": "Row: 3. Inventories. Column: Beginning of tax year. (b)."
+   },
+   "l.3.d": {
+    "field": "topmostSubform[0].Page6[0].Table_Assets[0].Line3[0].f6_29[0]",
+    "description": "Row: 3. Inventories. Column: End of tax year. (d)."
+   },
+   "l.4.b": {
+    "field": "topmostSubform[0].Page6[0].Table_Assets[0].Line4[0].f6_31[0]",
+    "description": "Row: 4. U.S. Government obligations. Column: Beginning of tax year. (b)."
+   },
+   "l.4.d": {
+    "field": "topmostSubform[0].Page6[0].Table_Assets[0].Line4[0].f6_33[0]",
+    "description": "Row: 4. U.S. Government obligations. Column: End of tax year. (d)."
+   },
+   "l.5.b": {
+    "field": "topmostSubform[0].Page6[0].Table_Assets[0].Line5[0].f6_35[0]",
+    "description": "Row: 5. Tax-exempt securities. Column: Beginning of tax year. (b)."
+   },
+   "l.5.d": {
+    "field": "topmostSubform[0].Page6[0].Table_Assets[0].Line5[0].f6_37[0]",
+    "description": "Row: 5. Tax-exempt securities. Column: End of tax year. (d)."
+   },
+   "l.6.b": {
+    "field": "topmostSubform[0].Page6[0].Table_Assets[0].Line6[0].f6_39[0]",
+    "description": "Row: 6. Other current assets (attach statement). Column: Beginning of tax year. (b)."
+   },
+   "l.6.d": {
+    "field": "topmostSubform[0].Page6[0].Table_Assets[0].Line6[0].f6_41[0]",
+    "description": "Row: 6. Other current assets (attach statement). Column: End of tax year. (d)."
+   },
+   "l.7a.b": {
+    "field": "topmostSubform[0].Page6[0].Table_Assets[0].Line7a[0].f6_43[0]",
+    "description": ""
+   },
+   "l.7a.d": {
+    "field": "topmostSubform[0].Page6[0].Table_Assets[0].Line7a[0].f6_45[0]",
+    "description": ""
+   },
+   "l.7b.b": {
+    "field": "topmostSubform[0].Page6[0].Table_Assets[0].Line7b[0].f6_47[0]",
+    "description": "Row: 7b. Mortgage and real estate loans. Column: Beginning of tax year. (b)."
+   },
+   "l.7b.d": {
+    "field": "topmostSubform[0].Page6[0].Table_Assets[0].Line7b[0].f6_49[0]",
+    "description": "Row: 7b. Mortgage and real estate loans. Column: End of tax year. (d)."
+   },
+   "l.8.b": {
+    "field": "topmostSubform[0].Page6[0].Table_Assets[0].Line8[0].f6_51[0]",
+    "description": "Row: 8. Other investments (attach statement). Column: Beginning of tax year. (b)."
+   },
+   "l.8.d": {
+    "field": "topmostSubform[0].Page6[0].Table_Assets[0].Line8[0].f6_53[0]",
+    "description": "Row: 8. Other investments (attach statement). Column: End of tax year. (d)."
+   },
+   "l.9a.a": {
+    "field": "topmostSubform[0].Page6[0].Table_Assets[0].Line9a[0].f6_54[0]",
+    "description": "Row: 9a. Buildings and other depreciable assets. Column: Beginning of tax year. (a)."
+   },
+   "l.9a.c": {
+    "field": "topmostSubform[0].Page6[0].Table_Assets[0].Line9a[0].f6_56[0]",
+    "description": "Row: 9a. Buildings and other depreciable assets. Column: End of tax year. (c)."
+   },
+   "l.9b.a": {
+    "field": "topmostSubform[0].Page6[0].Table_Assets[0].Line9b[0].f6_58[0]",
+    "description": "Row: 9b. Less accumulated depreciation. Column: Open parenthesis. Beginning of tax year. (a). Close parenthesis."
+   },
+   "l.9b.b": {
+    "field": "topmostSubform[0].Page6[0].Table_Assets[0].Line9b[0].f6_59[0]",
+    "description": "Row: 9b. Less accumulated depreciation. Column: Beginning of tax year. (b)."
+   },
+   "l.9b.c": {
+    "field": "topmostSubform[0].Page6[0].Table_Assets[0].Line9b[0].f6_60[0]",
+    "description": "Row: 9b. Less accumulated depreciation. Column: Open parenthesis. End of tax year. (c). Close parenthesis."
+   },
+   "l.9b.d": {
+    "field": "topmostSubform[0].Page6[0].Table_Assets[0].Line9b[0].f6_61[0]",
+    "description": "Row: 9b. Less accumulated depreciation. Column: End of tax year. (d)."
+   },
+   "l.10a.a": {
+    "field": "topmostSubform[0].Page6[0].Table_Assets[0].Line10a[0].f6_62[0]",
+    "description": "Row: 10a. Depletable assets. Column: Beginning of tax year. (a)."
+   },
+   "l.10a.c": {
+    "field": "topmostSubform[0].Page6[0].Table_Assets[0].Line10a[0].f6_64[0]",
+    "description": "Row: 10a. Depletable assets. End of tax year. (c)."
+   },
+   "l.10b.a": {
+    "field": "topmostSubform[0].Page6[0].Table_Assets[0].Line10b[0].f6_66[0]",
+    "description": "Row: 10b. Less accumulated depletion. Column: Open parenthesis. Beginning of tax year. (a). Close parenthesis."
+   },
+   "l.10b.b": {
+    "field": "topmostSubform[0].Page6[0].Table_Assets[0].Line10b[0].f6_67[0]",
+    "description": "Row: 10b. Less accumulated depletion. Column: Beginning of tax year. (b)."
+   },
+   "l.10b.c": {
+    "field": "topmostSubform[0].Page6[0].Table_Assets[0].Line10b[0].f6_68[0]",
+    "description": "Row: 10b. Less accumulated depletion. Column: Open parenthesis. End of tax year. (c). Close parenthesis."
+   },
+   "l.10b.d": {
+    "field": "topmostSubform[0].Page6[0].Table_Assets[0].Line10b[0].f6_69[0]",
+    "description": "Row: 10b. Less accumulated depletion. Column: End of tax year. (d)."
+   },
+   "l.11.b": {
+    "field": "topmostSubform[0].Page6[0].Table_Assets[0].Line11[0].f6_71[0]",
+    "description": "Row: 11. Land (net of any amortization). Column: Beginning of tax year. (b)."
+   },
+   "l.11.d": {
+    "field": "topmostSubform[0].Page6[0].Table_Assets[0].Line11[0].f6_73[0]",
+    "description": "Row: 11. Land (net of any amortization). Column: End of tax year. (d)."
+   },
+   "l.12a.a": {
+    "field": "topmostSubform[0].Page6[0].Table_Assets[0].Line12a[0].f6_74[0]",
+    "description": "Row: 12a. Intangible assets (amortizable only). Column: Beginning of tax year. (a)."
+   },
+   "l.12a.c": {
+    "field": "topmostSubform[0].Page6[0].Table_Assets[0].Line12a[0].f6_76[0]",
+    "description": "Row: 12a. Intangible assets (amortizable only). Column: End of tax year. (c)."
+   },
+   "l.12b.a": {
+    "field": "topmostSubform[0].Page6[0].Table_Assets[0].Line12b[0].f6_78[0]",
+    "description": "Row: 12b. Less accumulated amortization. Column: Open parenthesis. Beginning of tax year. (a). Close parenthesis."
+   },
+   "l.12b.b": {
+    "field": "topmostSubform[0].Page6[0].Table_Assets[0].Line12b[0].f6_79[0]",
+    "description": "Row: 12b. Less accumulated amortization. Column: Beginning of tax year. (b)."
+   },
+   "l.12b.c": {
+    "field": "topmostSubform[0].Page6[0].Table_Assets[0].Line12b[0].f6_80[0]",
+    "description": "Row: 12b. Less accumulated amortization. Column: Open parenthesis. End of tax year. (c). Close parenthesis."
+   },
+   "l.12b.d": {
+    "field": "topmostSubform[0].Page6[0].Table_Assets[0].Line12b[0].f6_81[0]",
+    "description": "Row: 12b. Less accumulated amortization. Column: End of tax year. (d)."
+   },
+   "l.13.b": {
+    "field": "topmostSubform[0].Page6[0].Table_Assets[0].Line13[0].f6_83[0]",
+    "description": "Row: 13. Other assets (attach statement). Column: Beginning of tax year. (b)."
+   },
+   "l.13.d": {
+    "field": "topmostSubform[0].Page6[0].Table_Assets[0].Line13[0].f6_85[0]",
+    "description": "Row: 13. Other assets (attach statement). Column: End of tax year. (d)."
+   },
+   "l.14.b": {
+    "field": "topmostSubform[0].Page6[0].Table_Assets[0].Line14[0].f6_87[0]",
+    "description": "Row: 14. Total assets. Column: Beginning of tax year. (b)."
+   },
+   "l.14.d": {
+    "field": "topmostSubform[0].Page6[0].Table_Assets[0].Line14[0].f6_89[0]",
+    "description": "Row: 14. Total assets. Column: End of tax year. (d)."
+   },
+   "l.15.b": {
+    "field": "topmostSubform[0].Page6[0].Table_Liabilities[0].Line15[0].f6_91[0]",
+    "description": "Row: 15. Accounts payable. Column: Beginning of tax year. (b)."
+   },
+   "l.15.d": {
+    "field": "topmostSubform[0].Page6[0].Table_Liabilities[0].Line15[0].f6_93[0]",
+    "description": "Row: 15. Accounts payable. Column: End of tax year. (d)."
+   },
+   "l.16.b": {
+    "field": "topmostSubform[0].Page6[0].Table_Liabilities[0].Line16[0].f6_95[0]",
+    "description": "Row: 16. Mortgages, notes, bonds payable in less than 1 year. Column: Beginning of tax year. (b)."
+   },
+   "l.16.d": {
+    "field": "topmostSubform[0].Page6[0].Table_Liabilities[0].Line16[0].f6_97[0]",
+    "description": "Row: 16. Mortgages, notes, bonds payable in less than 1 year. Column: End of tax year. (d)."
+   },
+   "l.17.b": {
+    "field": "topmostSubform[0].Page6[0].Table_Liabilities[0].Line17[0].f6_99[0]",
+    "description": "Row: 17. Other current liabilities (attach statement). Column: Beginning of tax year. (b)."
+   },
+   "l.17.d": {
+    "field": "topmostSubform[0].Page6[0].Table_Liabilities[0].Line17[0].f6_101[0]",
+    "description": "Row: 17. Other current liabilities (attach statement). Column: End of tax year. (d)."
+   },
+   "l.18.b": {
+    "field": "topmostSubform[0].Page6[0].Table_Liabilities[0].Line18[0].f6_103[0]",
+    "description": "Row: 18. All nonrecourse loans. Column: Beginning of tax year. (b)."
+   },
+   "l.18.d": {
+    "field": "topmostSubform[0].Page6[0].Table_Liabilities[0].Line18[0].f6_105[0]",
+    "description": "Row: 18. All nonrecourse loans. Column: End of tax year. (d)."
+   },
+   "l.19a.b": {
+    "field": "topmostSubform[0].Page6[0].Table_Liabilities[0].Line19a[0].f6_107[0]",
+    "description": "Row: 19a. Loans from partners (or persons related to partners). Column: Beginning of tax year. (b)."
+   },
+   "l.19a.d": {
+    "field": "topmostSubform[0].Page6[0].Table_Liabilities[0].Line19a[0].f6_109[0]",
+    "description": "Row: 19a. Loans from partners (or persons related to partners). Column: End of tax year. (d)."
+   },
+   "l.19b.b": {
+    "field": "topmostSubform[0].Page6[0].Table_Liabilities[0].Line19b[0].f6_111[0]",
+    "description": ""
+   },
+   "l.19b.d": {
+    "field": "topmostSubform[0].Page6[0].Table_Liabilities[0].Line19b[0].f6_113[0]",
+    "description": ""
+   },
+   "l.20.b": {
+    "field": "topmostSubform[0].Page6[0].Table_Liabilities[0].Line20[0].f6_115[0]",
+    "description": "Row: 20. Other liabilities (attach statement). Column: Beginning of tax year. (b)."
+   },
+   "l.20.d": {
+    "field": "topmostSubform[0].Page6[0].Table_Liabilities[0].Line20[0].f6_117[0]",
+    "description": "Row: 20. Other liabilities (attach statement). Column: End of tax year. (d)."
+   },
+   "l.21.b": {
+    "field": "topmostSubform[0].Page6[0].Table_Liabilities[0].Line21[0].f6_119[0]",
+    "description": "Row: 21. Partners' capital accounts. Column: Beginning of tax year. (b)."
+   },
+   "l.21.d": {
+    "field": "topmostSubform[0].Page6[0].Table_Liabilities[0].Line21[0].f6_121[0]",
+    "description": "Row: 21. Partners’ capital accounts. Column: End of tax year. (d)."
+   },
+   "l.22.b": {
+    "field": "topmostSubform[0].Page6[0].Table_Liabilities[0].Line22[0].f6_123[0]",
+    "description": "Row: 22. Total liabilities and capital. Column: Beginning of tax year. (b)."
+   },
+   "l.22.d": {
+    "field": "topmostSubform[0].Page6[0].Table_Liabilities[0].Line22[0].f6_125[0]",
+    "description": "Row: 22. Total liabilities and capital. Column: End of tax year. (d)."
+   },
+   "m1.1": {
+    "field": "topmostSubform[0].Page6[0].SchM-1_Left[0].f6_126[0]",
+    "description": "Schedule M-1. Reconciliation of Income (Loss) per Books With Analysis of Net Income (Loss) per Return. Note: The partnership may be required to file Schedule M-3. See instructions. 1. Net income (loss) per books."
+   },
+   "m1.2": {
+    "field": "topmostSubform[0].Page6[0].SchM-1_Left[0].f6_128[0]",
+    "description": "2. Amount."
+   },
+   "m1.3": {
+    "field": "topmostSubform[0].Page6[0].SchM-1_Left[0].f6_129[0]",
+    "description": "3. Guaranteed payments (other than health insurance)."
+   },
+   "m1.4a": {
+    "field": "topmostSubform[0].Page6[0].SchM-1_Left[0].f6_130[0]",
+    "description": "4. Expenses recorded on books this year not included on Schedule K, lines 1 through 13e, and 21 (itemize): 4a. Depreciation."
+   },
+   "m1.4b": {
+    "field": "topmostSubform[0].Page6[0].SchM-1_Left[0].f6_131[0]",
+    "description": "4b. Travel and entertainment."
+   },
+   "m1.4": {
+    "field": "topmostSubform[0].Page6[0].SchM-1_Left[0].f6_132[0]",
+    "description": "4b. Amount."
+   },
+   "m1.5": {
+    "field": "topmostSubform[0].Page6[0].SchM-1_Left[0].f6_133[0]",
+    "description": "5. Add lines 1 through 4."
+   },
+   "m1.6": {
+    "field": "topmostSubform[0].Page6[0].SchM-1_Right[0].f6_136[0]",
+    "description": "6a. Amount."
+   },
+   "m1.7": {
+    "field": "topmostSubform[0].Page6[0].SchM-1_Right[0].f6_139[0]",
+    "description": "7a. Amount."
+   },
+   "m1.8": {
+    "field": "topmostSubform[0].Page6[0].SchM-1_Right[0].f6_140[0]",
+    "description": "8. Add lines 6 and 7."
+   },
+   "m1.9": {
+    "field": "topmostSubform[0].Page6[0].SchM-1_Right[0].f6_141[0]",
+    "description": "Income (loss) (Analysis of Net Income (Loss) per Return, line 1). Subtract line 8 from line 5."
+   },
+   "m2.1": {
+    "field": "topmostSubform[0].Page6[0].SchM-2_Left[0].f6_142[0]",
+    "description": "Schedule M-2. Analysis of Partners' Capital Accounts. 1. Balance at beginning of year."
+   },
+   "m2.2a": {
+    "field": "topmostSubform[0].Page6[0].SchM-2_Left[0].f6_143[0]",
+    "description": "2. Capital contributed: 2a. Cash."
+   },
+   "m2.2b": {
+    "field": "topmostSubform[0].Page6[0].SchM-2_Left[0].f6_144[0]",
+    "description": "2b. Property."
+   },
+   "m2.3": {
+    "field": "topmostSubform[0].Page6[0].SchM-2_Left[0].f6_145[0]",
+    "description": "3. Net income (loss) (see instructions)."
+   },
+   "m2.4": {
+    "field": "topmostSubform[0].Page6[0].SchM-2_Left[0].f6_147[0]",
+    "description": "4. Amount."
+   },
+   "m2.5": {
+    "field": "topmostSubform[0].Page6[0].SchM-2_Left[0].f6_148[0]",
+    "description": "5. Add lines 1 through 4."
+   },
+   "m2.6a": {
+    "field": "topmostSubform[0].Page6[0].SchM-2Right[0].f6_149[0]",
+    "description": "6. Distributions. 6a. Cash."
+   },
+   "m2.6b": {
+    "field": "topmostSubform[0].Page6[0].SchM-2Right[0].f6_150[0]",
+    "description": "6b. Property."
+   },
+   "m2.7.text": {
+    "field": "topmostSubform[0].Page6[0].SchM-2Right[0].f6_152[0]",
+    "description": "7. Line 2 of 2."
+   },
+   "m2.7": {
+    "field": "topmostSubform[0].Page6[0].SchM-2Right[0].f6_153[0]",
+    "description": "7. Amount."
+   },
+   "m2.8": {
+    "field": "topmostSubform[0].Page6[0].SchM-2Right[0].f6_154[0]",
+    "description": "8. Add lines 6 and 7."
+   },
+   "m2.9": {
+    "field": "topmostSubform[0].Page6[0].SchM-2Right[0].f6_155[0]",
+    "description": "9. Balance at end of year. Subtract line 8 from line 5."
+   }
+  },
+  "1065_k1": {
+   "final": {
+    "field": "topmostSubform[0].Page1[0].Pg1Header[0].c1_1[0]",
+    "description": "",
+    "check": "/1"
+   },
+   "G.general": {
+    "field": "topmostSubform[0].Page1[0].LeftCol[0].c1_4[0]",
+    "description": "",
+    "check": "/1"
+   },
+   "G.limited": {
+    "field": "topmostSubform[0].Page1[0].LeftCol[0].c1_4[1]",
+    "description": "",
+    "check": "/2"
+   },
+   "H1.domestic": {
+    "field": "topmostSubform[0].Page1[0].LeftCol[0].c1_5[0]",
+    "description": "",
+    "check": "/1"
+   },
+   "I1": {
+    "field": "topmostSubform[0].Page1[0].LeftCol[0].f1_13[0]",
+    "description": "I1. What type of entity is the partner?"
+   },
+   "J.profit.beginning": {
+    "field": "topmostSubform[0].Page1[0].LeftCol[0].LineJTable[0].Profit[0].f1_14[0]",
+    "description": "J. Partner's share of profit, loss, and capital (see instructions): Row: Profit. Column: Beginning. %."
+   },
+   "J.profit.ending": {
+    "field": "topmostSubform[0].Page1[0].LeftCol[0].LineJTable[0].Profit[0].f1_15[0]",
+    "description": "Row: Profit. Column: Ending. %."
+   },
+   "J.loss.beginning": {
+    "field": "topmostSubform[0].Page1[0].LeftCol[0].LineJTable[0].Loss[0].f1_16[0]",
+    "description": "Row: Loss. Column: Beginning. %."
+   },
+   "J.loss.ending": {
+    "field": "topmostSubform[0].Page1[0].LeftCol[0].LineJTable[0].Loss[0].f1_17[0]",
+    "description": "Row: Loss. Column: Ending. %."
+   },
+   "J.capital.beginning": {
+    "field": "topmostSubform[0].Page1[0].LeftCol[0].LineJTable[0].Capital[0].f1_18[0]",
+    "description": "Row: Capital. Column: Beginning. %."
+   },
+   "J.capital.ending": {
+    "field": "topmostSubform[0].Page1[0].LeftCol[0].LineJTable[0].Capital[0].f1_19[0]",
+    "description": "Row: Capital. Column: Ending. %."
+   },
+   "J.sale": {
+    "field": "topmostSubform[0].Page1[0].LeftCol[0].c1_8[0]",
+    "description": "",
+    "check": "/1"
+   },
+   "J.exchange": {
+    "field": "topmostSubform[0].Page1[0].LeftCol[0].c1_8[1]",
+    "description": "",
+    "check": "/2"
+   },
+   "K1.nonrecourse.beginning": {
+    "field": "topmostSubform[0].Page1[0].LeftCol[0].LineK1Table[0].LineK1Table[0].Nonrecourse[0].f1_20[0]",
+    "description": "K1. Partner’s share of liabilities. Row: Nonrecourse. Column: Beginning. $."
+   },
+   "K1.nonrecourse.ending": {
+    "field": "topmostSubform[0].Page1[0].LeftCol[0].LineK1Table[0].LineK1Table[0].Nonrecourse[0].f1_21[0]",
+    "description": "Row: Nonrecourse. Column: Ending. $."
+   },
+   "K1.qualified_nonrecourse.beginning": {
+    "field": "topmostSubform[0].Page1[0].LeftCol[0].LineK1Table[0].LineK1Table[0].QualifiedNonrecourse[0].f1_22[0]",
+    "description": "Row: Qualified nonrecourse financing. Column: Beginning. $."
+   },
+   "K1.qualified_nonrecourse.ending": {
+    "field": "topmostSubform[0].Page1[0].LeftCol[0].LineK1Table[0].LineK1Table[0].QualifiedNonrecourse[0].f1_23[0]",
+    "description": "Row: Qualified nonrecourse financing. Column: Ending. $."
+   },
+   "K1.recourse.beginning": {
+    "field": "topmostSubform[0].Page1[0].LeftCol[0].LineK1Table[0].LineK1Table[0].Recourse[0].f1_24[0]",
+    "description": "Row: Recourse. Column: Beginning. $."
+   },
+   "K1.recourse.ending": {
+    "field": "topmostSubform[0].Page1[0].LeftCol[0].LineK1Table[0].LineK1Table[0].Recourse[0].f1_25[0]",
+    "description": "Row: Recourse. Column: Ending. $."
+   },
+   "L.beginning": {
+    "field": "topmostSubform[0].Page1[0].LeftCol[0].LIneLTable[0].LineLTable[0].Row1[0].f1_26[0]",
+    "description": "L. Partner's capital account analysis: Row: Beginning capital account. $."
+   },
+   "L.contributed": {
+    "field": "topmostSubform[0].Page1[0].LeftCol[0].LIneLTable[0].LineLTable[0].Row2[0].f1_27[0]",
+    "description": "L. Row: Capital contributed during the year. $."
+   },
+   "L.net_income": {
+    "field": "topmostSubform[0].Page1[0].LeftCol[0].LIneLTable[0].LineLTable[0].Row3[0].f1_28[0]",
+    "description": "L. Current-year net income (loss). $."
+   },
+   "L.other": {
+    "field": "topmostSubform[0].Page1[0].LeftCol[0].LIneLTable[0].LineLTable[0].Row4[0].f1_29[0]",
+    "description": "L. Row: Other increase (decrease) (attach explanation). $."
+   },
+   "L.distributions": {
+    "field": "topmostSubform[0].Page1[0].LeftCol[0].LIneLTable[0].LineLTable[0].Row5[0].f1_30[0]",
+    "description": "L. Row: Withdrawals and distributions. Column: Open parenthesis. Close parenthesis. $."
+   },
+   "L.ending": {
+    "field": "topmostSubform[0].Page1[0].LeftCol[0].LIneLTable[0].LineLTable[0].Row6[0].f1_31[0]",
+    "description": "L. Row: Ending capital account. $."
+   },
+   "M.no": {
+    "field": "topmostSubform[0].Page1[0].LeftCol[0].c1_11[1]",
+    "description": "",
+    "check": "/2"
+   },
+   "box.1": {
+    "field": "topmostSubform[0].Page1[0].RightCol[0].RightCol1[0].f1_34[0]",
+    "description": "Part I I I Partner’s Share of Current-Year Income, Deductions, Credits, and Other Items 1. Ordinary business income (loss)."
+   },
+   "box.2": {
+    "field": "topmostSubform[0].Page1[0].RightCol[0].RightCol1[0].f1_35[0]",
+    "description": "2. Net rental real estate income (loss)."
+   },
+   "box.3": {
+    "field": "topmostSubform[0].Page1[0].RightCol[0].RightCol1[0].f1_36[0]",
+    "description": "3. Other net rental income (loss)."
+   },
+   "box.4a": {
+    "field": "topmostSubform[0].Page1[0].RightCol[0].RightCol1[0].f1_37[0]",
+    "description": "4a. Guaranteed payments for services."
+   },
+   "box.4b": {
+    "field": "topmostSubform[0].Page1[0].RightCol[0].RightCol1[0].f1_38[0]",
+    "description": "4b. Guaranteed payments for capital."
+   },
+   "box.4c": {
+    "field": "topmostSubform[0].Page1[0].RightCol[0].RightCol1[0].f1_39[0]",
+    "description": "4c. Total guaranteed payments."
+   },
+   "box.5": {
+    "field": "topmostSubform[0].Page1[0].RightCol[0].RightCol1[0].f1_40[0]",
+    "description": "5. Interest income."
+   },
+   "box.6a": {
+    "field": "topmostSubform[0].Page1[0].RightCol[0].RightCol1[0].f1_41[0]",
+    "description": "6a. Ordinary dividends."
+   },
+   "box.6b": {
+    "field": "topmostSubform[0].Page1[0].RightCol[0].RightCol1[0].f1_42[0]",
+    "description": "6b. Qualified dividends."
+   },
+   "box.6c": {
+    "field": "topmostSubform[0].Page1[0].RightCol[0].RightCol1[0].f1_43[0]",
+    "description": "6c. Dividend equivalents."
+   },
+   "box.7": {
+    "field": "topmostSubform[0].Page1[0].RightCol[0].RightCol1[0].f1_44[0]",
+    "description": "7. Royalties."
+   },
+   "box.8": {
+    "field": "topmostSubform[0].Page1[0].RightCol[0].RightCol1[0].f1_45[0]",
+    "description": "8. Net short-term capital gain (loss)."
+   },
+   "box.9a": {
+    "field": "topmostSubform[0].Page1[0].RightCol[0].RightCol1[0].f1_46[0]",
+    "description": "9a. Net long-term capital gain (loss)."
+   },
+   "box.9b": {
+    "field": "topmostSubform[0].Page1[0].RightCol[0].RightCol1[0].f1_47[0]",
+    "description": "9b. Collectibles (28%) gain (loss)."
+   },
+   "box.9c": {
+    "field": "topmostSubform[0].Page1[0].RightCol[0].RightCol1[0].f1_48[0]",
+    "description": "9c. Unrecaptured section 1250 gain."
+   },
+   "box.10": {
+    "field": "topmostSubform[0].Page1[0].RightCol[0].RightCol1[0].f1_49[0]",
+    "description": "10. Net section 1231 gain (loss)."
+   },
+   "box.12": {
+    "field": "topmostSubform[0].Page1[0].RightCol[0].RightCol1[0].f1_54[0]",
+    "description": "12. Section 179 deduction."
+   },
+   "box.13.1.code": {
+    "field": "topmostSubform[0].Page1[0].RightCol[0].RightCol1[0].Line13[0]",
+    "description": "13. Other deductions. Code. Line 1 of 3."
+   },
+   "box.13.1.amount": {
+    "field": "topmostSubform[0].Page1[0].RightCol[0].RightCol1[0].f1_55[0]",
+    "description": "13. Amount. Line 1 of 3."
+   },
+   "box.13.2.code": {
+    "field": "topmostSubform[0].Page1[0].RightCol[0].RightCol1[0].f1_56[0]",
+    "description": "13. Code. Line 2 of 3."
+   },
+   "box.13.2.amount": {
+    "field": "topmostSubform[0].Page1[0].RightCol[0].RightCol1[0].f1_57[0]",
+    "description": "13. Amount. Line 2 of 3."
+   },
+   "box.13.3.code": {
+    "field": "topmostSubform[0].Page1[0].RightCol[0].RightCol1[0].f1_58[0]",
+    "description": "13. Code. Line 3 of 3."
+   },
+   "box.13.3.amount": {
+    "field": "topmostSubform[0].Page1[0].RightCol[0].RightCol1[0].f1_59[0]",
+    "description": "13. Amount. Line 3 of 3."
+   },
+   "box.14.1.code": {
+    "field": "topmostSubform[0].Page1[0].RightCol[0].RightCol2[0].Line14[0]",
+    "description": "14. Self-employment earnings (loss). Code. Line 1 of 2."
+   },
+   "box.14.1.amount": {
+    "field": "topmostSubform[0].Page1[0].RightCol[0].RightCol2[0].f1_60[0]",
+    "description": "14. Amount. Line 1 of 2."
+   },
+   "box.14.2.code": {
+    "field": "topmostSubform[0].Page1[0].RightCol[0].RightCol2[0].f1_61[0]",
+    "description": "14. Code. Line 2 of 2."
+   },
+   "box.14.2.amount": {
+    "field": "topmostSubform[0].Page1[0].RightCol[0].RightCol2[0].f1_62[0]",
+    "description": "14. Amount. Line 2 of 2."
+   },
+   "box.18.1.code": {
+    "field": "topmostSubform[0].Page1[0].RightCol[0].RightCol2[0].Line18[0]",
+    "description": "18. Tax-exempt income and nondeductible expenses. Code. Line 1 of 3."
+   },
+   "box.18.1.amount": {
+    "field": "topmostSubform[0].Page1[0].RightCol[0].RightCol2[0].f1_84[0]",
+    "description": "18. Amount. Line 1 of 3."
+   },
+   "box.18.2.code": {
+    "field": "topmostSubform[0].Page1[0].RightCol[0].RightCol2[0].f1_85[0]",
+    "description": "18. Code. Line 2 of 3."
+   },
+   "box.18.2.amount": {
+    "field": "topmostSubform[0].Page1[0].RightCol[0].RightCol2[0].f1_86[0]",
+    "description": "18. Amount. Line 2 of 3."
+   },
+   "box.18.3.code": {
+    "field": "topmostSubform[0].Page1[0].RightCol[0].RightCol2[0].f1_87[0]",
+    "description": "18. Code. Line 3 of 3."
+   },
+   "box.18.3.amount": {
+    "field": "topmostSubform[0].Page1[0].RightCol[0].RightCol2[0].f1_88[0]",
+    "description": "18. Amount. Line 3 of 3."
+   },
+   "box.19.1.code": {
+    "field": "topmostSubform[0].Page1[0].RightCol[0].RightCol2[0].Line19[0]",
+    "description": "19. Distributions. Code. Line 1 of 2."
+   },
+   "box.19.1.amount": {
+    "field": "topmostSubform[0].Page1[0].RightCol[0].RightCol2[0].f1_89[0]",
+    "description": "19. Amount. Line 1 of 2."
+   },
+   "box.19.2.code": {
+    "field": "topmostSubform[0].Page1[0].RightCol[0].RightCol2[0].f1_90[0]",
+    "description": "19. Code. Line 2 of 2."
+   },
+   "box.19.2.amount": {
+    "field": "topmostSubform[0].Page1[0].RightCol[0].RightCol2[0].f1_91[0]",
+    "description": "19. Amount. Line 2 of 2."
+   },
+   "box.20.1.code": {
+    "field": "topmostSubform[0].Page1[0].RightCol[0].RightCol2[0].Line20[0]",
+    "description": "20. Other information. Code. Line 1 of 4."
+   },
+   "box.20.1.amount": {
+    "field": "topmostSubform[0].Page1[0].RightCol[0].RightCol2[0].f1_92[0]",
+    "description": "20. Amount. Line 1 of 4."
+   },
+   "box.20.2.code": {
+    "field": "topmostSubform[0].Page1[0].RightCol[0].RightCol2[0].f1_93[0]",
+    "description": "20. Code. Line 2 of 4."
+   },
+   "box.20.2.amount": {
+    "field": "topmostSubform[0].Page1[0].RightCol[0].RightCol2[0].f1_94[0]",
+    "description": "20. Amount. Line 2 of 4."
+   },
+   "box.20.3.code": {
+    "field": "topmostSubform[0].Page1[0].RightCol[0].RightCol2[0].f1_95[0]",
+    "description": "20. Code. Line 3 of 4."
+   },
+   "box.20.3.amount": {
+    "field": "topmostSubform[0].Page1[0].RightCol[0].RightCol2[0].f1_96[0]",
+    "description": "20. Amount. Line 3 of 4."
+   },
+   "box.20.4.code": {
+    "field": "topmostSubform[0].Page1[0].RightCol[0].RightCol2[0].f1_97[0]",
+    "description": "20. Code. Line 4 of 4."
+   },
+   "box.20.4.amount": {
+    "field": "topmostSubform[0].Page1[0].RightCol[0].RightCol2[0].f1_98[0]",
+    "description": "20. Amount. Line 4 of 4."
+   }
+  }
+ }
+}

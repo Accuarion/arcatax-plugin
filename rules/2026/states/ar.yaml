@@ -1,0 +1,50 @@
+state: AR
+name: Arkansas
+tax_year: 2026
+income_tax: true
+forms: ["AR1000F"]
+sources:
+  act1: { title: "Act 1 of the 2026 Special Session", url: "https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FACTS%2F2026S1%2FPublic%2FACT1.pdf" }
+  es: { title: "2026 Form AR1000ES", url: "https://www.dfa.arkansas.gov/wp-content/uploads/2026_Final_AR1000ES.pdf" }
+  inst: { title: "2025 AR1000F instructions", url: "https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_and_AR1000NR_Instructions.pdf" }
+unverified:
+  - "Exempt Social Security and the retirement rules come from the 2025 instructions."
+  - "Tax is computed from the rate schedule; the printed tax tables may differ by a few dollars."
+inputs:
+  itemize: { type: bool, ask: "Will you itemize deductions on your Arkansas return?", default: false }
+  retirement: { type: bool, ask: "Did you receive a pension, military retirement or IRA distribution in 2026?" }
+constants:
+  std_deduction: { source: es, verified: true, value: { single: 2470, mfj: 4940, mfs: 2470, hoh: 2470, qss: 2470 } }
+  personal_credits: { source: inst, verified: false, value: { single: 1, mfj: 2, mfs: 1, hoh: 2, qss: 2 } }
+  credit: { source: es, verified: true, value: 29 }
+brackets:
+  low:
+    source: act1
+    verified: true
+    single: [ { up_to: 5599, rate: 0 }, { up_to: 11199, rate: 0.02 }, { up_to: 15999, rate: 0.03 }, { up_to: 26399, rate: 0.034 }, { up_to: null, rate: 0.037 } ]
+    mfj: single
+    mfs: single
+    hoh: single
+    qss: single
+  high:
+    source: act1
+    verified: true
+    single: [ { up_to: 4700, rate: 0.02 }, { up_to: null, rate: 0.037 } ]
+    mfj: single
+    mfs: single
+    hoh: single
+    qss: single
+unsupported:
+  - { when: "in_.itemize", message: "Arkansas itemized deductions are not supported yet." }
+  - { when: "in_.retirement", message: "The Arkansas retirement exemption is not supported yet." }
+  - { when: "fed.line_7 != 0", message: "Arkansas capital gain treatment is not supported yet." }
+lines:
+  - { id: agi, ref: "AGI", label: "Arkansas adjusted gross income", value: "pos(fed.line_11 - fed.line_6b)" }
+  - { id: taxable, ref: "NTI", label: "Net taxable income", value: "pos(agi - c.std_deduction)" }
+  - { id: tax, ref: "Tax", label: "Tax", value: "bracket_tax('low', taxable) if taxable <= 94700 else bracket_tax('high', taxable) - (pos(290 - 10 * floor((taxable - 94701) / 100)) if taxable <= 97600 else 0)" }
+  - { id: credits, ref: "Credits", label: "Personal tax credits", value: "min(tax, c.credit * (c.personal_credits + age65 + blind + dependents))" }
+  - { id: total, ref: "Total", label: "Tax after credits", value: "tax - credits" }
+summary: { taxable_income: taxable, total_tax: total, refundable_credits: null }
+warnings:
+  - { when: "status == 'mfj'", text: "Arkansas lets spouses file separately on the same return, which can lower tax. Not computed." }
+  - { when: "fed.line_11 < 32470", text: "The Arkansas low income tax table may give a lower tax. Not computed." }

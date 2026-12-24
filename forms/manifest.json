@@ -1,0 +1,124 @@
+{
+  "_comment": "What unlocks filing (src/arcatax/core/form_gate.py). 'forms': blank IRS forms shipped with ArcaTax, pinned by SHA-256, added by scripts/bundle_irs_form.py. 'by_hand': forms the user completes outside ArcaTax that were IRS finals when checked. A return needing anything else is not ready to file.",
+  "_checked": "2026 forms checked on irs.gov/pub/irs-pdf 2026-12-24. Not final then: f1040sa, f8949, f4562, f4797, f8995, f8995a, f1065sd (still 2025), f1040s3a (draft only).",
+  "by_hand": {
+    "2026": [
+      "f8829",
+      "f1040sh",
+      "f1040sr",
+      "f1116",
+      "f4137",
+      "f8606",
+      "f8839",
+      "f8911",
+      "f8919",
+      "f982",
+      "f2555",
+      "f1125e",
+      "f1065sb1"
+    ]
+  },
+  "forms": {
+    "2026": {
+      "f1040": {
+        "sha256": "b9c7d6f6027374fdd5dc4688bd9c8b1098084fabe719910aa2607c8e897ee2ef"
+      },
+      "f1040s1": {
+        "sha256": "975a0829bf951d2fd8e9120a7e24b795eed4d7651b0fd5969cca2c7188cb62c7"
+      },
+      "f1040s1a": {
+        "sha256": "d9fa8bcd087b92d10cad7be644b7369e18ecd719d9524f5b0849d2a9a2840b54"
+      },
+      "f1040sb": {
+        "sha256": "f4b1827b12113dcdc2b5e14181b3c658fa5553a277dea02e5106000b592815af"
+      },
+      "f1040s8": {
+        "sha256": "05b96bd809b37cfd0c223ac0909d2d82645eb8bfd6244701189f40ab8a4ab45c"
+      },
+      "f1040sei": {
+        "sha256": "c46a19f4dc50bfaa6d676579a529602653a4035dabdfeb6112a2a32ce4de631c"
+      },
+      "f1040sc": {
+        "sha256": "cc44e7d1150e54d991835814c1191f60a32617730ca9e50e6f532b51293a86b4"
+      },
+      "f1040sd": {
+        "sha256": "740d5abb79630ef1ef30e2b199e53685b666f9ec8aaf3137b221204eca6d0f9e"
+      },
+      "f1040se": {
+        "sha256": "e42733cb9e7e8de228a0d8d98a0194600d62d344db5e41c77fe3f8b66e64dafa"
+      },
+      "f1040s2": {
+        "sha256": "f77ecdf5d4cd5096e544e4f93c3263bbb0bd444f4dc20b08c627b6d01190ae88"
+      },
+      "f1040s3": {
+        "sha256": "86c6d0c15c80a287c61cbc01fa9c15690aaa4bec6f4d5a918eef2c3b1703f92c"
+      },
+      "f1040sse": {
+        "sha256": "a42f5a19c0e84a966a49b5f4ca021d3f49c4fda2e087da0b00bf2003525f8655"
+      },
+      "f2441": {
+        "sha256": "c2ce8c73aba7257f08716ea4345b47c1284fda17b05d77807b5ac7582447a360"
+      },
+      "f8863": {
+        "sha256": "290771de5dbbbede2de9e7cb2ba8a7d51a08aa10e89b4ed74cfdbdb631af167f"
+      },
+      "f8880": {
+        "sha256": "a85be44f0743eb3c4df9cb7523b452553275fc6725e6cf9ad28b63c7354a4802"
+      },
+      "f7203": {
+        "sha256": "e138560a8c5d591f1619544cbf189658e6d4540e13e9b3726b6fcd653cb2ad1d"
+      },
+      "f8582": {
+        "sha256": "0eb48cf44c2631dfba8fcbc750b4bee620a79235da0f3901630647924deb97cc"
+      },
+      "f8889": {
+        "sha256": "e206d84f0ce3b2a4add7a97e5de8f873b11bd0a16e34e7cd98f9c4dcc87a178d"
+      },
+      "f8959": {
+        "sha256": "ee48624dcd7a58e11f907e6c9ff832df605a536d6f286724683467f9bc6717fe"
+      },
+      "f8960": {
+        "sha256": "1f830ecfc27b7500bb3057fd9a8836f521f27532d9d5d2e3a0360cc801b2c42b"
+      },
+      "f1120s": {
+        "sha256": "1a421bec88ddc9abe4a9b3435d5e8189c2298b2e51b5abb648b799c3094bc1b8"
+      },
+      "f1120ssk": {
+        "sha256": "ced863e62c277207571694290b7295c2ba0f758fdb9b1324379938043e1c8a3b"
+      },
+      "f1065": {
+        "sha256": "8cdecda303779fcb1fba87596b8d91bef3d875661f114e8d3ce41babecac59e6"
+      },
+      "f1065sk1": {
+        "sha256": "a58d19ac9f6833957a1b76bf405578a6b72bed6f9f4f8542ece1cf2ed4da56b5"
+      },
+      "f8962": {
+        "sha256": "19388aeb13202fbffcc118935845fdf8d5499d17e832a4476997e65a3a8cca53"
+      },
+      "f5329": {
+        "sha256": "ebc438f7a940285815d43980a59c6cd5fed3ac76c4aab0e85ce0895df53fca2e"
+      },
+      "f4868": {
+        "sha256": "e04fba59dd856bb8d430567053836f5c1d290749f7bc68d3e9e8848d660568b5"
+      },
+      "f1040v": {
+        "sha256": "7533914c5674c1486e4c60dba1e852d65669aece7b840c3644761bac64e64335"
+      },
+      "f1040es": {
+        "sha256": "396ffad25baa737b33a67d27624f7444be3ac4e7245d287aebe5f89864f90b54"
+      },
+      "f1040sf": {
+        "sha256": "7f09a6b4d6bd6488a5be43a563cd22b7bbb9ac8f46211e5372521d5ac0a7ae47"
+      },
+      "f1125a": {
+        "sha256": "447270f7a058c5b8e3f3e31853bf2bf97470ccc0f5f07359fbcd5ec6a23be5c2"
+      },
+      "f8825": {
+        "sha256": "cfe6a4afa0d52bd6ba695299c4f63992443ac2117e68d7409bab171f934f5be8"
+      },
+      "f1120ssd": {
+        "sha256": "81beba266741a0d7cbe43f51da6585dca0cbecbf50fcc59d0a5670e0cd558905"
+      }
+    }
+  }
+}

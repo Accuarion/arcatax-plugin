@@ -1,0 +1,28 @@
+# Frozen from S9_net_negative_adjustment.worksheet.md (APPROVED 2026-11-13).
+profile: {nickname: "lean year co", total_assets_end_of_year: 50000}
+shareholders:
+  - {nickname: me, is_officer: true, works_in_business: true, distributions_received: 25000,
+     ownership_periods: [{start: 2026-01-01, end: 2026-12-31, shares: 100}]}
+inputs:
+  sells_products_or_holds_inventory: false
+  aaa_beginning: 20000
+  gross_receipts: 30000
+  officer_compensation: 25000
+  rents: 12000
+  other_deductions:
+    - {description: supplies, amount: 2000}
+    - {description: business meals, amount: 2000, category: meals}
+  interest_income: 2000
+expected:
+  schedule_m2_a: {"1": 20000, "2": 0, "3": 2000, "4": 10000, "5": 1000, "6": 11000, "7": 20000, "8": -9000}
+  net_negative_adjustment: 9000
+  wrong_order_line7: 11000
+  page1: {"1a": 30000, "6": 30000, "7": 25000, "11": 12000, "20": 3000, "21": 40000, "22": -10000}
+  q11_total_receipts: 32000
+  q11_answer_yes: true
+  form_1125e_required: false
+  schedule_k: {"1": -10000, "4": 2000, "16c": 1000, "16d": 25000, "17a": 2000, "18": -8000}
+  k17d: {qbi: -10000, w2_wages: 25000, ubia: 0}
+  k1:
+    me: {"1": -10000, "4": 2000, "16C": 1000, "16D": 25000, "17A": 2000, qbi: -10000, w2_wages: 25000,
+         item_g: "100.0000"}

@@ -1,0 +1,218 @@
+{
+  "_comment": "Maps Form1040Result keys to AcroForm fields in the IRS f1040.pdf. For each key, `field` (exact fully-qualified AcroForm name, optional) wins; otherwise every field whose description matches the `tooltip` regex is filled. IRS forms are XFA hybrids: descriptions come from the AcroForm /TU or, when absent, from the XFA template's <speak> text (e.g. '1a. Total amount from Form(s) W-2, box 1'). The patterns anchor on the line token at the start of a sentence so 'line 9.' inside another sentence does not match. Keys are the line numbers of the 2026 form (12f non-itemizer charity, 13a Schedule 1-A, 13b QBI, 24a total tax, 24c = 24a + 24b). IRS renumbers lines every year; check `python -m arcatax.pdf_filler --inspect` against the new form each season. The filler refuses to run on a form from the wrong year.",
+  "form": "f1040",
+  "fields": {
+    "line_1a": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))1a\\.(?:\\s|$)"
+    },
+    "line_1c": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))1c\\.(?:\\s|$)"
+    },
+    "line_1e": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))1e\\.(?:\\s|$)"
+    },
+    "line_1g": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))1g\\.(?:\\s|$)"
+    },
+    "line_1z": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))1z\\.(?:\\s|$)"
+    },
+    "line_2a": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))2a\\.(?:\\s|$)"
+    },
+    "line_2b": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))2b\\.(?:\\s|$)"
+    },
+    "line_3a": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))3a\\.(?:\\s|$)"
+    },
+    "line_3b": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))3b\\.(?:\\s|$)"
+    },
+    "line_4a": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))4a\\.(?:\\s|$)"
+    },
+    "line_4b": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))4b\\.(?:\\s|$)"
+    },
+    "line_5a": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))5a\\.(?:\\s|$)"
+    },
+    "line_5b": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))5b\\.(?:\\s|$)"
+    },
+    "line_6a": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))6a\\.(?:\\s|$)"
+    },
+    "line_6b": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))6b\\.(?:\\s|$)"
+    },
+    "line_7": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))7a?\\.(?:\\s|$)"
+    },
+    "line_8": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))8\\.(?:\\s|$)"
+    },
+    "line_9": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))9\\.(?:\\s|$)"
+    },
+    "line_10": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))10\\.(?:\\s|$)"
+    },
+    "line_11": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))11[ab]?\\.(?:\\s|$)"
+    },
+    "line_12e": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))12e\\.(?:\\s|$)"
+    },
+    "line_12f": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))12f\\.(?:\\s|$)"
+    },
+    "line_13a": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))13a\\.(?:\\s|$)"
+    },
+    "line_13b": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))13b\\.(?:\\s|$)"
+    },
+    "line_14": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))14\\.(?:\\s|$)"
+    },
+    "line_15": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))15\\.(?:\\s|$)"
+    },
+    "line_16": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))16\\.(?:\\s|$)(?!.*specify)"
+    },
+    "line_17": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))17\\.(?:\\s|$)"
+    },
+    "line_18": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))18\\.(?:\\s|$)"
+    },
+    "line_19": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))19\\.(?:\\s|$)"
+    },
+    "line_20": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))20\\.(?:\\s|$)"
+    },
+    "line_21": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))21\\.(?:\\s|$)"
+    },
+    "line_22": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))22\\.(?:\\s|$)"
+    },
+    "line_23": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))23\\.(?:\\s|$)"
+    },
+    "line_24a": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))24a\\.(?:\\s|$)"
+    },
+    "line_24c": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))24c\\.(?:\\s|$)"
+    },
+    "line_25a": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))25a\\.(?:\\s|$)|\\b25\\. Federal income tax withheld from: a\\."
+    },
+    "line_25b": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))25b\\.(?:\\s|$)"
+    },
+    "line_25c": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))25c\\.(?:\\s|$)"
+    },
+    "line_25d": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))25d\\.(?:\\s|$)"
+    },
+    "line_26": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))26\\.(?:\\s|$)(?!.*S S N)"
+    },
+    "line_27": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))27a\\.(?:\\s|$)"
+    },
+    "line_28": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))28\\.(?:\\s|$)"
+    },
+    "line_29": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))29\\.(?:\\s|$)"
+    },
+    "line_30": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))30\\.(?:\\s|$)"
+    },
+    "line_31": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))31\\.(?:\\s|$)"
+    },
+    "line_32a": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))32a\\.(?:\\s|$)"
+    },
+    "line_32c": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))32c\\.(?:\\s|$)"
+    },
+    "line_33": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))33\\.(?:\\s|$)"
+    },
+    "line_34": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))34\\.(?:\\s|$)"
+    },
+    "line_35a": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))35a\\.(?:\\s|$)"
+    },
+    "line_37": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))37\\.(?:\\s|$)"
+    },
+    "line_38": {
+      "field": null,
+      "tooltip": "(?:^|(?<=\\. ))38\\.(?:\\s|$)"
+    }
+  }
+}

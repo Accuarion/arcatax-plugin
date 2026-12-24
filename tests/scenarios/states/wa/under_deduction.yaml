@@ -1,0 +1,7 @@
+description: single, gain under the standard deduction
+return:
+  profile: { filing_status: single, taxpayer_birth_year: 1990, dependents_confirmed: true }
+  w2s: []
+  states: { WA: { withholding: 0, answers: { wa_ltcg: 200000 } } }
+expect:
+  total_tax: 0

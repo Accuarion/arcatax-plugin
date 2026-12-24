@@ -1,0 +1,18 @@
+description: single with phase-out and credit
+return:
+  profile:
+    filing_status: single
+    taxpayer_birth_year: 1990
+    dependents_confirmed: true
+  w2s:
+  - box1_wages: 62000
+    box3_ss_wages: 62000
+    box5_medicare_wages: 62000
+  states:
+    CT:
+      withholding: 0
+      answers:
+        retirement: false
+expect:
+  taxable: 62000
+  total_tax: 2547

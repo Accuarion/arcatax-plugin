@@ -1,0 +1,9 @@
+description: single, W-2 box 16 above box 1
+return:
+  profile: { filing_status: single, taxpayer_birth_year: 1990, dependents_confirmed: true }
+  w2s: [ { box1_wages: 50000, box3_ss_wages: 50000, box5_medicare_wages: 50000 } ]
+  states: { PA: { withholding: 0, answers: { pa_compensation: 52000 } } }
+expect:
+  taxable: 52000
+  forgiveness: 0
+  total_tax: 1596

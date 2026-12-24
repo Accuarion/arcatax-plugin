@@ -1,0 +1,46 @@
+state: CT
+name: Connecticut
+tax_year: 2026
+income_tax: true
+forms: ["CT-1040"]
+sources:
+  cgs: { title: "Conn. Gen. Stat. chapter 229", url: "https://www.cga.ct.gov/current/pub/chap_229.htm" }
+  olr: { title: "OLR Backgrounder 2024-R-0130", url: "https://cga.ct.gov/2024/rpt/pdf/2024-R-0130.pdf" }
+  ip: { title: "IP 2026(7) withholding publication", url: "https://portal.ct.gov/-/media/drs/publications/pubsip/2026/ip-2026-7.pdf" }
+unverified:
+  - "Exemption, phase-out and Social Security thresholds come from a 2024 legislative summary; personal credit table from 2026 withholding guidance."
+inputs:
+  retirement: { type: bool, ask: "Did you receive a pension, annuity or IRA distribution in 2026?" }
+constants:
+  exemption_max: { source: olr, verified: false, value: { single: 15000, mfj: 24000, mfs: 12000, hoh: 19000, qss: 24000 } }
+  exemption_start: { source: olr, verified: false, value: { single: 30000, mfj: 48000, mfs: 24000, hoh: 38000, qss: 48000 } }
+  po_start: { source: olr, verified: false, value: { single: 56500, mfj: 100500, mfs: 50250, hoh: 78500, qss: 100500 } }
+  po_step: { source: olr, verified: false, value: { single: 5000, mfj: 5000, mfs: 2500, hoh: 4000, qss: 5000 } }
+  po_amount: { source: olr, verified: false, value: { single: 25, mfj: 50, mfs: 25, hoh: 40, qss: 50 } }
+  po_max: { source: olr, verified: false, value: { single: 250, mfj: 500, mfs: 250, hoh: 400, qss: 500 } }
+  recapture_start: { source: olr, verified: false, value: { single: 105000, mfj: 210000, mfs: 105000, hoh: 168000, qss: 210000 } }
+  ss_limit: { source: olr, verified: false, value: { single: 75000, mfj: 100000, mfs: 75000, hoh: 100000, qss: 100000 } }
+brackets:
+  main:
+    source: cgs
+    verified: true
+    single: [ { up_to: 10000, rate: 0.02 }, { up_to: 50000, rate: 0.045 }, { up_to: 100000, rate: 0.055 }, { up_to: 200000, rate: 0.06 }, { up_to: 250000, rate: 0.065 }, { up_to: 500000, rate: 0.069 }, { up_to: null, rate: 0.0699 } ]
+    mfj: [ { up_to: 20000, rate: 0.02 }, { up_to: 100000, rate: 0.045 }, { up_to: 200000, rate: 0.055 }, { up_to: 400000, rate: 0.06 }, { up_to: 500000, rate: 0.065 }, { up_to: 1000000, rate: 0.069 }, { up_to: null, rate: 0.0699 } ]
+    mfs: single
+    hoh: [ { up_to: 16000, rate: 0.02 }, { up_to: 80000, rate: 0.045 }, { up_to: 160000, rate: 0.055 }, { up_to: 320000, rate: 0.06 }, { up_to: 400000, rate: 0.065 }, { up_to: 800000, rate: 0.069 }, { up_to: null, rate: 0.0699 } ]
+    qss: mfj
+unsupported:
+  - { when: "in_.retirement", message: "The Connecticut pension and IRA subtraction is not supported yet." }
+  - { when: "fed.line_6b > 0 and fed.line_11 >= c.ss_limit", message: "The partial Connecticut Social Security deduction is not supported yet." }
+  - { when: "fed.line_11 > c.recapture_start", message: "Connecticut benefit recapture is not supported yet." }
+lines:
+  - { id: agi, ref: "5", label: "Connecticut AGI", value: "pos(fed.line_11 - fed.line_6b)" }
+  - { id: exempt, ref: "EX", label: "Personal exemption", value: "pos(c.exemption_max - 1000 * ceil(pos(agi - c.exemption_start) / 1000))" }
+  - { id: taxable, ref: "TI", label: "Taxable income", value: "pos(agi - exempt)" }
+  - { id: phaseout, ref: "AB", label: "2% rate phase-out add-back", value: "min(c.po_max, c.po_amount * ceil(pos(agi - c.po_start) / c.po_step)) if taxable > 0 else 0" }
+  - { id: tax, ref: "6", label: "Tax before credit", value: "bracket_tax('main', taxable) + phaseout" }
+  - { id: credit, ref: "PC", label: "Personal tax credit", value: "tax * ct_credit(status, agi)", round: true }
+  - { id: total, ref: "Tax", label: "Income tax", value: "tax - credit" }
+summary: { taxable_income: taxable, total_tax: total, refundable_credits: null }
+warnings:
+  - { when: "True", text: "The property tax credit, Connecticut EITC and other modifications are not computed." }

@@ -1,0 +1,96 @@
+state: MI
+name: Michigan
+tax_year: 2026
+income_tax: true
+forms:
+- MI-1040
+- Schedule 1
+sources:
+  rate26:
+    title: 'Treasury: 2026 individual income tax rate'
+    url: https://www.michigan.gov/treasury/news/2026/04/15/state-individual-income-tax-rate-for-2026-tax-year-determined
+  wh26:
+    title: 2026 Michigan withholding guide (Form 446)
+    url: https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/SUW/TY2026/446_Withholding-Guide_2026.pdf
+  s1:
+    title: 2025 Schedule 1
+    url: https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2025/Schedule-1.pdf
+  i25:
+    title: 2025 MI-1040 instructions
+    url: https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2025/MI-1040-Book.pdf
+unverified:
+- Subtractions and the earned income credit rate are from 2025 forms.
+inputs:
+  other_state_bond_interest:
+    type: money
+    ask: Interest and dividends from other states' bonds?
+    default: 0
+  us_bond_interest:
+    type: money
+    ask: Interest from U.S. government obligations?
+    default: 0
+  retirement_income:
+    type: money
+    ask: Taxable retirement or pension income (not Social Security)?
+    default: 0
+  federal_eitc:
+    type: money
+    ask: Federal earned income credit on your Form 1040?
+    default: 0
+constants:
+  rate:
+    source: rate26
+    verified: true
+    value: 0.0425
+  exemption:
+    source: wh26
+    verified: true
+    value: 5900
+  eitc_pct:
+    source: i25
+    verified: false
+    value: 0.3
+unsupported:
+- when: in_.retirement_income > 0
+  message: The 2026 Michigan retirement subtraction cap is not sourced yet.
+lines:
+- id: agi
+  ref: '10'
+  label: Federal AGI
+  value: fed.line_11
+- id: additions
+  ref: '11'
+  label: Additions
+  value: in_.other_state_bond_interest
+- id: subtractions
+  ref: '13'
+  label: Subtractions
+  value: fed.line_6b + in_.us_bond_interest
+- id: income
+  ref: '14'
+  label: Income subject to tax
+  value: agi + additions - subtractions
+- id: exemptions
+  ref: '15'
+  label: Exemptions
+  value: c.exemption * (people + dependents)
+- id: taxable
+  ref: '16'
+  label: Taxable income
+  value: pos(income - exemptions)
+- id: tax
+  ref: '17'
+  label: Tax
+  value: taxable * c.rate
+- id: eitc
+  ref: '28'
+  label: Michigan earned income credit
+  value: in_.federal_eitc * c.eitc_pct
+summary:
+  taxable_income: taxable
+  total_tax: tax
+  refundable_credits: eitc
+warnings:
+- when: 'True'
+  text: Special exemptions, homestead property tax credit, tips and overtime deductions and city income taxes are
+    not included.

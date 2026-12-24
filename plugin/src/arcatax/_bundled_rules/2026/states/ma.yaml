@@ -1,0 +1,175 @@
+state: MA
+name: Massachusetts
+tax_year: 2026
+income_tax: true
+forms:
+- '1'
+sources:
+  es26:
+    title: 2026 Form 1-ES instructions and worksheet
+    url: https://www.mass.gov/doc/2026-form-1-es-estimated-tax-payment-vouchers-instructions-and-worksheets/download
+  d26:
+    title: DRAFT 2026 Form 1
+    url: https://www.mass.gov/doc/draft-2026-form-1-massachusetts-resident-income-tax-return/download
+  exm:
+    title: Personal income tax exemptions
+    url: https://www.mass.gov/info-details/personal-income-tax-exemptions
+  i25:
+    title: 2025 Form 1 instructions
+    url: https://www.mass.gov/doc/2025-form-1-instructions/download
+  eitc:
+    title: Massachusetts EITC
+    url: https://www.mass.gov/info-details/massachusetts-earned-income-tax-credit-eitc
+  cftc:
+    title: Child and Family Tax Credit
+    url: https://www.mass.gov/info-details/massachusetts-child-and-family-tax-credit
+  ss:
+    title: Tax expenditure 1.009, Social Security exclusion
+    url: https://budget.digital.mass.gov/govbudget/fy26/tax-expenditure-budget/personal-income-tax/exclusions-from-gross-income/1-009/
+unverified:
+- Exemption amounts are from the draft 2026 form and the exemptions page; rent cap is from 2025.
+- The age 65 amount is $700 on the mass.gov exemptions page and the state tax expenditure budget; a summary of the
+  draft 2026 form read $1,700. Check before
+  filing.
+inputs:
+  short_term_gain:
+    type: money
+    ask: Net short-term capital gain?
+    default: 0
+  collectible_gain:
+    type: money
+    ask: Long-term gain on collectibles or pre-1996 installment sales?
+    default: 0
+  rent_paid:
+    type: money
+    ask: Rent paid in 2026 for your Massachusetts home?
+    default: 0
+  other_dependents_65_or_disabled:
+    type: int
+    ask: Dependents age 13 or older who are 65 or older or disabled (or a disabled spouse)?
+    default: 0
+  federal_eitc:
+    type: money
+    ask: Federal earned income credit on your Form 1040?
+    default: 0
+constants:
+  rate:
+    source: es26
+    verified: true
+    value: 0.05
+  st_rate:
+    source: es26
+    verified: true
+    value: 0.085
+  collectible_rate:
+    source: es26
+    verified: true
+    value: 0.12
+  surtax_rate:
+    source: es26
+    verified: true
+    value: 0.04
+  surtax_start:
+    source: es26
+    verified: true
+    value: 1107750
+  exemption:
+    source: d26
+    verified: false
+    value:
+      single: 4400
+      mfj: 8800
+      mfs: 4400
+      hoh: 6800
+      qss: 8800
+  dependent:
+    source: d26
+    verified: false
+    value: 1000
+  aged:
+    source: exm
+    verified: false
+    value: 700
+  blind:
+    source: exm
+    verified: false
+    value: 2200
+  rent_max:
+    source: i25
+    verified: false
+    value:
+      single: 4000
+      mfj: 4000
+      mfs: 2000
+      hoh: 4000
+      qss: 4000
+  eitc_pct:
+    source: eitc
+    verified: false
+    value: 0.4
+  child_credit:
+    source: cftc
+    verified: false
+    value: 440
+unsupported:
+- when: status == 'qss'
+  message: Massachusetts has no qualifying surviving spouse status on the sourced pages.
+- when: fed.line_10 - hsa_deduction > 0
+  message: Massachusetts does not allow some federal adjustments; those returns are not handled yet.
+lines:
+- id: agi
+  ref: ''
+  label: Federal AGI
+  value: fed.line_11
+- id: ss
+  ref: ''
+  label: Social Security exclusion
+  value: fed.line_6b
+- id: rent
+  ref: '14'
+  label: Rent deduction
+  value: min(in_.rent_paid / 2, c.rent_max)
+- id: exemptions
+  ref: '2'
+  label: Exemptions
+  value: c.exemption + c.dependent * dependents + c.aged * age65 + c.blind * blind
+- id: taxable
+  ref: '21'
+  label: 5% taxable income
+  value: pos(agi - ss - in_.short_term_gain - in_.collectible_gain - rent - exemptions)
+- id: tax_5
+  ref: '22'
+  label: Tax at 5%
+  value: taxable * c.rate
+- id: tax_other
+  ref: '24'
+  label: Short-term and collectible gain tax
+  value: in_.short_term_gain * c.st_rate + in_.collectible_gain * c.collectible_rate
+- id: surtax
+  ref: 28b
+  label: 4% surtax
+  value: pos(taxable + in_.short_term_gain + in_.collectible_gain - c.surtax_start) * c.surtax_rate
+- id: total
+  ref: '28'
+  label: Total tax
+  value: tax_5 + tax_other + surtax
+- id: eitc
+  ref: '43'
+  label: Earned income credit
+  value: in_.federal_eitc * c.eitc_pct
+- id: family_credit
+  ref: '46'
+  label: Child and family tax credit
+  value: 0 if status == 'mfs' else c.child_credit * (dependents_under(13) + in_.other_dependents_65_or_disabled)
+- id: refundable
+  ref: ''
+  label: Refundable credits
+  value: eitc + family_credit
+summary:
+  taxable_income: taxable
+  total_tax: total
+  refundable_credits: refundable
+warnings:
+- when: 'True'
+  text: No Tax Status, limited income credit, FICA deduction, circuit breaker and Massachusetts income differences
+    are not included.

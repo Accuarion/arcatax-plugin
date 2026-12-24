@@ -1,0 +1,20 @@
+description: single, wages only
+return:
+  profile:
+    filing_status: single
+    taxpayer_birth_year: 1990
+    dependents_confirmed: true
+  w2s:
+  - box1_wages: 60000
+    box3_ss_wages: 60000
+    box5_medicare_wages: 60000
+  states:
+    MD:
+      withholding: 0
+      answers:
+        county: montgomery
+expect:
+  taxable: 53450
+  state_tax: 2486
+  local_tax: 1710
+  total_tax: 4196

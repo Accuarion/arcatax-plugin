@@ -1,0 +1,9 @@
+description: single, federal subtraction at cap
+return:
+  profile: { filing_status: single, taxpayer_birth_year: 1990, dependents_confirmed: true }
+  w2s: [ { box1_wages: 100000, box3_ss_wages: 100000, box5_medicare_wages: 100000 } ]
+  states: { OR: { withholding: 0, answers: {  } } }
+expect:
+  fed_sub: 8750
+  taxable: 88350
+  total_tax: 7152

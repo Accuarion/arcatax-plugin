@@ -1,0 +1,7 @@
+state: AK
+name: Alaska
+tax_year: 2026
+income_tax: false
+sources:
+  official: { title: "Alaska Tax Facts, Office of the State Assessor", url: "https://www.commerce.alaska.gov/web/dcra/officeofthestateassessor/alaskataxfacts.aspx" }
+note: "Alaska has no income tax on individuals, so there is no resident return to file."

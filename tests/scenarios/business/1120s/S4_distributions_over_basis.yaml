@@ -1,0 +1,23 @@
+# Frozen from S4_distributions_over_basis.worksheet.md (APPROVED 2026-11-13).
+profile: {nickname: "big draws co", total_assets_end_of_year: 20000}
+shareholders:
+  - {nickname: me, is_officer: true, works_in_business: true, distributions_received: 90000,
+     ownership_periods: [{start: 2026-01-01, end: 2026-12-31, shares: 100}]}
+inputs:
+  sells_products_or_holds_inventory: false
+  aaa_beginning: 10000
+  gross_receipts: 100000
+  officer_compensation: 30000
+  rents: 12000
+  taxes_and_licenses: 2500
+  other_deductions: [{description: supplies, amount: 5500}]
+expected:
+  schedule_m2_a: {"1": 10000, "2": 50000, "3": 0, "4": 0, "5": 0, "6": 60000, "7": 60000, "8": 0}
+  page1: {"1a": 100000, "6": 100000, "7": 30000, "11": 12000, "12": 2500, "20": 5500, "21": 50000, "22": 50000}
+  q11_total_receipts: 100000
+  q11_answer_yes: true
+  form_1125e_required: false
+  schedule_k: {"1": 50000, "16d": 90000, "18": 50000}
+  k17d: {qbi: 50000, w2_wages: 30000, ubia: 0}
+  k1:
+    me: {"1": 50000, "16D": 90000, qbi: 50000, w2_wages: 30000, item_g: "100.0000", item_h: [100, 100]}

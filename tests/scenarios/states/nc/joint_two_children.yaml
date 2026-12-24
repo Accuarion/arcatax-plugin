@@ -1,0 +1,23 @@
+description: joint, two children
+return:
+  profile:
+    filing_status: mfj
+    taxpayer_birth_year: 1990
+    dependents_confirmed: true
+    spouse_birth_year: 1990
+    dependents:
+    - name: Kid1
+      birth_year: 2018
+    - name: Kid2
+      birth_year: 2018
+  w2s:
+  - box1_wages: 90000
+    box3_ss_wages: 90000
+    box5_medicare_wages: 90000
+  states:
+    NC:
+      answers: {}
+expect:
+  taxable: 61500
+  tax: 2454
+  total_tax: 2454

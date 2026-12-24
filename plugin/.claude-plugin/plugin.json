@@ -1,0 +1,47 @@
+{
+  "name": "arcatax",
+  "version": "0.1.0",
+  "description": "Works in Claude Code and Cowork on your computer, not in Claude chat. Prepare US federal tax returns, and draft state income tax returns for full-year residents, with Claude: Form 1040 for individuals, Form 1120-S for S corporations, and Form 1065 for partnerships and LLCs taxed as one. The tax engine and your files stay on your computer, and nothing is sent to Accuarion, the publisher. Claude sees what you type in the chat and the amounts ArcaTax returns, so keep names, SSNs and documents out of the chat. You file the return yourself; ArcaTax does not e-file. A business that files 10 or more returns a year, counting W-2s and 1099s, must e-file through a provider.",
+  "author": {
+    "name": "Accuarion"
+  },
+  "homepage": "https://github.com/Accuarion/arcatax-plugin",
+  "repository": "https://github.com/Accuarion/arcatax-plugin",
+  "license": "MIT",
+  "keywords": [
+    "tax",
+    "form-1040",
+    "form-1120-s",
+    "form-1065",
+    "mcp",
+    "local-first",
+    "privacy"
+  ],
+  "skills": [
+    "./skills/tax-interview",
+    "./skills/business-interview",
+    "./skills/setup"
+  ],
+  "mcpServers": {
+    "arcatax": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory", "${CLAUDE_PLUGIN_ROOT}",
+        "--project", "${CLAUDE_PLUGIN_ROOT}",
+        "--frozen", "--isolated", "--no-dev", "--no-build", "--no-config", "--no-python-downloads",
+        "${CLAUDE_PLUGIN_ROOT}/server.py"
+      ]
+    },
+    "arcatax-business": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory", "${CLAUDE_PLUGIN_ROOT}",
+        "--project", "${CLAUDE_PLUGIN_ROOT}",
+        "--frozen", "--isolated", "--no-dev", "--no-build", "--no-config", "--no-python-downloads",
+        "${CLAUDE_PLUGIN_ROOT}/server.py", "business"
+      ]
+    }
+  }
+}

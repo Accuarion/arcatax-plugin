@@ -1,0 +1,11 @@
+# Taxable 40,000 - 11,200 - 2,000 = 26,800. Tax 879.975 + 5.40% x 5,900 = 1,199. Child credit 1,000 + 500.
+description: head of household, two young children
+return:
+  profile:
+    filing_status: hoh
+    taxpayer_birth_year: 1992
+    dependents: [ { name: A, birth_year: 2024 }, { name: B, birth_year: 2018 } ]
+    dependents_confirmed: true
+  w2s: [ { box1_wages: 40000, box3_ss_wages: 40000, box5_medicare_wages: 40000 } ]
+  states: { NY: { answers: { locality: none } } }
+expect: { taxable: 26800, nys_tax: 1199, child_credit: 1500, total_tax: 1199, refund: 301 }

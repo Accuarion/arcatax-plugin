@@ -1,0 +1,13 @@
+# Taxable 80,000 - 11,800 = 68,200. Tax 857.16 + 4% x (68,200 - 54,314) = 1,413. Exemptions 316 + 2 x 491 = 1,298.
+# 115 is left; the 120 renter's credit is limited to it.
+description: joint, renter, two children
+return:
+  profile:
+    filing_status: mfj
+    taxpayer_birth_year: 1988
+    spouse_birth_year: 1989
+    dependents: [ { name: A, birth_year: 2018 }, { name: B, birth_year: 2021 } ]
+    dependents_confirmed: true
+  w2s: [ { box1_wages: 80000, box3_ss_wages: 80000, box5_medicare_wages: 80000 } ]
+  states: { CA: { answers: { full_year_health_coverage: true, renter: true } } }
+expect: { taxable: 68200, tax: 1413, exemptions: 1298, renter_credit: 115, total_tax: 0 }

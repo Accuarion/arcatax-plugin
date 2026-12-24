@@ -1,0 +1,40 @@
+state: WI
+name: Wisconsin
+tax_year: 2026
+income_tax: true
+forms: ["1"]
+sources:
+  es: { title: "2026 Form 1-ES instructions", url: "https://www.revenue.wi.gov/TaxForms2026/2026-Form1-ES-Inst.pdf" }
+  pb106: { title: "Publication 106, Wisconsin Tax Information for Retirees", url: "https://www.revenue.wi.gov/DOR%20Publications/pb106.pdf" }
+inputs:
+  wi_subtractions: { type: money, ask: "Other Wisconsin subtractions (such as US obligation interest)?", default: 0 }
+constants:
+  std_max: { source: es, verified: true, value: { single: 13960, mfj: 25840, mfs: 12280, hoh: 18030, qss: 0 } }
+  std_start: { source: es, verified: true, value: { single: 20120, mfj: 29040, mfs: 13780, hoh: 20120, qss: 0 } }
+  std_rate: { source: es, verified: true, value: { single: 0.12, mfj: 0.19778, mfs: 0.19778, hoh: 0.22515, qss: 0 } }
+  single_std_max: { source: es, verified: true, value: 13960 }
+  exemption: { source: es, verified: true, value: 700 }
+  age_exemption: { source: es, verified: true, value: 250 }
+brackets:
+  main:
+    source: es
+    verified: true
+    single: [ { up_to: 15110, rate: 0.035 }, { up_to: 51950, rate: 0.044 }, { up_to: 332720, rate: 0.053 }, { up_to: null, rate: 0.0765 } ]
+    mfj: [ { up_to: 20150, rate: 0.035 }, { up_to: 69260, rate: 0.044 }, { up_to: 443630, rate: 0.053 }, { up_to: null, rate: 0.0765 } ]
+    mfs: [ { up_to: 10080, rate: 0.035 }, { up_to: 34630, rate: 0.044 }, { up_to: 221820, rate: 0.053 }, { up_to: null, rate: 0.0765 } ]
+    hoh: single
+    qss: single
+unsupported:
+  - { when: "status == 'qss'", message: "Wisconsin qualifying surviving spouse is not supported yet." }
+lines:
+  - { id: agi, ref: "1", label: "Federal AGI", value: "fed.line_11" }
+  - { id: income, ref: "5", label: "Wisconsin income", value: "agi - fed.line_6b - in_.wi_subtractions" }
+  - { id: std, ref: "8", label: "Standard deduction", value: "max(pos(c.std_max - c.std_rate * pos(income - c.std_start)), pos(c.single_std_max - 0.12 * pos(income - 20120))) if status == 'hoh' else pos(c.std_max - c.std_rate * pos(income - c.std_start))" }
+  - { id: exemptions, ref: "10", label: "Exemptions", value: "c.exemption * (people + dependents) + c.age_exemption * age65" }
+  - { id: taxable, ref: "11", label: "Taxable income", value: "pos(income - std - exemptions)" }
+  - { id: total, ref: "12", label: "Tax", value: "bracket_tax('main', taxable)" }
+summary: { taxable_income: taxable, total_tax: total, refundable_credits: null }
+warnings:
+  - { when: "age65 > 0", text: "Wisconsin's age 67 retirement income exclusion is not figured; tax may be overstated." }
+  - { when: "fed.line_7 > 0", text: "Wisconsin's capital gain subtraction is not figured; tax may be overstated." }
+  - { when: "True", text: "Married couple, school property tax, itemized deduction and earned income credits are not figured." }

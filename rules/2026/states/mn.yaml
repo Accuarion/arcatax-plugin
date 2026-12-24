@@ -1,0 +1,38 @@
+state: MN
+name: Minnesota
+tax_year: 2026
+income_tax: true
+forms: ["M1"]
+sources:
+  br: { title: "MN 2026 brackets, standard deduction, dependent exemption", url: "https://www.revenue.state.mn.us/mndor-pp/21641" }
+  adj: { title: "MN inflation-adjusted amounts 2026", url: "https://www.revenue.state.mn.us/sites/default/files/2025-12/inflation-adjusted-amounts-2026.pdf" }
+unverified:
+  - "Minnesota credits, additions and subtractions are not computed."
+constants:
+  std: { source: br, verified: true, value: { single: 15300, mfj: 30600, mfs: 15300, hoh: 23000, qss: 30600 } }
+  aged: { source: adj, verified: true, value: { single: 2000, mfj: 1600, mfs: 1600, hoh: 2000, qss: 1600 } }
+  dep_exemption: { source: br, verified: true, value: 5300 }
+  dep_phaseout: { source: adj, verified: true, value: { single: 244500, mfj: 366700, mfs: 183350, hoh: 305600, qss: 366700 } }
+  limit_start: { source: adj, verified: true, value: { single: 244400, mfj: 244400, mfs: 122200, hoh: 244400, qss: 244400 } }
+brackets:
+  main:
+    source: br
+    verified: true
+    single: [ { up_to: 33310, rate: 0.0535 }, { up_to: 109430, rate: 0.068 }, { up_to: 203150, rate: 0.0785 }, { up_to: null, rate: 0.0985 } ]
+    mfj: [ { up_to: 48700, rate: 0.0535 }, { up_to: 193480, rate: 0.068 }, { up_to: 337930, rate: 0.0785 }, { up_to: null, rate: 0.0985 } ]
+    mfs: [ { up_to: 24350, rate: 0.0535 }, { up_to: 96740, rate: 0.068 }, { up_to: 168965, rate: 0.0785 }, { up_to: null, rate: 0.0985 } ]
+    hoh: [ { up_to: 41010, rate: 0.0535 }, { up_to: 164800, rate: 0.068 }, { up_to: 270060, rate: 0.0785 }, { up_to: null, rate: 0.0985 } ]
+    qss: mfj
+unsupported:
+  - { when: "fed.line_11 > c.limit_start", message: "Minnesota limits deductions at this income; the limitation is not built." }
+  - { when: "dependents > 0 and fed.line_11 > c.dep_phaseout", message: "Minnesota dependent exemption phase-out is not built." }
+  - { when: "fed.line_6b > 0", message: "Minnesota Social Security subtraction is not built." }
+lines:
+  - { id: agi, ref: "1", label: "Federal AGI", value: "fed.line_11" }
+  - { id: std, ref: "2", label: "Standard deduction", value: "c.std + c.aged * (age65 + blind)" }
+  - { id: exemptions, ref: "3", label: "Dependent exemptions", value: "c.dep_exemption * dependents" }
+  - { id: taxable, ref: "4", label: "Taxable income", value: "pos(agi - std - exemptions)" }
+  - { id: tax, ref: "5", label: "Tax", value: "bracket_tax('main', taxable)" }
+summary: { taxable_income: taxable, total_tax: tax, refundable_credits: null }
+warnings:
+  - { when: "True", text: "Uses the standard deduction; Minnesota itemized deductions and credits are not computed." }

@@ -1,0 +1,35 @@
+state: WV
+name: West Virginia
+tax_year: 2026
+income_tax: true
+forms: ["IT-140"]
+sources:
+  code4j: { title: "W. Va. Code 11-21-4j", url: "https://code.wvlegislature.gov/11-21-4j/" }
+  code16: { title: "W. Va. Code 11-21-16", url: "https://code.wvlegislature.gov/pdf/11-21-16/" }
+  code12: { title: "W. Va. Code 11-21-12", url: "https://code.wvlegislature.gov/11-21-12/" }
+unverified:
+  - "The $8,000 senior modification is applied to the return as a whole, not to each spouse's own income."
+inputs:
+  us_bond_interest: { type: money, ask: "Interest from US government obligations included in federal income?", default: 0 }
+constants:
+  exemption: { source: code16, verified: true, value: 2000 }
+  senior: { source: code12, verified: true, value: 8000 }
+brackets:
+  main:
+    source: code4j
+    verified: true
+    single: [ { up_to: 10000, rate: 0.0211 }, { up_to: 25000, rate: 0.0281 }, { up_to: 40000, rate: 0.0316 }, { up_to: 60000, rate: 0.0422 }, { up_to: null, rate: 0.0458 } ]
+    mfj: single
+    mfs: [ { up_to: 5000, rate: 0.0211 }, { up_to: 12500, rate: 0.0281 }, { up_to: 20000, rate: 0.0316 }, { up_to: 30000, rate: 0.0422 }, { up_to: null, rate: 0.0458 } ]
+    hoh: single
+    qss: single
+lines:
+  - { id: agi, ref: "1", label: "Federal AGI", value: "fed.line_11" }
+  - { id: subs, ref: "3", label: "Social Security and US interest", value: "fed.line_6b + in_.us_bond_interest" }
+  - { id: senior_mod, ref: "3", label: "Senior modification", value: "pos(c.senior * age65 - subs)" }
+  - { id: exemptions, ref: "5", label: "Exemptions", value: "c.exemption * (people + dependents)" }
+  - { id: taxable, ref: "6", label: "Taxable income", value: "pos(agi - subs - senior_mod - exemptions)" }
+  - { id: total, ref: "8", label: "Tax", value: "bracket_tax('main', taxable)" }
+summary: { taxable_income: taxable, total_tax: total, refundable_credits: null }
+warnings:
+  - { when: "True", text: "West Virginia low-income exclusion, family tax credit, disability modification and surviving spouse exemption are not figured." }

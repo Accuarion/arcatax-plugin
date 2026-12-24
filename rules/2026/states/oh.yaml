@@ -1,0 +1,41 @@
+state: OH
+name: Ohio
+tax_year: 2026
+income_tax: true
+forms: ["IT 1040"]
+sources:
+  rc: { title: "Ohio R.C. 5747.02", url: "https://codes.ohio.gov/ohio-revised-code/section-5747.02" }
+  d: { title: "DRAFT 2026 IT 1040 booklet", url: "https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/forms/DRAFTS/2026/it1040-booklet-draft.pdf" }
+unverified:
+  - "Exemptions and credits are from the draft 2026 booklet."
+  - "The draft booklet cover letter says 26,650; the statute page says 26,050, which is used."
+inputs:
+  both_spouses_500: { type: bool, ask: "If filing jointly, does each spouse have at least $500 of qualifying income?", default: false }
+constants:
+  exemption_credit: { source: d, verified: false, value: 20 }
+  joint_max: { source: d, verified: false, value: 650 }
+brackets:
+  main:
+    source: rc
+    verified: true
+    single: [ { up_to: 26050, rate: 0.0 }, { up_to: null, rate: 0.0275 } ]
+    mfj: single
+    mfs: single
+    hoh: single
+    qss: single
+unsupported:
+  - { when: "earned_income != wages", message: "Ohio business income is taxed separately; not built." }
+lines:
+  - { id: agi, ref: "3", label: "Ohio AGI (federal AGI less Social Security)", value: "fed.line_11 - fed.line_6b" }
+  - { id: per_exemption, ref: "4a", label: "Amount per exemption", value: "0 if agi >= 500000 else 2400 if agi <= 40000 else 2150 if agi <= 80000 else 1900" }
+  - { id: exemptions, ref: "4", label: "Exemptions", value: "per_exemption * (people + dependents)" }
+  - { id: taxable, ref: "5", label: "Ohio taxable income", value: "pos(agi - exemptions)" }
+  - { id: tax, ref: "8a", label: "Tax before credits", value: "bracket_tax('main', taxable) + (332 if taxable > 26050 else 0)", round: false }
+  - { id: exemption_credit, ref: "9a", label: "Exemption credit", value: "min(tax, c.exemption_credit * (people + dependents)) if taxable < 30000 else 0" }
+  - { id: after, ref: "9b", label: "Tax after exemption credit", value: "tax - exemption_credit", round: false }
+  - { id: joint_rate, ref: "11a", label: "Joint filing credit rate", value: "0 if status != 'mfj' or not in_.both_spouses_500 or agi >= 500000 else 0.20 if taxable <= 25000 else 0.15 if taxable <= 50000 else 0.10 if taxable <= 75000 else 0.05", round: false }
+  - { id: joint_credit, ref: "11", label: "Joint filing credit", value: "min(c.joint_max, after * joint_rate)" }
+  - { id: total, ref: "13", label: "Total tax", value: "rnd(after - joint_credit)" }
+summary: { taxable_income: taxable, total_tax: total, refundable_credits: null }
+warnings:
+  - { when: "True", text: "Retirement, senior and other credits, other adjustments and school district income tax are not computed." }

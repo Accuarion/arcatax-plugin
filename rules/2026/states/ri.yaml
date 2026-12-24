@@ -1,0 +1,39 @@
+state: RI
+name: Rhode Island
+tax_year: 2026
+income_tax: true
+forms: ["RI-1040"]
+sources:
+  adv: { title: "ADV 2025-22 inflation adjustments (tax year 2026)", url: "https://tax.ri.gov/sites/g/files/xkgbur541/files/2025-11/ADV_2025_22_Inflation_Adjustments.pdf" }
+unverified:
+  - "The 20% per step phase-out of the deduction and exemptions is inferred from the advisory's range and increment."
+inputs:
+  us_bond_interest: { type: money, ask: "Interest from US government obligations included in federal income?", default: 0 }
+constants:
+  std_deduction: { source: adv, verified: true, value: { single: 11200, mfj: 22400, mfs: 11200, hoh: 16800, qss: 22400 } }
+  exemption: { source: adv, verified: true, value: 5250 }
+  phase_start: { source: adv, verified: true, value: 261000 }
+  phase_step: { source: adv, verified: true, value: 7450 }
+brackets:
+  main:
+    source: adv
+    verified: true
+    single: [ { up_to: 82050, rate: 0.0375 }, { up_to: 186450, rate: 0.0475 }, { up_to: null, rate: 0.0599 } ]
+    mfj: single
+    mfs: single
+    hoh: single
+    qss: single
+unsupported:
+  - { when: "fed.line_6b > 0", message: "Rhode Island Social Security modification for 2026 is not sourced yet." }
+lines:
+  - { id: agi, ref: "1", label: "Federal AGI", value: "fed.line_11" }
+  - { id: modified, ref: "3", label: "Modified federal AGI", value: "agi - in_.us_bond_interest" }
+  - { id: keep, ref: "W", label: "Share of deduction and exemptions kept", value: "pos(1 - 0.2 * ceil(pos(modified - c.phase_start) / c.phase_step))", round: false }
+  - { id: std, ref: "4", label: "Standard deduction", value: "c.std_deduction * keep" }
+  - { id: exemptions, ref: "6", label: "Exemptions", value: "c.exemption * (people + dependents) * keep" }
+  - { id: taxable, ref: "7", label: "Taxable income", value: "pos(modified - std - exemptions)" }
+  - { id: tax, ref: "8", label: "Tax", value: "bracket_tax('main', taxable)" }
+  - { id: total, ref: "T", label: "Total tax", value: "tax" }
+summary: { taxable_income: taxable, total_tax: total, refundable_credits: null }
+warnings:
+  - { when: "True", text: "Rhode Island earned income credit, property tax relief credit and pension modification are not figured." }

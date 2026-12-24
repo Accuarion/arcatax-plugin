@@ -1,0 +1,40 @@
+state: DC
+name: District of Columbia
+tax_year: 2026
+income_tax: true
+forms: ["D-40"]
+sources:
+  notice: { title: "OTR Notice of Oct. 1, 2026, Tax Changes", url: "https://otr.cfo.dc.gov/release/notice-oct-1-2026-tax-changes" }
+  es: { title: "2026 D-40ES booklet", url: "https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/2026_D40ES_Book_wLinks04012026.pdf" }
+unverified:
+  - "The April 2026 D-40ES booklet shows federal standard deduction amounts; the later Oct. 1 OTR notice amounts are used."
+  - "Additional aged and blind amounts come from the April 2026 D-40ES booklet."
+inputs:
+  itemize: { type: bool, ask: "Will you itemize deductions on your DC return?", default: false }
+  retirement: { type: bool, ask: "Did you receive a pension, annuity or IRA distribution in 2026?" }
+  new_deductions: { type: money, ask: "Federal deductions claimed for qualified tips, overtime, car loan interest and seniors?", default: 0 }
+constants:
+  std_deduction: { source: notice, verified: true, value: { single: 15000, mfj: 30000, mfs: 15000, hoh: 22500, qss: 30000 } }
+  addl_ded: { source: es, verified: false, value: { single: 2050, mfj: 1650, mfs: 1650, hoh: 2050, qss: 1650 } }
+brackets:
+  main:
+    source: es
+    verified: true
+    single: [ { up_to: 10000, rate: 0.04 }, { up_to: 40000, rate: 0.06 }, { up_to: 60000, rate: 0.065 }, { up_to: 250000, rate: 0.085 }, { up_to: 500000, rate: 0.0925 }, { up_to: 1000000, rate: 0.0975 }, { up_to: null, rate: 0.1075 } ]
+    mfj: single
+    mfs: single
+    hoh: single
+    qss: single
+unsupported:
+  - { when: "in_.itemize", message: "DC itemized deductions are not supported yet." }
+  - { when: "in_.retirement", message: "DC treatment of retirement income is not supported yet." }
+  - { when: "fed.line_6b > 0", message: "DC treatment of Social Security is not supported yet." }
+lines:
+  - { id: agi, ref: "AGI", label: "DC adjusted gross income", value: "fed.line_11" }
+  - { id: ded, ref: "Ded", label: "Deductions", value: "c.std_deduction + c.addl_ded * (age65 + blind) + in_.new_deductions" }
+  - { id: taxable, ref: "TI", label: "Taxable income", value: "pos(agi - ded)" }
+  - { id: total, ref: "Tax", label: "Tax", value: "bracket_tax('main', taxable)" }
+summary: { taxable_income: taxable, total_tax: total, refundable_credits: null }
+warnings:
+  - { when: "status == 'mfj'", text: "DC lets spouses file separately on one return, which can lower tax. Not computed." }
+  - { when: "True", text: "DC credits (EITC, Schedule H, child care) are not computed." }

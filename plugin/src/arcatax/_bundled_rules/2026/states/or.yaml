@@ -1,0 +1,48 @@
+state: OR
+name: Oregon
+tax_year: 2026
+income_tax: true
+forms: ["OR-40"]
+sources:
+  est_2026: { title: "2026 Publication OR-ESTIMATE", url: "https://www.oregon.gov/dor/forms/FormsPubs/publication-or-estimate_101-026_2026.pdf" }
+  wh_2026: { title: "2026 Oregon withholding tax formulas", url: "https://www.oregon.gov/dor/forms/FormsPubs/withholding-tax-formulas_206-436_2026.pdf" }
+  or17_2025: { title: "2025 Publication OR-17", url: "https://www.oregon.gov/dor/forms/FormsPubs/publication-or-17_101-431_2025.pdf" }
+  vet: { title: "Publication OR-PIT-VET", url: "https://www.oregon.gov/dor/forms/FormsPubs/publication-or-pit-vet_101-009.pdf" }
+unverified:
+  - "Federal tax subtraction phase-out steps come from the 2026 withholding formulas (by wages), applied here to federal AGI."
+  - "Extra standard deduction for age 65 or blind uses 2025 amounts."
+  - "Federal tax liability is estimated as 1040 line 16 less line 19."
+inputs:
+  us_bond_interest: { type: money, ask: "Interest from US government obligations included in federal income?", default: 0 }
+constants:
+  std_deduction: { source: est_2026, verified: true, value: { single: 2900, mfj: 5800, mfs: 2900, hoh: 4650, qss: 5800 } }
+  extra_std: { source: or17_2025, verified: false, value: { single: 1200, mfj: 1000, mfs: 1000, hoh: 1200, qss: 1000 } }
+  fed_sub_max: { source: est_2026, verified: true, value: 8750 }
+  phase_start: { source: wh_2026, verified: false, value: { single: 125000, mfj: 250000, mfs: 125000, hoh: 125000, qss: 250000 } }
+  phase_width: { source: wh_2026, verified: false, value: { single: 5000, mfj: 10000, mfs: 5000, hoh: 5000, qss: 10000 } }
+  exemption_credit: { source: est_2026, verified: true, value: 260 }
+  exemption_limit: { source: est_2026, verified: true, value: { single: 100000, mfj: 200000, mfs: 100000, hoh: 200000, qss: 200000 } }
+brackets:
+  main:
+    source: est_2026
+    verified: true
+    single: [ { up_to: 4550, rate: 0.0475 }, { up_to: 11400, rate: 0.0675 }, { up_to: 125000, rate: 0.0875 }, { up_to: null, rate: 0.099 } ]
+    mfj: [ { up_to: 9100, rate: 0.0475 }, { up_to: 22800, rate: 0.0675 }, { up_to: 250000, rate: 0.0875 }, { up_to: null, rate: 0.099 } ]
+    mfs: single
+    hoh: mfj
+    qss: mfj
+unsupported:
+  - { when: "status == 'mfs'", message: "Oregon married filing separately is not supported yet (subtraction limit not sourced for 2026)." }
+  - { when: "status == 'hoh' and fed.line_11 >= 125000", message: "Oregon head of household subtraction phase-out is not sourced at this income." }
+lines:
+  - { id: agi, ref: "1", label: "Federal AGI", value: "fed.line_11" }
+  - { id: fed_sub, ref: "2", label: "Federal tax subtraction", value: "min(pos(fed.line_16 - fed.line_19), pos(c.fed_sub_max - 1750 * (floor((agi - c.phase_start) / c.phase_width) + 1 if agi >= c.phase_start else 0)))" }
+  - { id: subs, ref: "3", label: "Social Security and US interest", value: "fed.line_6b + in_.us_bond_interest" }
+  - { id: std, ref: "4", label: "Standard deduction", value: "c.std_deduction + c.extra_std * (age65 + blind)" }
+  - { id: taxable, ref: "5", label: "Taxable income", value: "pos(agi - fed_sub - subs - std)" }
+  - { id: tax, ref: "6", label: "Tax", value: "bracket_tax('main', taxable)" }
+  - { id: credit, ref: "7", label: "Exemption credit", value: "min(tax, c.exemption_credit * (people + dependents)) if agi <= c.exemption_limit else 0" }
+  - { id: total, ref: "8", label: "Total tax", value: "tax - credit" }
+summary: { taxable_income: taxable, total_tax: total, refundable_credits: null }
+warnings:
+  - { when: "True", text: "Oregon itemized deductions and other credits are not figured; if you itemized federally your tax may be lower." }

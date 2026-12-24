@@ -1,0 +1,118 @@
+state: IL
+name: Illinois
+tax_year: 2026
+income_tax: true
+forms:
+- IL-1040
+sources:
+  bul26:
+    title: IDOR Informational Bulletin FY 2026-15, 2026 personal exemption
+    url: https://tax.illinois.gov/content/dam/soi/en/web/tax/research/publications/bulletins/documents/2026/fy-2026-15.pdf
+  wh26:
+    title: Booklet IL-700-T withholding tax tables, current edition (tax rate)
+    url: https://tax.illinois.gov/content/dam/soi/en/web/tax/forms/withholding/documents/currentyear/il-700-t.pdf
+  i1040:
+    title: 2025 IL-1040 instructions
+    url: https://tax.illinois.gov/content/dam/soi/en/web/tax/forms/incometax/documents/currentyear/individual/il-1040-instr.pdf
+  pub132:
+    title: Publication 132, Illinois EITC (tax year 2025)
+    url: https://tax.illinois.gov/content/dam/soi/en/web/tax/research/publications/pubs/documents/pub-132.pdf
+  ctc:
+    title: Illinois Child Tax Credit
+    url: https://tax.illinois.gov/individuals/credits/child-tax-credit.html
+unverified:
+- The age 65 / blind amount, the income limit on exemptions, and the earned income and child tax credit rates are
+  from 2025 guidance.
+inputs:
+  tax_exempt_interest:
+    type: money
+    ask: Federally tax-exempt interest and dividends (Form 1040 line 2a)?
+    default: 0
+  retirement_income:
+    type: money
+    ask: Federally taxed retirement plan, IRA or pension income (not Social Security)?
+    default: 0
+  federal_eitc:
+    type: money
+    ask: Federal earned income credit on your Form 1040?
+    default: 0
+constants:
+  rate:
+    source: wh26
+    verified: true
+    value: 0.0495
+  exemption:
+    source: bul26
+    verified: true
+    value: 2925
+  aged_blind:
+    source: i1040
+    verified: false
+    value: 1000
+  exemption_agi_limit:
+    source: i1040
+    verified: false
+    value:
+      single: 250000
+      mfj: 500000
+      mfs: 250000
+      hoh: 250000
+      qss: 250000
+  eitc_pct:
+    source: pub132
+    verified: false
+    value: 0.2
+  ctc_pct:
+    source: ctc
+    verified: false
+    value: 0.4
+unsupported: []
+lines:
+- id: agi
+  ref: '1'
+  label: Federal AGI
+  value: fed.line_11
+- id: additions
+  ref: '2'
+  label: Tax-exempt interest added back
+  value: in_.tax_exempt_interest
+- id: retirement
+  ref: '5'
+  label: Retirement and Social Security subtraction
+  value: fed.line_6b + in_.retirement_income
+- id: base
+  ref: '9'
+  label: Base income
+  value: pos(agi + additions - retirement)
+- id: exemption
+  ref: '10'
+  label: Exemption allowance
+  value: 0 if agi > c.exemption_agi_limit else c.exemption * (people + dependents) + c.aged_blind * (age65 + blind)
+- id: taxable
+  ref: '11'
+  label: Net income
+  value: pos(base - exemption)
+- id: tax
+  ref: '12'
+  label: Income tax
+  value: taxable * c.rate
+- id: eitc
+  ref: '29'
+  label: Illinois earned income credit
+  value: in_.federal_eitc * c.eitc_pct
+- id: child_credit
+  ref: '30'
+  label: Illinois child tax credit
+  value: eitc * c.ctc_pct if dependents_under(12) > 0 else 0
+- id: refundable
+  ref: ''
+  label: Refundable credits
+  value: eitc + child_credit
+summary:
+  taxable_income: taxable
+  total_tax: tax
+  refundable_credits: refundable
+warnings:
+- when: 'True'
+  text: Property tax, K-12 education expense and U.S. Treasury interest adjustments are not included; they can only
+    lower the tax.

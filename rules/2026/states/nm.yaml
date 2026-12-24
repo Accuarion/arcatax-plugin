@@ -1,0 +1,35 @@
+state: NM
+name: New Mexico
+tax_year: 2026
+income_tax: true
+forms: ["PIT-1"]
+sources:
+  hb252: { title: "NM 2024 HB 252", url: "https://www.nmlegis.gov/Sessions/24%20Regular/bills/house/HB0252.html" }
+  i: { title: "2025 PIT-1 instructions", url: "https://realfile.tax.newmexico.gov/2025pit-1-ins.pdf" }
+unverified:
+  - "Return structure and dependent deduction are from the 2025 PIT-1 instructions."
+constants:
+  dependent_deduction: { source: i, verified: false, value: 4000 }
+  lmi_limit: { source: i, verified: false, value: { single: 36667, mfj: 55000, mfs: 27500, hoh: 55000, qss: 55000 } }
+brackets:
+  main:
+    source: hb252
+    verified: true
+    single: [ { up_to: 5500, rate: 0.015 }, { up_to: 16500, rate: 0.032 }, { up_to: 33500, rate: 0.043 }, { up_to: 66500, rate: 0.047 }, { up_to: 210000, rate: 0.049 }, { up_to: null, rate: 0.059 } ]
+    mfj: [ { up_to: 8000, rate: 0.015 }, { up_to: 25000, rate: 0.032 }, { up_to: 50000, rate: 0.043 }, { up_to: 100000, rate: 0.047 }, { up_to: 315000, rate: 0.049 }, { up_to: null, rate: 0.059 } ]
+    mfs: [ { up_to: 4000, rate: 0.015 }, { up_to: 12500, rate: 0.032 }, { up_to: 25000, rate: 0.043 }, { up_to: 50000, rate: 0.047 }, { up_to: 157500, rate: 0.049 }, { up_to: null, rate: 0.059 } ]
+    hoh: mfj
+    qss: mfj
+unsupported:
+  - { when: "fed.line_11 <= c.lmi_limit", message: "New Mexico low and middle income exemption is not built." }
+  - { when: "fed.line_6b > 0", message: "New Mexico Social Security exemption is not built." }
+  - { when: "item.state_local_income_or_sales_tax > 0", message: "New Mexico add-back of itemized state taxes is not built." }
+lines:
+  - { id: agi, ref: "9", label: "Federal AGI", value: "fed.line_11" }
+  - { id: fed_ded, ref: "12", label: "Federal deduction", value: "fed.line_12e" }
+  - { id: dep_ded, ref: "13", label: "Dependent deduction", value: "c.dependent_deduction * pos(dependents - 1) if status == 'hoh' or status == 'mfj' else 0" }
+  - { id: taxable, ref: "17", label: "Taxable income", value: "pos(agi - fed_ded - dep_ded)" }
+  - { id: tax, ref: "18", label: "Tax", value: "bracket_tax('main', taxable)" }
+summary: { taxable_income: taxable, total_tax: tax, refundable_credits: null }
+warnings:
+  - { when: "True", text: "New Mexico rebates, credits and PIT-ADJ adjustments are not computed." }

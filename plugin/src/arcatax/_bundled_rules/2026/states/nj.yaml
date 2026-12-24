@@ -1,0 +1,33 @@
+state: NJ
+name: New Jersey
+tax_year: 2026
+income_tax: true
+forms: ["NJ-1040"]
+sources:
+  i: { title: "2026 NJ-1040 instructions", url: "https://www.nj.gov/treasury/taxation/pdf/current/1040i.pdf" }
+unverified: []
+inputs:
+  wage_difference: { type: money, negative: true, ask: "NJ wages (W-2 box 16) minus federal wages (box 1), for all NJ W-2s?" }
+constants:
+  personal: { source: i, verified: true, value: 1000 }
+  dependent: { source: i, verified: true, value: 1500 }
+  threshold: { source: i, verified: true, value: { single: 10000, mfj: 20000, mfs: 10000, hoh: 20000, qss: 20000 } }
+brackets:
+  main:
+    source: i
+    verified: true
+    single: [ { up_to: 20000, rate: 0.014 }, { up_to: 35000, rate: 0.0175 }, { up_to: 40000, rate: 0.035 }, { up_to: 75000, rate: 0.05525 }, { up_to: 500000, rate: 0.0637 }, { up_to: 1000000, rate: 0.0897 }, { up_to: null, rate: 0.1075 } ]
+    mfj: [ { up_to: 20000, rate: 0.014 }, { up_to: 50000, rate: 0.0175 }, { up_to: 70000, rate: 0.0245 }, { up_to: 80000, rate: 0.035 }, { up_to: 150000, rate: 0.05525 }, { up_to: 500000, rate: 0.0637 }, { up_to: 1000000, rate: 0.0897 }, { up_to: null, rate: 0.1075 } ]
+    mfs: single
+    hoh: mfj
+    qss: mfj
+unsupported:
+  - { when: "earned_income != wages or fed.line_7 < 0", message: "New Jersey figures business income and losses by category; not built." }
+lines:
+  - { id: gross, ref: "1", label: "NJ gross income", value: "fed.line_11 - fed.line_6b + hsa_deduction + in_.wage_difference" }
+  - { id: exemptions, ref: "2", label: "Exemptions", value: "c.personal * (people + age65 + blind) + c.dependent * dependents" }
+  - { id: taxable, ref: "3", label: "Taxable income", value: "pos(gross - exemptions)" }
+  - { id: tax, ref: "4", label: "Tax", value: "bracket_tax('main', taxable) if gross > c.threshold else 0" }
+summary: { taxable_income: taxable, total_tax: tax, refundable_credits: null }
+warnings:
+  - { when: "True", text: "Property tax deduction or credit, pension exclusion, veteran and college exemptions and credits are not computed." }

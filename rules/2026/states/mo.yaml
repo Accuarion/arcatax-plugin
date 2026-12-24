@@ -1,0 +1,43 @@
+state: MO
+name: Missouri
+tax_year: 2026
+income_tax: true
+forms: ["MO-1040"]
+sources:
+  yr: { title: "MO individual income tax year changes", url: "https://dor.mo.gov/taxation/individual/tax-types/income/year-changes/" }
+  a: { title: "2026 MO-1040A instructions", url: "https://dor.mo.gov/forms/MO-1040A%20Instructions_2026.pdf" }
+  cg: { title: "MO capital gains subtraction FAQ", url: "https://dor.mo.gov/faq/taxation/individual/capital-gains-subtraction.html" }
+unverified:
+  - "Missouri posted 2026 forms before the IRS finalized federal instructions; line references may change."
+inputs:
+  federal_tax: { type: money, ask: "Federal tax from MO-1040A line 4a (ask for the amount shown in the instructions)?" }
+  both_spouses_have_income: { type: bool, ask: "If filing jointly, do both spouses have their own income?", default: false }
+constants:
+  std: { source: yr, verified: true, value: { single: 16100, mfj: 32200, mfs: 16100, hoh: 24150, qss: 32200 } }
+  aged: { source: yr, verified: true, value: { single: 2050, mfj: 1650, mfs: 1650, hoh: 2050, qss: 1650 } }
+  fed_cap: { source: a, verified: true, value: { single: 5000, mfj: 10000, mfs: 5000, hoh: 5000, qss: 5000 } }
+  hoh_exemption: { source: a, verified: true, value: { single: 0, mfj: 0, mfs: 0, hoh: 1400, qss: 1400 } }
+brackets:
+  main:
+    source: yr
+    verified: true
+    single: [ { up_to: 1348, rate: 0.0 }, { up_to: 2696, rate: 0.02 }, { up_to: 4044, rate: 0.025 }, { up_to: 5392, rate: 0.03 }, { up_to: 6740, rate: 0.035 }, { up_to: 8088, rate: 0.04 }, { up_to: 9436, rate: 0.045 }, { up_to: null, rate: 0.047 } ]
+    mfj: single
+    mfs: single
+    hoh: single
+    qss: single
+unsupported:
+  - { when: "status == 'mfj' and in_.both_spouses_have_income", message: "Missouri figures each spouse separately; two-income joint returns are not built." }
+  - { when: "fed.line_6b > 0", message: "Missouri Social Security subtraction is not built." }
+  - { when: "fed.line_12e != c.std + c.aged * (age65 + blind)", message: "Missouri itemized or non-default deductions are not built." }
+lines:
+  - { id: agi, ref: "1", label: "Federal AGI", value: "fed.line_11" }
+  - { id: gains, ref: "2", label: "Capital gains subtraction", value: "pos(fed.line_7)" }
+  - { id: pct, ref: "3", label: "Federal tax deduction rate", value: "0.35 if agi - gains <= 25000 else 0.25 if agi - gains <= 50000 else 0.15 if agi - gains <= 100000 else 0.05 if agi - gains <= 125000 else 0", round: false }
+  - { id: fed_ded, ref: "4", label: "Federal tax deduction", value: "min(c.fed_cap, in_.federal_tax * pct)" }
+  - { id: std, ref: "5", label: "Standard deduction and exemption", value: "c.std + c.aged * (age65 + blind) + c.hoh_exemption" }
+  - { id: taxable, ref: "6", label: "Taxable income", value: "pos(agi - gains - fed_ded - std)" }
+  - { id: tax, ref: "7", label: "Tax", value: "bracket_tax('main', taxable)" }
+summary: { taxable_income: taxable, total_tax: tax, refundable_credits: null }
+warnings:
+  - { when: "True", text: "Missouri credits and other subtractions are not computed." }

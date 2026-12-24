@@ -1,0 +1,7 @@
+state: FL
+name: Florida
+tax_year: 2026
+income_tax: false
+sources:
+  official: { title: "Florida Department of Revenue, Tax Information for New Residents", url: "https://floridarevenue.com/Forms_library/current/brochure/gt800025.pdf" }
+note: "Florida has no income tax on individuals, so there is no resident return to file."

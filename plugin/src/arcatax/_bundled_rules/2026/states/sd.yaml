@@ -1,0 +1,7 @@
+state: SD
+name: South Dakota
+tax_year: 2026
+income_tax: false
+sources:
+  official: { title: "South Dakota Department of Revenue, individual taxes", url: "https://dor.sd.gov/individuals/taxes/" }
+note: "South Dakota has no income tax on individuals, so there is no resident return to file."

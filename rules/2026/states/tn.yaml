@@ -1,0 +1,7 @@
+state: TN
+name: Tennessee
+tax_year: 2026
+income_tax: false
+sources:
+  official: { title: "Tennessee Department of Revenue, HIT-18", url: "https://revenue.support.tn.gov/hc/en-us/articles/360057371832-HIT-18-Pension-Income-Social-Security-401-k-and-IRA-Distributions" }
+note: "Tennessee has no income tax on individuals, so there is no resident return to file."
