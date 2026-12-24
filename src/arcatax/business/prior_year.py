@@ -66,9 +66,11 @@ P_GROSS = GROSS - {"11a", "13a"}
 
 def _columns(lines: list[Page], start: int) -> dict[str, float] | None:
     """Where the columns (a) to (d) divide, from the first header row at or after ``start``. Amounts are right-aligned,
-    so one belongs to a column when it ends before the next column's letter."""
-    for line in lines[start:]:
-        marks = {w.text[1]: (w.x0 + w.x1) / 2 for w in line if w.text in ("(a)", "(b)", "(c)", "(d)")}
+    so one belongs to a column when it ends before the next column's letter. The four letters need not share a line:
+    a column with a longer title can have its letter printed higher than the rest."""
+    for i in range(start, len(lines)):
+        band = [w for line in lines[i:] if line[0].top - lines[i][0].top <= 10 for w in line]
+        marks = {w.text[1]: (w.x0 + w.x1) / 2 for w in band if w.text in ("(a)", "(b)", "(c)", "(d)")}
         if len(marks) == 4:
             return {"a": marks["b"], "b": marks["c"], "c": marks["d"], "start": marks["a"] - 45}
     return None

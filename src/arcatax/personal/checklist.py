@@ -18,7 +18,7 @@ from typing import Any
 import yaml
 
 from ..core.paths import checklist_path
-from .schema import ChecklistMark, PriorYearAnswers, TaxReturnState
+from .schema import ChecklistMark, PriorYearAnswers, ScheduleCBusiness, TaxReturnState
 
 YES, NO, UNKNOWN = "yes", "no", "unknown"
 OPS = ("eq", "gte", "gt")
@@ -38,6 +38,15 @@ def item_ids(year: int) -> set[str]:
     return {i["id"] for i in load_checklist(year)["items"]}
 
 
+def _has_figures(business: ScheduleCBusiness, state: TaxReturnState) -> bool:
+    """False for a business that only has its name and carryovers, as one set up from last year's return does."""
+    amounts = (business.gross_receipts, business.other_income, business.cost_of_goods_sold,
+               business.returns_and_allowances, business.vehicle.total_miles,
+               *(getattr(business.expenses, f) for f in type(business.expenses).model_fields))
+    return any(amounts) or any(f.form_type in ("1099-NEC", "1099-K")
+                               and getattr(f, "business_id", None) == business.id for f in state.forms_1099)
+
+
 def facts(state: TaxReturnState) -> dict[str, Any]:
     """The closed vocabulary the YAML may refer to. A value of None means "not known yet"."""
     p = state.profile
@@ -49,6 +58,7 @@ def facts(state: TaxReturnState) -> dict[str, Any]:
         "last_year.unanswered": sum(1 for f in PriorYearAnswers.model_fields if getattr(last, f) is None),
         "count.w2": len(state.w2s),
         "count.schedule_c": len(state.schedule_c),
+        "count.schedule_c_with_figures": sum(1 for b in state.schedule_c if _has_figures(b, state)),
         "count.schedule_e": len(state.schedule_e),
         "count.k1_1120s": len(state.k1_1120s),
         "count.k1_1065": len(state.k1_1065),

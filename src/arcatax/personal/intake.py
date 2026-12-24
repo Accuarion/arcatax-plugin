@@ -450,17 +450,22 @@ def consistency_problem(form: str, b: dict[str, Decimal], ss_wage_base: Decimal 
 # ---------------------------------------------------------------------------
 def _without_overprinted_spaces(page: Any) -> Any:
     """A form's blank "(   )" keeps its spaces under an amount typed into it, which splits "14,000" into single
-    digits. Drop the spaces that sit under another character."""
+    digits; its dot leaders do the same and leave "-1.2,00.0". Drop the spaces that sit under another character,
+    and the dots that sit under part of a number."""
     ink: dict[int, list[tuple[float, float]]] = {}
+    figures: dict[int, list[tuple[float, float]]] = {}
     for c in page.chars:
         if c["text"].strip():
             ink.setdefault(round(c["top"] / 4), []).append((c["x0"], c["x1"]))
+            if c["text"].isdigit() or c["text"] in ",-()":
+                figures.setdefault(round(c["top"] / 4), []).append((c["x0"], c["x1"]))
 
     def keep(o: dict[str, Any]) -> bool:
-        if o.get("object_type") != "char" or o["text"].strip():
+        if o.get("object_type") != "char" or (o["text"].strip() and o["text"] != "."):
             return True
+        under = figures if o["text"] == "." else ink
         mid, row = (o["x0"] + o["x1"]) / 2, round(o["top"] / 4)
-        return not any(a < mid < b for r in (row - 1, row, row + 1) for a, b in ink.get(r, ()))
+        return not any(a < mid < b for r in (row - 1, row, row + 1) for a, b in under.get(r, ()))
 
     return page.filter(keep)
 
@@ -636,7 +641,7 @@ def scan() -> dict[str, Any]:
             elif p.suffix.lower() == ".pdf":
                 all_pages = pdf_pages(p, prior_year.SCAN_PAGES)
                 pages = all_pages[:12]
-                pages_n, has_text = len(pages), sum(len(x) for x in pages) >= 8
+                pages_n, has_text = len(all_pages), sum(len(x) for x in pages) >= 8
                 if has_text:
                     # A full return mentions 1099s and K-1s, so it has to be recognized first.
                     k, flags = ((prior_year.KIND, []) if prior_year.looks_like_prior_year_document(all_pages)

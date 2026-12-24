@@ -354,6 +354,10 @@ class HomeOffice(_Base):
     method: Literal["none", "simplified", "actual"] = "none"
     square_feet: int = Field(default=0, ge=0)
     actual_expenses: Decimal = nonneg_money("Business-use portion already computed (Form 8829)")
+    operating_carryover: Decimal = nonneg_money("Operating expenses not allowed in 2025 (Form 8829 line 43). Used "
+                                                "only with the actual method")
+    depreciation_carryover: Decimal = nonneg_money("Excess casualty losses and depreciation not allowed in 2025 "
+                                                   "(Form 8829 line 44). Used only with the actual method")
 
 
 class VehicleUse(_Base):

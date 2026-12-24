@@ -64,6 +64,19 @@ checks for what is missing, asks before installing anything, and confirms the se
    `get_checklist`, exactly as written (`how_to_export_from_tax_software` if they used tax
    software, `how_to_get_last_year` for an IRS transcript). Never ask for the software's own data file. Then `scan_intake_folder`, `read_prior_year_return` for each
    `prior_year_1040`, show every amount and ask them to check it, and only then `confirm_prior_year`.
+   * **Who was on the return:** tell them the filing status and dependents read (by relationship, never by name) and
+     ask what is true for 2026. For each dependent ask whether they are still claimed, their birth year, months lived with them in 2026 and
+     whether they have an SSN valid for work; pass `dependents` (`null` for one no longer claimed). Pass `filing_status_2026` if it
+     changed. For each business ask whether it is still operating and a short nickname; pass `businesses`. Tell them
+     drafted forms show "dependent 1" unless they give a first name or nickname, and never ask for an SSN.
+   * **Business carryovers:** confirm the home office (Form 8829) and Section 179 carryovers read for each business; the
+     home office one is deducted only with actual expenses. A QBI loss carryforward with no Form 8995 in the file is
+     listed under `could_not_read_please_ask`: ask, then pass the correction `qbi_loss_carryforward`. ArcaTax does not
+     calculate a net operating loss; say so if it is asked about. `section_179_items_2025` and `vehicles_2025` are
+     2025 facts: ask what each item is and whether it is still in use before adding it to `assets`, and ask for 2026
+     miles by half year.
+   * **State return:** `state_returns_2025` gives the state and any overpayment applied to 2026. Confirm the figure;
+     the saved `estimated_payments` includes it, so add later state estimates to it rather than replacing it.
    * **Basis:** ask which company or partnership each figure belongs to. Pass `basis_for_k1` for K-1s already saved;
      otherwise, when the user enters that 2026 K-1, pass the confirmed figure as `stock_basis_start_of_year` or
      `basis_start_of_year`. A transcript never shows basis, and a K-1 capital account is not basis. If there is no

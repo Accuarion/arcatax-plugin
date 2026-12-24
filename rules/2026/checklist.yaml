@@ -128,7 +128,7 @@ items:
         - {fact: last_year.self_employment, eq: true}
         - {fact: count.1099_nec, gte: 1}
         - {fact: count.schedule_c, gte: 1}
-    done: {fact: count.schedule_c, gte: 1}
+    done: {fact: count.schedule_c_with_figures, gte: 1}
     gather: ["1099-NEC and 1099-K forms", "Income and expense totals", "Business miles, January to June and July to December"]
     tools: [upsert_1099, upsert_schedule_c]
 
@@ -251,4 +251,4 @@ items:
     done: never
     gather: ["The carryforward amounts and the 2025 forms they came from (for example Form 8582, Form 7203, Form 8995)"]
     tools: []
-    note: "ArcaTax does not yet carry these forward into 2026. Keep your 2025 figures and check them with a qualified preparer. Mark this done once handled."
+    note: "Reading last year's return carries capital loss, QBI loss, home office and Section 179 carryovers once you confirm them. Passive or rental losses, losses limited by basis, charitable contributions and net operating losses are not carried: keep those 2025 figures and check them with a qualified preparer. Mark this done once handled."

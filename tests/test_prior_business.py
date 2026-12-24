@@ -70,6 +70,14 @@ def _partnership():
     return [_cover("Form 1065 U.S. Return of Partnership Income"), sheet, k1]
 
 
+def test_m2_is_read_when_the_column_header_is_split_over_two_lines(tmp_path):
+    """Some software prints "(b)" higher than (a), (c) and (d), because its column title runs to more lines."""
+    pages = _s_corp(aaa="-12,000")
+    pages[2] = [(x, y - 7, text) if text == "(b)" else (x, y, text) for x, y, text in pages[2]]
+    got = parse(pdf_pages(_pdf(tmp_path / "a.pdf", pages), 150), False)
+    assert (got["aaa"], got["oaa"]) == (D(-12000), D(1500))
+
+
 def test_balance_sheet_must_add_up(tmp_path):
     good = parse(pdf_pages(_pdf(tmp_path / "a.pdf", _s_corp()), 150), False)
     assert good["schedule_l_end_of_2025"] == {"1": D(40000), "10a": D(50000), "10b": D(20000), "16": D(5000),
@@ -126,3 +134,11 @@ def test_wrong_year_and_wrong_form_are_refused(tmp_path):
     eid = _business("partnership")
     _place(_s_corp())
     assert b.read_prior_business_return(eid)["reason_code"] == "no_return"
+
+
+def test_an_amount_typed_over_dot_leaders_is_still_read(tmp_path):
+    """Some software types the amount on top of the printed dot leaders, so the dots land between its digits."""
+    pages = _s_corp(aaa="-12,000")
+    pages[2] += [(x, 150, ".") for x in range(290, 340, 5)]
+    got = parse(pdf_pages(_pdf(tmp_path / "a.pdf", pages), 150), False)
+    assert (got["aaa"], got["oaa"]) == (D(-12000), D(1500))

@@ -899,7 +899,14 @@ def compute_return(state: TaxReturnState, rules: dict | None = None) -> Form1040
                     D(min(ho.square_feet, int(ex_rules["simplified_home_office_max_sqft"])))
                     * ex_rules["simplified_home_office_rate"], limit)
             elif ho.method == "actual":
-                home = min(ho.actual_expenses, limit)
+                home = min(ho.actual_expenses + ho.operating_carryover + ho.depreciation_carryover, limit)
+            carried = ho.operating_carryover + ho.depreciation_carryover
+            if carried:
+                left = (pos(ho.actual_expenses + carried - limit) if ho.method == "actual" else carried)
+                if left:
+                    warnings.append(f"'{b.name}': {rnd(left)} of home office expense carries past {year}"
+                                    + ("." if ho.method == "actual" else
+                                       "; it can only be deducted in a year you use actual expenses (Form 8829)."))
             net = tentative - home
         else:
             gross_income = gross

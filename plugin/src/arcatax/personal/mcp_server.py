@@ -168,6 +168,9 @@ def get_checklist(tax_year: int = SUPPORTED_TAX_YEAR) -> dict[str, Any]:
     last = prior_year.saved_summary()
     if last and last.get("basis_not_yet_on_a_k1"):
         out["basis_from_last_year_not_yet_on_a_k1"] = {k: float(v) for k, v in last["basis_not_yet_on_a_k1"].items()}
+    for key in ("vehicles", "section_179_items", "depreciation_assets"):
+        if last and last.get(key):
+            out[f"last_year_{key}"] = last[key]
     if last and last.get("reference"):
         out["last_year_reference_figures"] = {k: float(v) for k, v in last["reference"].items()}
     return intake.safe(out)
@@ -770,23 +773,34 @@ def read_prior_year_return(doc_id: str) -> dict[str, Any]:
     """Read the user's 2025 Form 1040 package, or their 2025 IRS tax return or wage and income transcript, locally
     (scan_intake_folder shows each as 'prior_year_1040'). If they do not have the return, get_checklist gives the
     steps to download a transcript. Returns
-    ONLY form names, counts and amounts, held as PENDING: the capital loss carryover into 2026, the overpayment
-    applied to 2026, S corporation stock basis from Form 7203, and partnership basis only if the return has a
-    basis worksheet. Anything it could not read is listed for you to ask. After the user checks the figures,
-    call confirm_prior_year."""
+    ONLY form names, check boxes, fixed words and amounts, held as PENDING: filing status, each dependent's
+    relationship and boxes (never names or SSNs), Schedule C businesses by activity code, AGI and total tax, the
+    capital loss carryover into 2026, the overpayment applied to 2026 (federal and state), S corporation stock basis
+    from Form 7203, and partnership basis only if the return has a basis worksheet. A state return is read from the
+    same PDF or its own. Anything it could not read is listed for you to ask. After the user checks, call
+    confirm_prior_year."""
     return intake.safe_call(prior_year.read, doc_id)
 
 
 @mcp.tool(**replaces("Save confirmed figures from last year"))
 def confirm_prior_year(doc_id: str, confirmed_by_user: bool = False, corrections: dict[str, float] | None = None,
                        basis_for_k1: dict[str, str] | None = None, replace_existing: bool = False,
+                       filing_status_2026: FilingStatus | None = None,
+                       dependents: dict[str, prior_year.CarriedDependent | None] | None = None,
+                       businesses: dict[str, prior_year.CarriedBusiness] | None = None,
                        tax_year: int = SUPPORTED_TAX_YEAR) -> dict[str, Any]:
     """Save figures from read_prior_year_return. Pass confirmed_by_user=true ONLY after the user has compared them
     to their return. `corrections` maps a figure's key to the amount the user says is right. `basis_for_k1` maps a
     basis key to the id of a K-1 already saved for 2026, as the user assigns them.
 
+    Ask before filling these; never guess. `filing_status_2026`: only if it differs from last year or could not be
+    read. `dependents`: key from dependents_2025 -> {"birth_year", "months_lived_with_you",
+    "has_valid_ssn"}, all from the user, if still claimed for 2026, or null if not.
+    `businesses`: key from businesses_2025 -> {"name": nickname} only for a business still operating.
+
     Example: {"doc_id": "d1", "confirmed_by_user": true, "basis_for_k1": {"s_corp_1": "a1b2c3"},
-    "corrections": {"carryover_long": 4200}}"""
+    "corrections": {"carryover_long": 4200}, "dependents": {"dependent_1": {"birth_year": 2015, "months_lived_with_you": 12, "has_valid_ssn": true}},
+    "businesses": {"business_1": {"name": "design work"}}}"""
     _check_year(tax_year)
     if not confirmed_by_user:
         return {"ok": False, "status": "needs_user_confirmation",
@@ -794,7 +808,12 @@ def confirm_prior_year(doc_id: str, confirmed_by_user: bool = False, corrections
 
     def _do() -> dict[str, Any]:
         s = load_state(tax_year)
-        out = prior_year.confirm(s, doc_id, corrections, basis_for_k1, replace_existing)
+        deps = None if dependents is None else {
+            k: None if v is None else prior_year.CarriedDependent.model_validate(v) for k, v in dependents.items()}
+        shops = None if businesses is None else {
+            k: prior_year.CarriedBusiness.model_validate(v) for k, v in businesses.items()}
+        out = prior_year.confirm(s, doc_id, corrections, basis_for_k1, replace_existing,
+                                 filing_status_2026, deps, shops)
         if not out["ok"]:
             return out
         save_state(s)

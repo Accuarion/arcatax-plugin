@@ -1,11 +1,15 @@
 """Read last year's (2025) Form 1040 package, or IRS transcripts for 2025, from the intake folder, on this computer.
 
-Same privacy rules as ``intake``: only form titles and MONEY tokens beside known line labels are ever used (plus the
-in-service date column of a depreciation report). Names, SSNs, addresses, dependents, bank numbers, business names,
-payer names and asset descriptions are never returned. Every line that cannot be read unambiguously is left out and
-listed for the user to type.
+Same privacy rules as ``intake``: only form titles, MONEY tokens beside known line labels, check boxes and fixed words
+are ever used (plus the in-service date column of a depreciation report and the activity code on Schedule C). Names,
+SSNs, addresses, bank numbers, business names, payer names and asset descriptions are never returned; dependents are
+known only by relationship and boxes (see ``prior_carry``). Every line that cannot be read unambiguously is left out
+and listed for the user to answer.
 
 What can reach the 2026 return, and only after the user confirms:
+  * filing status, dependents and Schedule C businesses, as the user says they stand for 2026,
+  * 2025 AGI and total tax (less refundable credits), for the Form 2210 safe harbor,
+  * a state overpayment applied to 2026 estimated tax,
   * capital loss carryover (computed here from Schedule D and Form 1040 with the IRS carryover worksheet steps),
   * the 2025 overpayment applied to 2026 estimated tax (Form 1040 line 36),
   * S corporation stock basis (Form 7203 line 15),
@@ -30,10 +34,13 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
+from pydantic import Field
+
 from ..core.paths import user_data_dir
-from . import intake
+from . import intake, prior_carry
 from .intake import Page, Word, group_lines
-from .schema import CapitalLossCarryovers, PriorYearAnswers, TaxReturnState
+from .schema import (CapitalLossCarryovers, ChecklistMark, Dependent, FilingStatus, Label, Owner, PriorYearAnswers, ScheduleCBusiness,
+                     StateInputs, TaxReturnState, _Base)
 
 D = Decimal
 PRIOR_YEAR = 2025
@@ -58,14 +65,17 @@ TITLES: dict[str, tuple[re.Pattern, str]] = {
     "schedule_e": (_rx(r"supplemental income and loss"), "1040"),
     "schedule_f": (_rx(r"profit or loss from farming"), "1040"),
     "schedule_1": (_rx(r"additional income and adjustments"), "1040"),
+    "schedule_3": (_rx(r"additional credits and payments"), "1040"),
     "form_1116": (_rx(r"foreign tax credit"), "1116"),
     "form_4562": (_rx(r"depreciation and amortization"), "4562"),
     "form_7203": (_rx(r"shareholder stock and"), "7203"),
     "form_8582": (_rx(r"passive activity loss limitations"), "8582"),
+    "form_8829": (_rx(r"expenses for business use of your home"), "8829"),
     "form_8889": (_rx(r"health savings accounts"), "8889"),
     "form_8962": (_rx(r"premium tax credit"), "8962"),
     "form_8995": (_rx(r"qualified business income deduction"), "8995"),
 }
+SECOND_PAGE = _rx(r"form 1040(-sr)? ?\(20\d\d\)")
 DEPRECIATION_TITLE = _rx(r"depreciation (and amortization )?(schedule|report|detail|summary)|"
                          r"asset (depreciation )?(report|list|schedule)")
 PARTNER_TITLE = _rx(r"partner'?s'? (adjusted )?(tax )?basis|partnership (interest )?basis (worksheet|computation|schedule)|"
@@ -101,6 +111,7 @@ STOCK_LINES: dict[str, tuple[str, re.Pattern]] = {
 LABELS = {
     "agi": "2025 adjusted gross income (Form 1040 line 11a)",
     "total_tax": "2025 total tax (Form 1040 line 24)",
+    "refundable_credits": "2025 refundable credits (Form 1040 lines 27a to 30 and Schedule 3 lines 9 and 12)",
     "applied_to_2026": "Overpayment applied to 2026 estimated tax (Form 1040 line 36)",
     "carryover_short": "Short-term capital loss carryover into 2026",
     "carryover_long": "Long-term capital loss carryover into 2026",
@@ -135,6 +146,9 @@ def page_kinds(words: Page) -> list[str]:
     kinds = [k for k, (rx, number) in TITLES.items() if rx.search(top) and number in everything]
     if "1040x" in kinds:
         return ["1040x"]
+    # Page 2 of the return opens with lines naming itemized deductions and Form 8995; it is not those forms.
+    if SECOND_PAGE.search(top) and "amount from line 11a" in top:
+        return ["1040"]
     # "Schedule 1 ... (Form 1040)" and worksheets mention the return too; a schedule title wins over "1040".
     if len(kinds) > 1 and "1040" in kinds:
         kinds.remove("1040")
@@ -182,6 +196,7 @@ def return_year(found: dict[str, list[Page]]) -> int | None:
 # ---------------------------------------------------------------------------
 def _number(tok: str) -> Decimal | None:
     t = tok.strip().replace("$", "")
+    t = re.sub(r"^\.+(?=[-(]|\d{1,3},\d{3})", "", t)        # the end of a dot leader, run into the amount
     if not NUMBER_RE.match(t):
         return None
     v = D(re.sub(r"[^\d.]", "", t).rstrip("."))
@@ -219,7 +234,9 @@ def _line_values(words: Page, line_id: str, label: re.Pattern) -> list[list[Deci
         if not m:
             continue
         first = next(w for w, (s, e) in zip(line, spans) if e > m.start())
-        for below in lines[i:]:
+        # An amount set a few points higher than its label can sort into the line above it.
+        start = i - 1 if i and line[0].top - lines[i - 1][0].top <= 6 else i
+        for below in lines[start:]:
             if below[0].top - line[0].top > 45:
                 break
             ids = [w for w in below if w.text.lower() == line_id and w.x0 > first.x0 + 20]
@@ -274,6 +291,121 @@ def carryover(taxable_income: Decimal, d7: Decimal, d15: Decimal, line21_loss: D
     w9 = max(zero, -d15)
     long_ = max(zero, w9 - (max(zero, d7) + max(zero, w4 - w5))) if w9 else zero
     return short, long_
+
+
+# form, line id, label: subtracted from total tax for the Form 2210 safe harbor
+REFUNDABLE_LINES = (
+    ("1040", "27a", _rx(r"earned income credit \(eic\)")),
+    ("1040", "28", _rx(r"additional child tax credit")),
+    ("1040", "29", _rx(r"american opportunity credit")),
+    ("1040", "30", _rx(r"refundable adoption credit")),
+    ("schedule_3", "9", _rx(r"net premium tax credit")),
+    ("schedule_3", "12", _rx(r"credit for federal tax paid on fuels")),
+)
+
+
+def refundable_credits(found: dict[str, list[Page]]) -> Decimal | None:
+    """The sum of the refundable credits, or None when one of the lines is there but unreadable."""
+    total = D(0)
+    for form, line_id, label in REFUNDABLE_LINES:
+        values = [v for p in found.get(form, []) for v in _line_values(p, line_id, label)]
+        if not values:
+            continue
+        st, v = _agree(values)
+        if st == "unreadable":
+            return None
+        total += v or D(0)
+    return total
+
+
+def businesses(found: dict[str, list[Page]], mark_of: dict[int, list]) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    for n, words in enumerate(found.get("schedule_c", []), 1):
+        row: dict[str, Any] = {"key": f"business_{n}", "activity_code": prior_carry.activity_code(words),
+                               "material_participation": prior_carry.material_participation(words,
+                                                                                            mark_of.get(id(words), []))}
+        for name, line_id, label in (("gross_receipts_2025", "1", _rx(r"gross receipts or sales")),
+                                     ("net_profit_2025", "31", _rx(r"net profit or \(loss\)\. ?subtract")),
+                                     ("vehicle_2025", "9", _rx(r"car and truck expenses")),
+                                     ("home_office_2025", "30", _rx(r"expenses for business use of your home"))):
+            st, v = read_line([words], line_id, label)
+            if st == "ok":
+                row[name] = v
+        out.append(row)
+    return out
+
+
+HOME_LINES = (("operating", "43", _rx(r"operating expenses\. subtract line 27")),
+              ("depreciation", "44", _rx(r"excess casualty losses and depreciation")))
+SECTION_179_LINE = _rx(r"carryover of disallowed deduction to 2026")
+
+
+def business_carryovers(found: dict[str, list[Page]], shops: list[dict[str, Any]]) -> tuple[list[dict[str, Any]],
+                                                                                          list[str]]:
+    """Home office and Section 179 carryovers. With one business they go on its row; otherwise they are asked."""
+    figures: list[dict[str, Any]] = []
+    ask: list[str] = []
+    forms = found.get("form_8829", [])
+    for n, words in enumerate(forms, 1):
+        for kind, line_id, label in HOME_LINES:
+            st, v = read_line([words], line_id, label)
+            text = f"Home office {kind} carryover into 2026 (Form 8829 line {line_id})"
+            if st == "unreadable":
+                ask.append(text)
+            elif v:
+                figures.append({"key": f"home_office_{kind}_carryover_{n}", "label": text, "amount": v})
+                if len(forms) == 1 and len(shops) == 1:
+                    shops[0][f"home_office_{kind}_carryover"] = v
+    for n, words in enumerate([w for w in found.get("form_4562", []) if _line_values(w, "13", SECTION_179_LINE)], 1):
+        st, v = read_line([words], "13", SECTION_179_LINE)
+        text = "Section 179 carryover into 2026 (Form 4562 line 13)"
+        if st == "unreadable":
+            ask.append(text)
+        elif v:
+            figures.append({"key": f"section_179_carryover_{n}", "label": text, "amount": v})
+            if len(shops) == 1 and n == 1:
+                shops[0]["section_179_carryover"] = v
+    if len(shops) > 1 and figures:
+        ask.append("Which business each home office or Section 179 carryover belongs to")
+    return figures, ask
+
+
+def loss_asks(found: dict[str, list[Page]], shops: list[dict[str, Any]], value: dict[str, Decimal]) -> list[str]:
+    """Carryforwards a business loss usually leaves that no form in the file states. Never computed here."""
+    loss = -sum((s["net_profit_2025"] for s in shops if s.get("net_profit_2025", D(0)) < 0), D(0))
+    ask = []
+    if loss and "form_8995" not in found:
+        ask.append(f"QBI loss carryforward into 2026: there is no Form 8995 in this file, and Schedule C shows a loss "
+                   f"of {loss}. Ask for the figure (usually that loss, less any other 2025 business profit) and pass "
+                   f"it as the correction qbi_loss_carryforward.")
+    # The standard or nonbusiness deductions alone never make an NOL; a business loss larger than the wages can.
+    if loss > value.get("wages", D(0)) and value.get("taxable_income") == 0 and \
+            value.get("agi", D(0)) < value.get("deductions", D(0)):
+        ask.append("Net operating loss: the 2025 business loss is more than the wages and income was below the "
+                   "deductions. Ask the preparer whether an NOL carries to 2026; ArcaTax does not calculate or apply "
+                   "one.")
+    return ask
+
+
+def state_returns(pages: list[Page], codes: dict[int, str]) -> list[dict[str, Any]]:
+    by_state: dict[str, list[Page]] = {}
+    for i, code in codes.items():
+        by_state.setdefault(code, []).append(pages[i])
+    out = []
+    for code, words in by_state.items():
+        if not prior_carry.state_year_is(words[0], PRIOR_YEAR):
+            continue
+        row: dict[str, Any] = {"state": code, "form_2025": prior_carry.state_residency_form(words)}
+        applied = prior_carry.state_applied(words)
+        if applied is not None:
+            row["applied_to_2026"] = applied
+        out.append(row)
+    return out
+
+
+def _state_asks(states: list[dict[str, Any]]) -> list[str]:
+    return [f"{s['state']}: any 2025 refund applied to 2026 state estimated tax, and 2026 state estimates paid"
+            for s in states if "applied_to_2026" not in s]
 
 
 # ---------------------------------------------------------------------------
@@ -548,6 +680,7 @@ def parse_transcript(kind: str, pages: list[Page]) -> dict[str, Any]:
                                          "guessed. You can type them instead.")
     amounts = {"agi": value["agi"]}
     ask: list[str] = []
+    status_2025 = prior_carry.transcript_filing_status(pages)
     for key in ("total_tax", "applied_to_2026"):
         if key in value:
             amounts[key] = value[key]
@@ -570,15 +703,19 @@ def parse_transcript(kind: str, pages: list[Page]) -> dict[str, Any]:
     if amounts.get("applied_to_2026", D(0)) > 0:
         answers["estimated_or_applied"] = True
     notes = ["A transcript does not show stock or partnership basis. Ask the user for basis (Form 7203 or a basis "
-             "worksheet)."]
+             "worksheet).",
+             "Refundable credits are not read from a transcript. Ask whether 2025 had any (earned income, additional "
+             "child tax, American opportunity, premium tax): they lower the total tax used for the safe harbor."]
     if corrected:
         notes.append("The IRS changed at least one figure when processing the return; the corrected ones are shown.")
-    return {**base, "amounts": amounts, "answers": answers, "ask": ask, "notes": notes,
+    return {**base, "amounts": amounts, "answers": answers, "ask": ask, "notes": notes, "filing_status": status_2025,
             "forms": {"tax_return_transcript": 1}}
 
 
 def looks_like_prior_year_document(pages: list[Page]) -> bool:
-    return transcript_kind(pages) is not None or looks_like_prior_return(pages)
+    if transcript_kind(pages) is not None or looks_like_prior_return(pages):
+        return True
+    return any(prior_carry.state_year_is(pages[i], PRIOR_YEAR) for i in prior_carry.state_pages(pages))
 
 
 # ---------------------------------------------------------------------------
@@ -607,13 +744,20 @@ def _refuse(reason: str, message: str) -> dict[str, Any]:
     return {"ok": False, "status": "could_not_read", "reason_code": reason, "message": message}
 
 
-def parse(pages: list[Page]) -> dict[str, Any]:
-    """Pure reading step: page lists in, a summary of fixed keys and Decimals out."""
+def parse(pages: list[Page], marks: list[list] | None = None) -> dict[str, Any]:
+    """Pure reading step: page lists (and the check box marks on each) in, fixed keys and Decimals out."""
     kind = transcript_kind(pages)
     if kind:
         return parse_transcript(kind, pages)
-    found = index_pages(pages)
+    codes = prior_carry.state_pages(pages)
+    states = state_returns(pages, codes)
+    mark_of = {id(words): m for words, m in zip(pages, marks or [])}
+    found = index_pages([words for i, words in enumerate(pages) if i not in codes])
     if "1040" not in found:
+        if states:                                          # a state return saved on its own
+            return {"ok": True, "forms": {"state_return": len(states)}, "amounts": {}, "stock_basis": [],
+                    "partnership_basis": [], "answers": {}, "ask": _state_asks(states), "notes": [], "reference": [],
+                    "assets": [], "states": states}
         return _refuse("doc_not_prior_return", "I did not find a Form 1040 in this document.")
     if return_year(found) != PRIOR_YEAR:
         return _refuse("doc_wrong_tax_year", f"I need your {PRIOR_YEAR} Form 1040, and this does not look like it.")
@@ -636,6 +780,14 @@ def parse(pages: list[Page]) -> dict[str, Any]:
     ask: list[str] = []
     if "total_tax" in value:
         amounts["total_tax"] = value["total_tax"]
+        credits = refundable_credits(found)
+        if credits is None:
+            ask.append(LABELS["refundable_credits"])
+        else:
+            if credits:
+                amounts["refundable_credits"] = credits
+    else:
+        ask.append(LABELS["total_tax"])
     if status["applied_to_2026"] in ("ok", "blank"):
         amounts["applied_to_2026"] = value.get("applied_to_2026", D(0))
     else:
@@ -680,6 +832,28 @@ def parse(pages: list[Page]) -> dict[str, Any]:
 
     figures, assets, more = reference_figures(found)
     ask += more
+
+    status_2025 = None
+    deps: list[dict[str, Any]] | None = None
+    more_than_four = False
+    for words in found["1040"]:
+        status_2025 = status_2025 or prior_carry.filing_status(words, mark_of.get(id(words), []))
+        table = prior_carry.dependents(words, mark_of.get(id(words), []))
+        if table is not None:
+            deps, more_than_four = table
+    if status_2025 is None:
+        ask.append("Filing status on the 2025 return")
+    if deps is None:
+        ask.append("Dependents on the 2025 return")
+    elif more_than_four:
+        ask.append("Dependents after the fourth (they are listed on a statement attached to the return)")
+    shops = businesses(found, mark_of)
+    carried, more = business_carryovers(found, shops)
+    figures += carried
+    ask += more + loss_asks(found, shops, value)
+    ask += _state_asks(states)
+    vehicle_rows = [row for i, words in enumerate(pages) if i not in codes for row in prior_carry.vehicles(words)]
+    expensed = [row for words in found.get("form_4562", []) for row in prior_carry.section_179_items(words)]
     forms = {k: len(v) for k, v in found.items() if k not in ("1040", "1040x")}
     if stock:
         forms["form_7203"] = len(stock)
@@ -716,8 +890,12 @@ def parse(pages: list[Page]) -> dict[str, Any]:
     if ("schedule_e" in forms or "form_8995" in forms) and not partners:
         notes.append("If you were a partner: this return does not show your partnership basis. Ask the user for it; "
                      "the K-1 capital account is not basis.")
+    if states:
+        forms["state_return"] = len(states)
     return {"ok": True, "forms": forms, "amounts": amounts, "stock_basis": stock, "partnership_basis": partners,
-            "answers": answers, "ask": ask, "notes": notes, "reference": figures, "assets": assets}
+            "answers": answers, "ask": ask, "notes": notes, "reference": figures, "assets": assets,
+            "filing_status": status_2025, "dependents": deps or [], "more_than_four_dependents": more_than_four,
+            "businesses": shops, "states": states, "vehicles": vehicle_rows, "section_179_items": expensed}
 
 
 def _floats(obj: Any) -> Any:
@@ -751,7 +929,10 @@ def read(doc_id: str) -> dict[str, Any]:
     if pages is None:
         return _refuse("doc_needs_ocr", "This looks like a scan or photo; reading it needs the optional local OCR "
                                         "add-on, which is not installed. You can answer the questions instead.")
-    res = parse(pages)
+    marks = None
+    if path.suffix.lower() == ".pdf" and sum(len(p) for p in pages) >= 8:
+        marks = prior_carry.page_marks(path, len(pages))
+    res = parse(pages, marks)
     if not res["ok"]:
         if res["reason_code"] == "doc_no_amounts" and path.suffix.lower() == ".pdf" and _fillable_values(path):
             res["message"] = ("The numbers in this PDF are in fillable form fields. Open it, choose Print, save as "
@@ -768,9 +949,19 @@ def read(doc_id: str) -> dict[str, Any]:
         "depreciation_assets": _floats(res["assets"]),
         "asset_list_starters": asset_starters(res["assets"]),
         "last_year_answers": res["answers"],
+        "filing_status_2025": res.get("filing_status"),
+        "dependents_2025": res.get("dependents", []),
+        "businesses_2025": _floats(res.get("businesses", [])),
+        "state_returns_2025": _floats(res.get("states", [])),
+        "vehicles_2025": _floats(res.get("vehicles", [])),
+        "section_179_items_2025": _floats(res.get("section_179_items", [])),
         "could_not_read_please_ask": res["ask"],
         "notes": res["notes"],
-        "next_step": "Show the user every amount and ask them to check it against their return. For each basis "
+        "next_step": "Show the user every amount and ask them to check it against their return. Ask what is true for "
+                     "2026: filing status (filing_status_2026 if it changed); for each dependent, whether they are "
+                     "still claimed, their birth year, months lived with the user in 2026 and whether they have an SSN "
+                     "valid for work, which the 2025 form does not settle (dependents); for each "
+                     "business, whether it is still operating and a short nickname (businesses). For each basis "
                      "figure, ask which S corporation or partnership it belongs to (the amounts beside it help them "
                      "tell). Then call confirm_prior_year with confirmed_by_user=true. Nothing is saved until then.",
     }
@@ -791,8 +982,44 @@ def _error(message: str) -> dict[str, Any]:
     return {"ok": False, "status": "error", "message": message}
 
 
+class CarriedDependent(_Base):
+    """What the user says about a dependent listed on the 2025 return."""
+
+    birth_year: int = Field(ge=1900, le=2100)
+    months_lived_with_you: int = Field(ge=0, le=12, description="In 2026, as the user says. The 2025 form only shows "
+                                       "more than half of that year.")
+    has_valid_ssn: bool = Field(description="The user says whether they have an SSN valid for work")
+    name: Label | None = Field(default=None, description="First name or nickname the user typed; never an SSN")
+    relationship: Label | None = None
+
+
+class CarriedBusiness(_Base):
+    name: Label = Field(description="A short nickname the user gives the business")
+    owner: Owner = Owner.TAXPAYER
+    home_office_operating_carryover: Decimal | None = Field(default=None, ge=0, description="Only to correct or "
+                                                            "supply 2025 Form 8829 line 43")
+    home_office_depreciation_carryover: Decimal | None = Field(default=None, ge=0, description="Form 8829 line 44")
+    section_179_carryover: Decimal | None = Field(default=None, ge=0, description="Form 4562 line 13")
+
+
+def _carry_get(shop: ScheduleCBusiness, field: str) -> Decimal:
+    if field == "section_179_carryover":
+        return shop.section_179_carryover
+    return getattr(shop.home_office, field.removeprefix("home_office_"))
+
+
+def _carry_set(shop: ScheduleCBusiness, field: str, value: Decimal) -> None:
+    if field == "section_179_carryover":
+        shop.section_179_carryover = value
+    else:
+        setattr(shop.home_office, field.removeprefix("home_office_"), value)
+
+
 def confirm(state: TaxReturnState, doc_id: str, corrections: dict[str, float] | None,
-            basis_for_k1: dict[str, str] | None, replace_existing: bool) -> dict[str, Any]:
+            basis_for_k1: dict[str, str] | None, replace_existing: bool,
+            filing_status_2026: str | None = None,
+            dependents: dict[str, CarriedDependent | None] | None = None,
+            businesses: dict[str, CarriedBusiness] | None = None) -> dict[str, Any]:
     """Apply a pending prior-year read to ``state``. The caller saves the state, then calls ``finish``."""
     pend = intake.load_pending(doc_id)
     if not pend or pend.get("kind") != KIND:
@@ -801,14 +1028,18 @@ def confirm(state: TaxReturnState, doc_id: str, corrections: dict[str, float] | 
     amounts = {k: D(v) for k, v in res["amounts"].items()}
     basis = {r["key"]: D(r["ending"]) for r in res["stock_basis"] + res["partnership_basis"] if "ending" in r}
     reference = {r["key"]: D(r["amount"]) for r in res["reference"]}
-    keys = set(LABELS) | set(basis) | set(reference) | {r["key"] for r in res["stock_basis"]}
+    state_paid = {f"state_{r['state']}": D(r["applied_to_2026"]) for r in res.get("states", []) if "applied_to_2026" in r}
+    state_keys = {f"state_{r['state']}" for r in res.get("states", [])}
+    keys = (set(LABELS) | set(basis) | set(reference) | {r["key"] for r in res["stock_basis"]} | state_keys
+            | {"qbi_loss_carryforward"})
     for k, v in (corrections or {}).items():
         if k not in keys:
             return _error(f"'{k}' is not a figure from this return. Valid keys: {', '.join(sorted(keys))}.")
         amount = D(str(v))
         if amount < 0 and k != "agi":
             return _error(f"'{k}' cannot be negative.")
-        (amounts if k in LABELS else reference if k in reference else basis)[k] = amount
+        (state_paid if k in state_keys else amounts if k in LABELS
+         else reference if k in reference or k == "qbi_loss_carryforward" else basis)[k] = amount
 
     targets = []
     for key, record_id in (basis_for_k1 or {}).items():
@@ -833,14 +1064,113 @@ def confirm(state: TaxReturnState, doc_id: str, corrections: dict[str, float] | 
         conflicts.append("overpayment applied to 2026")
     conflicts += [f"basis on a saved K-1 ({key})" for key, k1, field in targets
                   if getattr(k1, field) is not None and getattr(k1, field) != basis[key]]
+    # filing status: what the user says for 2026 wins; otherwise last year's, never over a saved one unasked
+    profile = state.profile
+    new_status = FilingStatus(filing_status_2026 or res["filing_status"]) if (
+        filing_status_2026 or res.get("filing_status")) else None
+    if not filing_status_2026 and new_status and profile.filing_status not in (None, new_status):
+        conflicts.append("filing status")
+
+    read_deps = {r["key"]: r for r in res.get("dependents", [])}
+    new_deps: list[Dependent] = []
+    for key, answer in (dependents or {}).items():
+        if key not in read_deps:
+            return _error(f"There is no dependent '{key}' on the 2025 return.")
+        if answer is None:
+            continue                                        # not claimed for 2026
+        row = read_deps[key]
+        new_deps.append(Dependent(
+            name=answer.name or key.replace("_", " "), birth_year=answer.birth_year,
+            relationship=answer.relationship or row["relationship"],
+            months_lived_with_you=answer.months_lived_with_you, has_valid_ssn=answer.has_valid_ssn,
+            full_time_student=row["full_time_student"], permanently_disabled=row["permanently_disabled"]))
+    if new_deps and profile.dependents and profile.dependents != new_deps:
+        conflicts.append("dependents")
+
+    read_shops = {r["key"]: r for r in res.get("businesses", [])}
+    new_shops: list[ScheduleCBusiness] = []
+    carry_shops: list[tuple[ScheduleCBusiness, dict[str, Decimal]]] = []
+    for key, answer in (businesses or {}).items():
+        if key not in read_shops:
+            return _error(f"There is no business '{key}' on the 2025 return.")
+        row = read_shops[key]
+        carry = {field: D(row[field]) for field in ("home_office_operating_carryover",
+                                                    "home_office_depreciation_carryover", "section_179_carryover")
+                 if field in row}
+        for field in ("home_office_operating_carryover", "home_office_depreciation_carryover",
+                      "section_179_carryover"):
+            if getattr(answer, field) is not None:
+                carry[field] = getattr(answer, field)
+        same = next((b for b in state.schedule_c if b.name.lower() == answer.name.lower()), None)
+        if same:                                            # already set up; only the carryovers are added
+            carry_shops.append((same, carry))
+            continue
+        code = row.get("activity_code")
+        new_shops.append(ScheduleCBusiness(
+            name=answer.name, owner=answer.owner, principal_activity=f"business code {code}" if code else "",
+            material_participation=row.get("material_participation") is not False))
+        carry_shops.append((new_shops[-1], carry))
+
+    total = amounts.get("total_tax")
+    safe_harbor = None if total is None else max(D(0), total - amounts.get("refundable_credits", D(0)))
+    pay = state.payments
+    if safe_harbor is not None and pay.prior_year_total_tax not in (None, safe_harbor):
+        conflicts.append("2025 total tax")
+    if "agi" in amounts and pay.prior_year_agi not in (None, amounts["agi"]):
+        conflicts.append("2025 adjusted gross income")
+    qbi = reference.get("qbi_loss_carryforward", D(0))
+    if qbi and state.carryovers.qbi_loss not in (0, qbi):
+        conflicts.append("QBI loss carryforward")
+    for shop, carry in carry_shops:
+        for field, v in carry.items():
+            now_value = _carry_get(shop, field)
+            if now_value not in (0, v):
+                conflicts.append(f"{field.replace('_', ' ')} for {shop.name}")
+    for key, paid in state_paid.items():
+        saved = state.states.get(key[6:])
+        if paid and saved and saved.estimated_payments not in (0, paid):
+            conflicts.append(f"{key[6:]} estimated payments")
+
     if conflicts and not replace_existing:
         return {"ok": False, "status": "needs_answer",
                 "question": f"The return already has a different value for: {', '.join(conflicts)}. Replace it with "
                             "last year's figure? If yes, call again with replace_existing=true."}
 
     applied_to: list[str] = []
+    if new_status:
+        profile.filing_status = new_status
+        applied_to.append(f"filing status: {prior_carry.STATUS_NAMES[new_status.value]}")
+    if new_deps:
+        profile.dependents = new_deps
+        applied_to.append(f"{len(new_deps)} dependent(s)")
+    if read_deps and dependents is not None and set(read_deps) <= set(dependents) \
+            and not res.get("more_than_four_dependents"):
+        profile.dependents_confirmed = True
+    for shop in new_shops:
+        state.schedule_c.append(shop)
+        applied_to.append(f"Schedule C business '{shop.name}' (no 2026 amounts yet)")
+    for shop, carry in carry_shops:
+        for field, v in carry.items():
+            _carry_set(shop, field, v)
+            applied_to.append(f"{field.replace('_', ' ')} on '{shop.name}'")
+    if qbi:
+        state.carryovers = state.carryovers.model_copy(update={"qbi_loss": qbi})
+        applied_to.append("QBI loss carryforward")
+    if safe_harbor is not None:
+        pay.prior_year_total_tax = safe_harbor
+        applied_to.append("2025 total tax for the estimated tax safe harbor")
+    if "agi" in amounts:
+        pay.prior_year_agi = amounts["agi"]
+        applied_to.append("2025 adjusted gross income")
+    for key, paid in state_paid.items():
+        if paid:
+            code = key[6:]
+            inputs = state.states.get(code) or StateInputs()
+            inputs.estimated_payments = paid
+            state.states[code] = inputs
+            applied_to.append(f"{code} 2025 overpayment as a 2026 estimated payment")
     if short or long_:
-        state.carryovers = CapitalLossCarryovers(short_term=short, long_term=long_)
+        state.carryovers = state.carryovers.model_copy(update={"short_term": short, "long_term": long_})
         applied_to.append("capital loss carryover")
     if applied:
         state.payments.prior_year_overpayment_applied = applied
@@ -857,6 +1187,7 @@ def confirm(state: TaxReturnState, doc_id: str, corrections: dict[str, float] | 
         if answers.get(field) is None:
             answers[field] = v
     state.checklist.last_year = PriorYearAnswers(**answers)
+    state.checklist.marks["prior_year"] = ChecklistMark.DONE      # read and confirmed
 
     assigned = {key for key, _, _ in targets}
     # A second document (say a transcript after the return) adds to what was saved; it does not erase it.
@@ -868,11 +1199,17 @@ def confirm(state: TaxReturnState, doc_id: str, corrections: dict[str, float] | 
         "amounts": {**before.get("amounts", {}), **{k: str(v) for k, v in amounts.items()}},
         "reference": {**before.get("reference", {}), **{k: str(v) for k, v in reference.items()}},
         "depreciation_assets": res["assets"] or before.get("depreciation_assets", []),
+        "vehicles": res.get("vehicles") or before.get("vehicles", []),
+        "section_179_items": res.get("section_179_items") or before.get("section_179_items", []),
         "basis_not_yet_on_a_k1": unassigned,
     }
+    pending_deps = sorted(k for k in read_deps if k not in (dependents or {}))
+    pending_shops = sorted(k for k in read_shops if k not in (businesses or {}))
     return {"ok": True, "status": "saved", "applied_to_2026_return": applied_to, "summary": summary,
+            "still_to_answer": pending_deps + pending_shops,
             "basis_not_yet_on_a_k1": {k: float(v) for k, v in unassigned.items()},
-            "note": "Basis not yet on a K-1: when the user enters that 2026 K-1, pass the figure as "
+            "note": "Anything still to answer: read the return again and confirm with those answers. "
+                    "Basis not yet on a K-1: when the user enters that 2026 K-1, pass the figure as "
                     "stock_basis_start_of_year or basis_start_of_year after they confirm it."}
 
 
