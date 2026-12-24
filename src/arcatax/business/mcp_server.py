@@ -14,7 +14,7 @@ from mcp.server.fastmcp import FastMCP
 from .. import SUPPORTED_TAX_YEAR
 from ..core.form_gate import mark_guide, readiness, stamp
 from ..core.paths import ensure_private_dir, skill_text
-from ..core.datastore import PURGE_PHRASES, display_path, home_info, purge, purge_preview, scope_for_phrase
+from ..core.datastore import PURGE_PHRASES, display_path, hide_home, home_info, purge, purge_preview, scope_for_phrase
 from ..core.paths import business_returns_dir
 from ..core.pdf_filler import FormNotAvailable
 from ..core.privacy import SAFE_ERROR
@@ -495,7 +495,7 @@ def fill_business_forms(entity_id: str, download_blank_forms: bool = False,
     except FormNotAvailable as exc:
         return {"ok": False, "status": "blank_forms_needed", "message": str(exc)}
     except Exception as exc:   # network, template or layout problem: the filing guide still works
-        return {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
+        return hide_home({"ok": False, "error": f"{type(exc).__name__}: {exc}"})
     required = s.efile_screen.efile_required
     ready = readiness(needed_forms(s, result), tax_year, out.pop("untested"))
     if not ready["filing_ready"]:

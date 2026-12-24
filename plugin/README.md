@@ -67,8 +67,8 @@ withholding 9,500. Calculate the Form 1040, then delete the data."*
 | Filing with IRS Free File Fillable Forms, other software or by mail | You enter or send the return yourself. Nothing goes to Accuarion |
 | Accuarion, the publisher | **Receives nothing.** ArcaTax has no Accuarion server to send data to |
 
-ArcaTax uses the internet only to install its software packages and, if you ask, to download blank forms from irs.gov.
-Neither request contains tax data. ArcaTax does not e-file yet.
+ArcaTax uses the internet only to install its software packages and, if you ask, to download blank forms from irs.gov and, for a state return, from that state's own website.
+None of these requests contains tax data. ArcaTax does not e-file yet.
 
 Keep tax documents out of the chat: put them in `ArcaTax/tax_docs` instead. Your data is never saved inside the plugin.
 

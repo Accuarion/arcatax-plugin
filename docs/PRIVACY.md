@@ -11,7 +11,7 @@ analytics. That does not mean nothing leaves your computer: see **What Claude re
 - **What Claude receives:** what you type or attach in the chat, and the amounts and results ArcaTax returns to Claude. Anthropic
   handles that under your Claude account's terms and settings, not Accuarion.
 - **Network use:** installing ArcaTax downloads software packages. If you ask for it, ArcaTax downloads blank forms from
-  irs.gov. Neither request contains tax data.
+  irs.gov and, for a state return, from that state's own website. None of these requests contains tax data.
 - **Feedback:** if you email feedback to arcatax@accuarion.com, Accuarion receives your email address and what you wrote.
   ArcaTax can draft that message but never sends it.
 - **Sharing and selling:** none. Accuarion does not share or sell anything.

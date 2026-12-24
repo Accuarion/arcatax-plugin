@@ -40,6 +40,21 @@ def display_path(p: Path) -> str:
         return "<custom location outside your home folder>"
 
 
+def hide_home(obj: Any) -> Any:
+    """A copy of a tool result with the home folder written as "~" in every string, so file paths and error messages
+    do not carry the OS username."""
+    if isinstance(obj, str):
+        for home in sorted({str(Path.home().resolve()), str(Path.home())}, key=len, reverse=True):
+            if len(home) > 1:
+                obj = obj.replace(home + os.sep, "~" + os.sep)
+        return obj
+    if isinstance(obj, dict):
+        return {k: hide_home(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [hide_home(v) for v in obj]
+    return obj
+
+
 def home_info() -> dict[str, Any]:
     """Where data lives and whether that location looks safe and persistent."""
     root, source = resolve_home()

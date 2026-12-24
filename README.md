@@ -78,8 +78,8 @@ $100,000 uses the IRS Tax Table midpoint method.
 | Filing with IRS Free File Fillable Forms, other software or by mail | You enter or send the return yourself. Nothing goes to Accuarion |
 | Accuarion, the publisher | **Receives nothing.** ArcaTax has no Accuarion server to send data to |
 
-ArcaTax uses the internet only to install its software packages and, if you ask, to download a blank Form 1040 from irs.gov.
-Neither request contains tax data. ArcaTax does not e-file yet.
+ArcaTax uses the internet only to install its software packages and, if you ask, to download blank forms from irs.gov and,
+for a state return, from that state's own website. None of these requests contains tax data. ArcaTax does not e-file yet.
 
 **Recommended:** on Claude Free, Pro or Max, turn off **Help Improve our AI models** under **Settings > Privacy**, so your
 new chats are not used to train future models. It does not make a chat private: it still goes to Anthropic, chats flagged for

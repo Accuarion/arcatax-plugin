@@ -27,7 +27,7 @@ from .engine import (
 from ..core.form_gate import mark_guide, readiness, stamp
 from .needed_forms import needed_forms
 from ..core.k1_handoff import newest_by_record
-from ..core.datastore import PURGE_PHRASES, home_info, purge, purge_preview, scope_for_phrase
+from ..core.datastore import PURGE_PHRASES, hide_home, home_info, purge, purge_preview, scope_for_phrase
 from .intake import consistency_problem
 from .admin_forms import fill_admin_forms
 from .schedule_pdfs import fill_schedules
@@ -600,7 +600,7 @@ def export_filing_packet(tax_year: int = SUPPORTED_TAX_YEAR, download_blank_form
         out["states"] = states
     out["notice"] = ("DRAFT for your review. Add name, SSN, address and signature yourself. ArcaTax does not "
                      "e-file and is not tax advice; have a qualified preparer review before filing.")
-    return to_jsonable(out)
+    return hide_home(to_jsonable(out))
 
 
 @mcp.tool(**adds("Choose tax documents folder"))

@@ -30,7 +30,7 @@ Run these checks. They change nothing.
 | | Mac or Linux | Windows (PowerShell) |
 |---|---|---|
 | Is uv there? | `command -v uv \|\| ls ~/.local/bin/uv` | `where.exe uv; Test-Path "$HOME\.local\bin\uv.exe"` |
-| Is a usable Python there? | `<uv> python find ">=3.11,<3.15"` | the same |
+| Is a usable Python there? | `<uv> python find --system --no-project ">=3.11,<3.15"` | the same |
 
 `<uv>` is the full path you found. If your shell on Windows is bash, run the Windows commands through
 `powershell -NoProfile -Command '...'`.

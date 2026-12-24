@@ -58,6 +58,9 @@ does not delete your data, because it lives in your home folder, not in the plug
 - **Blank IRS forms:** the 2026 Forms 1040, 1120-S and 1065 and the Schedules K-1 are not bundled with ArcaTax, so PDFs are
   skipped until you get the forms. A download of a blank form from `irs.gov` happens only if you explicitly ask
   for it, and it sends no tax data (it is a plain request for a public file).
+- **Blank state forms:** where ArcaTax can fill a state's form (New Jersey and Georgia), and only if you ask, it
+  downloads the blank from that state's own website and checks it is the exact file ArcaTax was tested with. No tax data
+  is sent.
 
 ## Feedback you choose to send
 If you ask, ArcaTax drafts an email to arcatax@accuarion.com. It adds only the ArcaTax version, tax year and operating

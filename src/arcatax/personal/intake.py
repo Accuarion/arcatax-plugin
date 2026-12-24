@@ -32,7 +32,8 @@ IMAGE_EXT = {".png", ".jpg", ".jpeg", ".tif", ".tiff"}
 SCAN_EXT = {".pdf", ".csv"} | IMAGE_EXT
 MAX_FILE_BYTES = 25 * 1024 * 1024
 MAX_FILES = 200
-DENIED_PARTS = {".ssh", ".gnupg", ".aws", ".config", "Library", "AppData", ".git", "node_modules"}
+DENIED_PARTS = {".ssh", ".gnupg", ".aws", ".config", "library", "appdata", ".git", "node_modules"}  # lower case
+PENDING_ID_RE = re.compile(r"[A-Za-z0-9_-]{1,100}")
 
 COULD_NOT_READ = ("I could not read this document reliably, so I have not guessed. Please type the values from "
                   "your copy of the form and I will enter them.")
@@ -581,7 +582,8 @@ def set_folder(path_str: str) -> dict[str, Any]:
     home = Path.home().resolve()
     if p == home or home not in p.parents:
         return _fail("folder_not_allowed", "Choose a folder inside your home folder (not the home folder itself).")
-    if any(part in DENIED_PARTS for part in p.relative_to(home).parts):
+    # macOS and Windows ignore case in file names, so "library" opens the same folder as "Library".
+    if any(part.lower() in DENIED_PARTS for part in p.relative_to(home).parts):
         return _fail("folder_not_allowed", "That location is not allowed for tax documents.")
     if not p.is_dir():
         return _fail("folder_missing", "That folder does not exist. Create it, put your tax documents in it, then try again.")
@@ -905,16 +907,28 @@ def _extract_composite(doc_id: str, pages: list[Page], tax_year: int, used_ocr: 
     }
 
 
+def _pending_path(doc_id: str) -> Path | None:
+    """Where a pending extraction is kept, or None if ``doc_id`` is not an id. The id comes back from the model, so it
+    must never be able to name a file outside the pending folder."""
+    return _pending_dir() / f"{doc_id}.json" if PENDING_ID_RE.fullmatch(doc_id) else None
+
+
 def save_pending(doc_id: str, data: dict[str, Any]) -> None:
-    _write_json(_pending_dir() / f"{doc_id}.json", data)
+    p = _pending_path(doc_id)
+    if p is None:
+        raise ValueError("bad document id")
+    _write_json(p, data)
 
 
 def load_pending(doc_id: str) -> dict[str, Any] | None:
-    return _read_json(_pending_dir() / f"{doc_id}.json", None)
+    p = _pending_path(doc_id)
+    return _read_json(p, None) if p else None
 
 
 def discard(doc_id: str) -> dict[str, Any]:
-    p = _pending_dir() / f"{doc_id}.json"
+    p = _pending_path(doc_id)
+    if p is None:
+        return {"ok": True, "discarded": False}
     existed = p.exists()
     p.unlink(missing_ok=True)
     return {"ok": True, "discarded": existed}
@@ -924,7 +938,8 @@ def mark_saved(doc_id: str, record_id: str) -> None:
     index = _read_json(_index_path(), {"files": {}, "saved": {}})
     index.setdefault("saved", {})[doc_id] = record_id
     _write_json(_index_path(), index)
-    (_pending_dir() / f"{doc_id}.json").unlink(missing_ok=True)
+    if p := _pending_path(doc_id):
+        p.unlink(missing_ok=True)
 
 
 def pending_count() -> int:
