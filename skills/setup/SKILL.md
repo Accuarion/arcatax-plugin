@@ -46,11 +46,11 @@ Show the exact commands you are about to run, say what each does, and wait for a
 
 If they say no, stop. Give them the official page: https://docs.astral.sh/uv/getting-started/installation/
 
-Use only these commands. Never install uv from another site, a mirror, or a different script.
+Get the command from Astral's official page, https://docs.astral.sh/uv/getting-started/installation/: use the **standalone installer** for their computer, and show it
+to the user before you run it. Never install uv from another site, a mirror, or a different script.
 
-- Mac or Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`
-- Windows: `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
-- Python, only if step 3 found none: `<uv> python install 3.13`
+If step 3 found no usable Python, use uv's own Python installer for version 3.13
+(https://docs.astral.sh/uv/guides/install-python/).
 
 Do not use Homebrew (on some Macs it builds uv from source, which can take a very long time) and do not use `sudo`.
 If a command fails, show the error as it is and stop. Do not try other ways to install.
@@ -88,7 +88,6 @@ Say plainly that you cannot install it for them here, and that it takes one copy
 
 1. Open the terminal. **Mac:** press Cmd+Space, type `Terminal`, press Return. **Windows:** press the Windows key,
    type `PowerShell`, press Enter.
-2. Paste this and press Return (give only the line for their computer):
-   - Mac: `curl -LsSf https://astral.sh/uv/install.sh | sh && ~/.local/bin/uv python install 3.13`
-   - Windows: `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"; & "$HOME\.local\bin\uv.exe" python install 3.13`
+2. Open https://docs.astral.sh/uv/getting-started/installation/, copy the **standalone installer** command for their computer, paste it
+   and press Return.
 3. When it finishes, quit Claude completely, open it again, and say "set up ArcaTax".

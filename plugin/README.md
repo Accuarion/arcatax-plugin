@@ -29,16 +29,12 @@ It does not work in ordinary Claude chat, on the web, on a phone or in the deskt
 ArcaTax needs **uv**, a small launcher from Astral, and **Python 3.11 to 3.14**.
 
 **Claude Code:** say *"set up ArcaTax"*. Claude checks what you have, shows the commands, and installs only if you say yes.
-It uses Astral's official installer (`https://astral.sh/uv/install.sh` on Mac and Linux, `https://astral.sh/uv/install.ps1`
-on Windows), then `uv python install 3.13` if you have no suitable Python. Then it starts ArcaTax once to check it, which
-downloads the packages pinned in `uv.lock`. Restart Claude afterwards.
+It follows [Astral's install instructions](https://docs.astral.sh/uv/getting-started/installation/), then gets Python 3.13 with uv if you have no suitable Python. Then it
+starts ArcaTax once to check it, which downloads the packages pinned in `uv.lock`. Restart Claude afterwards.
 
-**Cowork:** Claude cannot install on your computer from there. You paste one line, once.
-
-- Mac (Terminal): `curl -LsSf https://astral.sh/uv/install.sh | sh && ~/.local/bin/uv python install 3.13`
-- Windows (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"; & "$HOME\.local\bin\uv.exe" python install 3.13`
-
-Then quit Claude completely and open it again.
+**Cowork:** Claude cannot install on your computer from there. Do this once: open [Astral's install page](https://docs.astral.sh/uv/getting-started/installation/), copy the
+standalone installer command for your computer into Terminal (Mac) or PowerShell (Windows), then quit Claude completely
+and open it again. Say *"set up ArcaTax"* to check it.
 
 **Recommended:** on Claude Free, Pro or Max, turn off **Help Improve our AI models** under **Settings > Privacy**, so your
 new chats are not used to train future models. It does not make a chat private: it still goes to Anthropic, chats flagged for
